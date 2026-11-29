@@ -214,22 +214,22 @@ main[hidden]{display:none!important}
   <h3>3.2 Three categories of objects</h3><div class="board" id="s32"></div>
   <h3>3.3 Software models + UML</h3><div class="board" id="s33"></div>
   <h3>3.4 The 4 design principles</h3><div class="board" id="s34"></div>
-  <h3>① Abstraction</h3><div class="board" id="s34a"></div>
-  <h3>② Encapsulation</h3><div class="board" id="s34b"></div>
-  <h3>③ Decomposition</h3><div class="board" id="s34c"></div>
-  <h3>④ Generalization</h3><div class="board" id="s34d"></div>
+  <h3 data-sync="3.4">① Abstraction</h3><div class="board" id="s34a"></div>
+  <h3 data-sync="3.4">② Encapsulation</h3><div class="board" id="s34b"></div>
+  <h3 data-sync="3.4">③ Decomposition</h3><div class="board" id="s34c"></div>
+  <h3 data-sync="3.4">④ Generalization</h3><div class="board" id="s34d"></div>
   <h3>3.5 User stories → objects</h3><div class="board" id="s35"></div>
   <span class="tag">LECTURE 04</span>
   <h2 id="d4">4 · UML class diagrams ⇄ Java</h2>
-  <h3>4.1 CRC card → class diagram → Java</h3><div class="board" id="s41"></div>
-  <h3>4.2 Code → diagram (the slide exercise)</h3><div class="board" id="s43"></div>
-  <h3>4.3 Encapsulation in UML: - and +</h3><div class="board" id="s44"></div>
+  <h3 data-sync="4.1 4.2">4.1 CRC card → class diagram → Java</h3><div class="board" id="s41"></div>
+  <h3 data-sync="4.3">4.2 Code → diagram (the slide exercise)</h3><div class="board" id="s43"></div>
+  <h3 data-sync="4.4">4.3 Encapsulation in UML: - and +</h3><div class="board" id="s44"></div>
   <span class="tag">LECTURE 05 · CONFIRMED</span>
   <h2 id="d5">5 · Decomposition: association, aggregation, composition</h2>
-  <h3>5.1 Loose → tight: meaning, drawing, Java</h3><div class="board" id="s51"></div>
-  <h3>5.2 The Dog-and-Food question</h3><div class="board" id="s54"></div>
+  <h3 data-sync="5.1 5.2 5.3">5.1 Loose → tight: meaning, drawing, Java</h3><div class="board" id="s51"></div>
+  <h3 data-sync="5.4">5.2 The Dog-and-Food question</h3><div class="board" id="s54"></div>
   <span class="tag">EXAM DRILL</span>
-  <h2 id="drill">6 · Predicted midterm (practice mode)</h2>
+  <h2 id="drill" data-sync="§7 §6 6.1 6.2">6 · Predicted midterm (practice mode)</h2>
   <p class="ann">Answer out loud or on paper first, then open the answer. Mark misses in red.</p>
   <div class="pq-btns">
     <button type="button" onclick="document.querySelectorAll('#pqsetD details').forEach(d=>d.open=false)">Hide all answers</button>
@@ -1524,9 +1524,19 @@ function boot(){const r=window.rough||null;
 <script>
 (function(){const b=document.getElementById("styleSw"),d=document.getElementById("mDia"),x=document.getElementById("mDet");
   function draw(){BOARDS.forEach(bd=>{const el=document.getElementById(bd.id);if(el&&el.offsetParent!==null&&!el.querySelector("svg"))try{render(bd,window.rough||null)}catch(e){console.error(bd.id,e)}})}
-  function set(m){const dia=m!=="det";d.hidden=!dia;x.hidden=dia;b.textContent=dia?"Switch to detailed notes":"Switch to diagram notes";b.setAttribute("aria-pressed",String(!dia));try{localStorage.setItem("noteStyle",dia?"dia":"det")}catch(e){}requestAnimationFrame(draw)}
+  /* keep the reader on the same section: headings carry keys ("5.2", "§5"; data-sync can list several) */
+  const REF=110;
+  function keys(h){const s=h.getAttribute("data-sync");if(s)return s.split(" ");const t=h.textContent.trim();let m=/^(\d+\.\d+)/.exec(t);if(m)return[m[1]];m=/^(\d+)\s*·/.exec(t);return m&&h.tagName==="H2"?["§"+m[1]]:[]}
+  function heads(mn){return[...mn.querySelectorAll("h2,h3")].filter(h=>keys(h).length)}
+  function span(mn,hs,i){const t=hs[i].getBoundingClientRect().top,n=hs[i+1];return[t,n?n.getBoundingClientRect().top:mn.getBoundingClientRect().bottom]}
+  function where(mn){const hs=heads(mn);let i=-1;hs.forEach((h,j)=>{if(h.getBoundingClientRect().top<=REF)i=j});if(i<0)return null;const[t,e]=span(mn,hs,i);return{k:keys(hs[i])[0],f:Math.max(0,Math.min(1,(REF-t)/Math.max(1,e-t)))}}
+  function go(mn,p){if(!p){window.scrollTo(0,0);return}const hs=heads(mn),num=k=>parseFloat(k);let i=hs.findIndex(h=>keys(h).includes(p.k)),f=p.f;
+    if(i<0&&p.k[0]!=="§"){const lec=p.k.split(".")[0];let best=-1;hs.forEach((h,j)=>keys(h).forEach(k=>{if(k.split(".")[0]===lec&&k[0]!=="§"&&num(k)<=num(p.k)&&(best<0||num(k)>=num(keys(hs[best]).find(q=>q.split(".")[0]===lec)||"0")))best=j}));i=best;f=0}
+    if(i<0){const sec="§"+p.k.replace("§","").split(".")[0];i=hs.findIndex(h=>keys(h).includes(sec));f=0}
+    if(i<0){window.scrollTo(0,0);return}const[t,e]=span(mn,hs,i);window.scrollTo(0,window.scrollY+t+f*(e-t)-REF)}
+  function set(m,after){const dia=m!=="det";d.hidden=!dia;x.hidden=dia;b.textContent=dia?"Switch to detailed notes":"Switch to diagram notes";b.setAttribute("aria-pressed",String(!dia));try{localStorage.setItem("noteStyle",dia?"dia":"det")}catch(e){}requestAnimationFrame(()=>{draw();if(after)after()})}
   let m="dia";try{m=localStorage.getItem("noteStyle")||"dia"}catch(e){}
-  set(m);b.addEventListener("click",()=>{set(d.hidden?"dia":"det");window.scrollTo(0,0)});
+  set(m);b.addEventListener("click",()=>{const p=where(d.hidden?x:d);set(d.hidden?"dia":"det");draw();go(d.hidden?x:d,p)});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(draw));
 })();
 </script>
