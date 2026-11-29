@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEN 301 Object-Oriented Analysis and Design: Midterm Notes | Blue Particle Studios</title>
+<meta name="description" content="Free visual notes for SEN 301 Object-Oriented Analysis and Design: why OOAD, objects and classes, the software process, conceptual vs technical design, CRC cards, the three object categories, UML, the four design principles, UML class diagrams to Java, and association, aggregation and composition, plus a practice midterm.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Blue Particle Studios">
+<meta property="og:url" content="https://blueparticlestudios.com/student-notes/sen-301-object-oriented-analysis-design-midterm/">
+<meta property="og:title" content="SEN 301 Object-Oriented Analysis and Design: Midterm Notes">
+<meta property="og:description" content="Free visual notes for SEN 301 Object-Oriented Analysis and Design: why OOAD, objects and classes, the software process, conceptual vs technical design, CRC cards, the three object categories, UML, the four design principles, UML class diagrams to Java, and association, aggregation and composition, plus a practice midterm.">
+<meta property="og:image" content="https://blueparticlestudios.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEN 301 Object-Oriented Analysis and Design: Midterm Notes">
+<meta name="twitter:description" content="Free visual notes for SEN 301 Object-Oriented Analysis and Design: why OOAD, objects and classes, the software process, conceptual vs technical design, CRC cards, the three object categories, UML, the four design principles, UML class diagrams to Java, and association, aggregation and composition, plus a practice midterm.">
+<meta name="twitter:image" content="https://blueparticlestudios.com/og.jpg">
+<link rel="canonical" href="https://blueparticlestudios.com/student-notes/sen-301-object-oriented-analysis-design-midterm/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Permanent+Marker&family=Inter+Tight:wght@500;600&display=swap">
+<!-- Kalam + Permanent Marker draw "Z" like a "2": (and "1" like an "I"): this loads ONLY those glyphs from Patrick Hand, which is first in the font stacks -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&text=1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&text=Z&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: one column of hand-drawn boards on dotted paper; each board is a diagram first, words second. */
+:root{
+  --paper:#FCFCF8; --dot:rgba(36,87,184,.14); --ink:#1E2C45; --soft:#5C6A82;
+  --blue:#2457B8; --red:#D2462F; --green:#2B8A4B;
+  --y:#FFEB85; --g:#CDF2D4; --p:#FFD6E5; --b:#D8E8FF; --card:#FFFFFF;
+  --f-hand:"Comic Neue","Patrick Hand","Segoe Print","Comic Sans MS",cursive;
+  --f-mark:"Patrick Hand","Comic Neue","Segoe Print",cursive;
+  --f-code:Consolas,"Cascadia Mono","Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141D2B; --dot:rgba(141,184,255,.12); --ink:#E7EDF6; --soft:#A3B1C6;
+  --blue:#8DB8FF; --red:#FF8B74; --green:#7FDB9C;
+  --y:#4A4220; --g:#1F4430; --p:#4A2433; --b:#1E3556; --card:#1B2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141D2B; --dot:rgba(141,184,255,.12); --ink:#E7EDF6; --soft:#A3B1C6;
+  --blue:#8DB8FF; --red:#FF8B74; --green:#7FDB9C;
+  --y:#4A4220; --g:#1F4430; --p:#4A2433; --b:#1E3556; --card:#1B2738; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:18px/1.45 var(--f-hand);
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:400 clamp(38px,6vw,62px)/1.05 var(--f-mark);margin:0;text-wrap:balance}
+h2{font:400 clamp(28px,4vw,40px)/1.1 var(--f-mark);margin:48px 0 0;text-decoration:underline wavy var(--red) 2px;text-underline-offset:10px;text-wrap:balance}
+h3{font:700 22px/1.25 var(--f-hand);color:var(--blue);margin:20px 0 0;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--soft);font-size:17px}
+.toc{display:flex;flex-wrap:wrap;gap:10px}
+.toc a{font:700 16px var(--f-hand);color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:18px 14px 20px 12px;padding:3px 14px;background:var(--card)}
+.toc a:hover{background:var(--y)}
+.toc a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tag{font:400 20px var(--f-mark);color:var(--paper);background:var(--red);align-self:flex-start;padding:4px 16px;transform:rotate(-2deg);margin-top:30px}
+.skip{color:var(--soft);font-size:16px;border-top:2px dashed var(--soft);padding-top:8px}
+.skip::before{content:"✂ left out: "}
+
+/* boards */
+.dboard{background:var(--card);border:2.5px solid var(--ink);border-radius:16px 11px 18px 10px;padding:18px;box-shadow:4px 5px 0 rgba(0,0,0,.09);display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.row>*{flex:1 1 220px;min-width:0}
+.box{border:2px solid var(--ink);border-radius:12px 9px 14px 8px;padding:10px 14px;background:var(--card);min-width:0}
+.box .t{display:block;font-weight:700;font-size:20px;margin-bottom:2px}
+.box ul,.box ol,.dboard>ul,.dboard>ol{margin:4px 0 0;padding-left:22px}
+.box li,.dboard li{margin:2px 0}
+.fy{background:var(--y)} .fg{background:var(--g)} .fp{background:var(--p)} .fb{background:var(--b)}
+.oval{border-radius:50%;text-align:center;padding:14px 22px;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:21px;font-weight:700}
+.center{text-align:center}
+.arrow{flex:0 0 auto;align-self:center;font:700 30px var(--f-mark);color:var(--red);padding:0 2px}
+.down{flex:0 0 auto;align-self:center;font:700 26px/1 var(--f-mark);color:var(--red)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow>.box{flex:1 1 150px}
+.sticky{background:var(--y);transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(0,0,0,.13);padding:12px 18px;border-radius:2px;align-self:flex-start;max-width:640px}
+.sticky::before{content:"🧠 memory trick";display:block;font:400 14px var(--f-mark);color:var(--red);margin-bottom:2px}
+.exam{border-left:5px solid var(--red);padding:6px 12px;background:var(--p);border-radius:0 10px 10px 0}
+.exam::before{content:"📝 asked before: ";font-weight:700;color:var(--red)}
+.c{display:inline-block;border:2px solid var(--red);border-radius:52% 46% 55% 44%/58% 50% 48% 52%;padding:0 8px;transform:rotate(-1.5deg);font-weight:700}
+.hy{background:linear-gradient(transparent 38%,var(--y) 38%,var(--y) 90%,transparent 90%);padding:0 2px}
+.hg{background:linear-gradient(transparent 38%,var(--g) 38%,var(--g) 90%,transparent 90%);padding:0 2px}
+.ann{color:var(--blue)}
+.warn{color:var(--red);font-weight:700}
+code{font:15px/1.35 var(--f-code);background:rgba(36,87,184,.10);padding:0 3px;border-radius:3px}
+pre{font:14.5px/1.45 var(--f-code);margin:4px 0 0;white-space:pre;background:rgba(36,87,184,.08);padding:10px 12px;border-radius:8px;overflow-x:auto;max-width:100%}
+pre b{color:var(--red);font-weight:700}
+.vs{font:400 26px var(--f-mark);color:var(--red);align-self:center;flex:0 0 auto}
+
+/* answer key */
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px;font-size:17px}
+.key div{border-bottom:1px dashed var(--soft);padding:3px 0}
+.key b{color:var(--red);display:inline-block;min-width:34px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+/* UML class boxes + relationship drawings */
+.uml{border:2.5px solid var(--ink);border-radius:4px;background:var(--card);min-width:0;font:15px/1.4 var(--f-code);align-self:flex-start}
+.uml>div{padding:6px 10px;border-top:2px solid var(--ink)}
+.uml>div:first-child{border-top:0;font:700 17px var(--f-hand);text-align:center;background:var(--b)}
+.uml .lbl{font:400 13px var(--f-mark);color:var(--red);display:block}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rel svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.u-box{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.u-line{stroke:var(--ink);stroke-width:2.5;fill:none}
+.u-hollow{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.u-solid{fill:var(--ink);stroke:var(--ink);stroke-width:2.5}
+.u-txt{fill:var(--ink);font:700 15px var(--f-hand);text-anchor:middle;dominant-baseline:middle}
+.u-m{fill:var(--red);font:400 15px var(--f-mark);text-anchor:middle}
+.crc{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--ink);border-radius:4px;background:var(--card);max-width:460px;font-size:16px}
+.crc .h{grid-column:1/3;text-align:center;font-weight:700;padding:6px;border-bottom:2px solid var(--ink);background:var(--y)}
+.crc .l{padding:6px 10px;border-right:2px solid var(--ink)}
+.crc .r{padding:6px 10px}
+.crc small{display:block;font:400 13px var(--f-mark);color:var(--red)}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.ladder>.box{flex:1 1 200px}
+.era{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.era .box{display:flex;flex-direction:column;gap:6px}
+.era .when{font:400 15px var(--f-mark);color:var(--soft)}
+.era .ok::before{content:"✔ solved: ";color:var(--green);font-weight:700}
+.era .bad::before{content:"✘ still broken: ";color:var(--red);font-weight:700}
+</style>
+
+<style>
+#mDia{max-width:1500px}
+.board{width:100%;overflow-x:auto;overflow-y:hidden}
+.sizer{position:relative}
+.inner{position:absolute;left:0;top:0;transform-origin:0 0}
+.inner>svg{position:absolute;left:0;top:0;overflow:visible}
+.nd{position:absolute;padding:12px 16px;font:400 18px/1.4 var(--f-hand);color:var(--ink)}
+.nd.s-plain{padding:4px 6px}
+main[hidden]{display:none!important}
+#styleSw{position:fixed;top:58px;right:14px;z-index:60;font:700 16px var(--f-hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;padding:6px 14px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.18)}
+#styleSw:hover{background:var(--y)}
+@media (max-width:700px){#styleSw{top:auto;bottom:14px;font-size:15px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+
+<style>
+.bps-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1600px;margin:0 auto 8px;font:600 15px/1.2 "Inter Tight",system-ui,sans-serif}
+.bps-bar a{color:var(--ink);text-decoration:none}
+.bps-brand{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:-.02em;font-size:16px}
+.bps-brand svg{width:22px;height:22px}
+.bps-links{display:flex;gap:14px;flex-wrap:wrap}
+.bps-links a{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.bps-cta{max-width:1600px;margin:56px auto 0;border:2.5px solid var(--ink);border-radius:10px 16px 12px 18px;padding:22px 24px;background:var(--card);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.bps-cta p{margin:0;max-width:62ch}
+.bps-cta .k{font:400 22px var(--f-mark);display:block;margin-bottom:4px}
+.bps-cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.bps-cta .btns a{font:600 15px "Inter Tight",system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;color:var(--ink)}
+.bps-cta .btns a.hot{background:#2342ff;border-color:#2342ff;color:#fff}
+.bps-foot{max-width:1600px;margin:24px auto 0;font:500 13px "Inter Tight",system-ui,sans-serif;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bps-foot a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bps-bar" id="top">
+  <a class="bps-brand" href="/" aria-label="Blue Particle Studios, home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19" stroke="currentColor" stroke-width=".6" opacity=".45"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>Blue Particle</a>
+  <nav class="bps-links" aria-label="Notes"><a href="/student-notes/">All student notes</a><a href="/">Our studio</a></nav>
+</header>
+<button id="styleSw" type="button" aria-pressed="false">Switch to detailed notes</button>
+<main id="mDia">
+  <span class="sub">SEN 301 · Object-Oriented Analysis &amp; Design · midterm notes</span>
+  <h1>SEN 301 Sketch Notes</h1>
+  <div class="dboard fy">
+    <p class="big">What's on Monday's paper</p>
+    <ul>
+      <li><b>Lectures 01–04 for sure.</b> Lecture 05 (Decomposition) was taught at the online make-up class on Sat 28 Nov. Someone asked whether it's in the exam, and nobody had answered when I checked. <span class="warn">Learn it anyway</span>: it came up on both past papers.</li>
+      <li>Also covered: the <b>User Stories</b> PDF (Week 02) and the <b>Categories of Objects</b> PDF (Week 03).</li>
+      <li>Format unknown. One student said his midterms are always objective. Nobody has confirmed it.</li>
+    </ul>
+    <p class="sub">The past papers are the 2024 and 2025 finals (old code SEN 303, same lecturer, answer 4 of 5–6). The questions that fit Lectures 01–05 are tagged 📝. He reuses his slide examples word for word: Airliner, PetStore, house, lion.</p>
+  </div>
+  <nav class="toc" aria-label="Trees"><a href="#t1">1 · Introduction to OOAD</a><a href="#t2">2 · Software process, design + CRC</a><a href="#t3">3 · Object-oriented modelling</a><a href="#t4">4 · The 4 design principles</a><a href="#t5">5 · UML class diagrams ⇄ Java</a><a href="#t6">6 · Decomposition</a></nav>
+  <p class="sub">Each topic is one tree: parent → kids → their kids. Read left to right, then cover the right side and say it back.</p>
+  <span class="tag">LECTURE 01 · AS A TREE</span>
+  <h3>1 · Introduction to OOAD</h3><div class="board" id="t1"></div>
+  <span class="tag">LECTURE 02 · AS A TREE</span>
+  <h3>2 · Software process, design + CRC</h3><div class="board" id="t2"></div>
+  <h3>A CRC card, drawn</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="crc" role="img" aria-label="CRC card for a Bank Account">
+        <div class="h">Class name: BankAccount</div>
+        <div class="l"><small>Responsibilities</small>Know balance<br>Deposit money<br>Withdraw money</div>
+        <div class="r"><small>Collaborators</small>Customer<br>Transaction</div>
+      </div>
+      <div class="box"><span class="t">Draw it, then label</span>
+        <ul><li><b>Top:</b> class (component) name</li><li><b>Left:</b> responsibilities</li><li><b>Right:</b> collaborators = the other classes it works with to do its job (its <b>connections</b>)</li></ul></div>
+    </div>
+    <div class="row">
+      <div class="box fg"><span class="t">Why use them?</span>
+        <ul><li>Cheap, editable and widely available</li><li>Sort information into manageable pieces</li><li><b>You can physically rearrange them</b>: put collaborating cards together to <span class="hy">prototype and simulate</span> the system and find gaps in the design</li><li>Force you to keep breaking components down</li></ul></div>
+      <div class="box fp"><span class="t">CRC vs use-case diagram</span>
+        <ul><li><b>CRC</b>: the <b>classes</b> inside the system, what each one does, and who it works with. Used in <b>conceptual design</b>.</li><li><b>Use case</b>: the <b>actors</b> (users) and what they can do <b>with</b> the system. It describes requirements from the user's side.</li></ul>
+        <small class="sub">The use-case side isn't on these slides. It's standard UML.</small></div>
+    </div>
+    <p class="exam">2025 Q2c: Describe CRC and explain how it differs from a use-case diagram (10 marks).</p>
+  </div>
+  <span class="tag">LECTURE 03 · AS TREES</span>
+  <h3>3 · Object-oriented modelling</h3><div class="board" id="t3"></div>
+  <h3>4 · The 4 design principles</h3><div class="board" id="t4"></div>
+  <span class="tag">LECTURE 04 · AS A TREE</span>
+  <h3>5 · UML class diagrams ⇄ Java</h3><div class="board" id="t5"></div>
+  <h3>CRC card → class diagram → Java</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="crc" role="img" aria-label="Food CRC card">
+        <div class="h">Food</div>
+        <div class="l"><small>Responsibilities</small>Know grocery ID<br>Know name<br>Know manufacturer<br>Know expiry date<br>Know price<br>Check if on sale</div>
+        <div class="r"><small>Collaborators</small>–</div>
+      </div>
+      <span class="arrow">→</span>
+      <div class="uml"><div>Food</div>
+        <div><span class="lbl">properties = member variables</span>groceryID: String<br>name: String<br>manufacturer: String<br>expiryDate: Date<br>price: double</div>
+        <div><span class="lbl">operations = methods</span>isOnSale(date: Date): boolean</div></div>
+    </div>
+    <div class="row">
+      <div class="box fy"><span class="t">Templates (learn them)</span>Property: <code>name : type</code><br>Operation: <code>name(param: type) : returnType</code><br><span class="ann">Class diagrams separate data from behaviour. CRC cards mix them together.</span></div>
+      <div class="box"><span class="t">Mapping (works both ways)</span>class box → <code>class</code> · properties → member variables · operations → methods</div>
+    </div>
+<pre>public class Food {
+    public String groceryID;  public String name;
+    public String manufacturer;  public Date expiryDate;
+    public double price;
+    public boolean isOnSale(Date date) { }
+}</pre>
+  </div>
+  <h3>Encapsulation in a class diagram: - and +</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="uml"><div>Student</div><div>- gpa: float<br>- degreeProgram: String</div><div>+ getGPA(): float<br>+ setGPA(float)<br>+ getDegreeProgram(): String<br>+ setDegreeProgram(String)</div></div>
+      <div class="box"><span class="t">Read it</span>
+        <ul><li><b><code>-</code> private</b>: only accessible inside the class (the data is hidden)</li><li><b><code>+</code> public</b>: anyone can call it. These public methods are the <span class="hy">"gate"</span> to the data.</li><li><b>Getter</b> <code>get&lt;Attribute&gt;()</code>: retrieves private data</li><li><b>Setter</b> <code>set&lt;Attribute&gt;()</code>: changes private data <b>safely</b></li></ul></div>
+    </div>
+<pre>public void setDegreeProgram(String newDegreeProgram) {
+    <b>if (gpa > 2.7)</b> { degreeProgram = newDegreeProgram; }   // only allowed if GPA > 2.7
+}</pre>
+    <p>Encapsulation protects the class, gives other classes an interface of approved methods, and hides how it works inside. Outside classes only care that methods return the right output.</p>
+  </div>
+  <span class="tag">LECTURE 05 · AS A TREE</span>
+  <h3>6 · Decomposition</h3><div class="board" id="t6"></div>
+  <h3>The three relationships, drawn</h3>
+  <div class="dboard">
+    <div class="rel">
+      <figure class="box" style="margin:0">
+        <svg viewBox="0 0 360 110" role="img" aria-label="Association: Person 0..* to Hotel 0..*">
+          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">Person</text>
+          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">Hotel</text>
+          <line class="u-line" x1="116" y1="53" x2="244" y2="53"/>
+          <text class="u-m" x="140" y="42">0..*</text><text class="u-m" x="220" y="42">0..*</text>
+        </svg>
+        <figcaption class="center"><b>Association</b>: a plain line<br><small class="sub">also Student–Sport, Wine–Food</small></figcaption>
+      </figure>
+      <figure class="box" style="margin:0">
+        <svg viewBox="0 0 360 110" role="img" aria-label="Aggregation: Airliner with hollow diamond 0..* to CrewMember 0..*">
+          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">Airliner</text>
+          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">CrewMember</text>
+          <polygon class="u-hollow" points="116,53 132,44 148,53 132,62"/>
+          <line class="u-line" x1="148" y1="53" x2="244" y2="53"/>
+          <text class="u-m" x="132" y="34">0..*</text><text class="u-m" x="220" y="42">0..*</text>
+        </svg>
+        <figcaption class="center"><b>Aggregation</b>: hollow ◇ on the whole<br><small class="sub">also PetStore–Pet, Course–Student, Bookshelf–Book</small></figcaption>
+      </figure>
+      <figure class="box" style="margin:0">
+        <svg viewBox="0 0 360 110" role="img" aria-label="Composition: House with filled diamond to Room 1..*">
+          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">House</text>
+          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">Room</text>
+          <polygon class="u-solid" points="116,53 132,44 148,53 132,62"/>
+          <line class="u-line" x1="148" y1="53" x2="244" y2="53"/>
+          <text class="u-m" x="220" y="42">1..*</text>
+        </svg>
+        <figcaption class="center"><b>Composition</b>: filled ◆ on the whole<br><small class="sub">also Human–Brain, Employee–salary</small></figcaption>
+      </figure>
+    </div>
+    <p><b>Multiplicity:</b> <code>0..*</code> = zero or more · <code>1..*</code> = one or more. The number goes next to the class it counts. <i>"An Airliner has 0..* crew members; a CrewMember can belong to 0..* airliners."</i></p>
+  </div>
+  <h3>Spot them in Java</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fb"><span class="t">Association</span>The other object is <b>passed in as a parameter</b>, used, and not kept.
+<pre>public class Student {
+  public void play(Sport sport) {
+    execute.play(sport);
+  }
+}</pre></div>
+      <div class="box fy"><span class="t">Aggregation</span>A <b>list</b> that starts empty, plus an <b>add()</b> method. The parts come from outside.
+<pre>public class Airliner {
+  private ArrayList&lt;CrewMember&gt; crew;
+  public Airliner() {
+    crew = new ArrayList&lt;CrewMember&gt;();
+  }
+  public void add(CrewMember crewMember) { … }
+}</pre></div>
+      <div class="box fp"><span class="t">Composition</span>The part is <b>created with <code>new</code> inside the whole's constructor</b>. It isn't passed in from outside.
+<pre>public class House {
+  private Room room;
+  public House() {
+    room = new Room();
+  }
+}</pre></div>
+    </div>
+    <p class="exam">2024 Q2b: Present and discuss the three types of relationship in decomposition (6 marks). 2025 Q3c: Airliner ◇ CrewMember → Java and name the relationship (aggregation) (4 marks). 2025 Q3d: PetStore code → UML (PetStore ◇—0..* Pet, aggregation) (8 marks).</p>
+  </div>
+  <span class="tag">EXAM DRILL</span>
+  <h2 id="drill">Predicted midterm (practice mode)</h2>
+  <p class="ann">Answer out loud or on paper first, then open the answer. Mark misses in red.</p>
+  <div class="pq-btns">
+    <button type="button" onclick="document.querySelectorAll('#pqsetD details').forEach(d=>d.open=false)">Hide all answers</button>
+    <button type="button" onclick="document.querySelectorAll('#pqsetD details').forEach(d=>d.open=true)">Show all answers</button>
+  </div>
+
+  <div id="pqsetD">
+  <div class="tier">Near-certain</div>
+
+  <div class="pq"><div class="q">1. State and explain the four design principles.</div><details><summary></summary><div class="a">
+    <b>A E D G</b><br>
+    <b>Abstraction</b>: simplify a concept to its essentials, ignoring unimportant details, within some context.<br>
+    <b>Encapsulation</b>: bundle data and the functions that use it into one object; expose some parts, restrict others.<br>
+    <b>Decomposition</b>: break a whole into parts that are easier to understand and solve (and combine parts into a whole).<br>
+    <b>Generalization</b>: pull common characteristics into a parent class to reduce repetition, so subclasses reuse them.
+  </div></details></div>
+
+  <div class="pq"><div class="q">2. Differentiate between a software designer and a software architect.</div><details><summary></summary><div class="a">
+    <b>Designer</b>: outlines the solution to a specific problem by designing the details of individual components and their responsibilities (lower-level).<br>
+    <b>Architect</b>: designs the high-level structure: the major components and how they fit together into the whole system.<br>
+    <i>Building: the architect plans the building, the interior designer plans the rooms.</i>
+  </div></details></div>
+
+  <div class="pq"><div class="q">3. Differentiate between conceptual design and technical design.</div><details><summary></summary><div class="a">
+    <b>Conceptual</b>: identifies the major components, their connections and responsibilities. Expressed as mock-ups (sketches). No technical detail. Used to clarify with the client.<br>
+    <b>Technical</b>: describes how each component is implemented: its attributes, methods and details. Expressed as technical diagrams (UML class diagrams) for developers.
+  </div></details></div>
+
+  <div class="pq"><div class="q">4. State the three categories of objects, with an example of each.</div><details><summary></summary><div class="a">
+    <b>Entity</b>: represents a real-world thing and its data. <i>e.g. Student, Food.</i><br>
+    <b>Boundary</b>: sits at the edge of the system and talks to users or outside systems. <i>e.g. a login screen, a sensor.</i><br>
+    <b>Control</b>: coordinates and manages the other objects. <i>e.g. a checkout controller.</i>
+  </div></details></div>
+
+  <div class="pq"><div class="q">5. What is a CRC card? Draw one for a Food item in a grocery store.</div><details><summary></summary><div class="a">
+    <b>CRC = Class, Responsibility, Collaborator.</b> An index card used in conceptual design to record a component, what it must do or know, and which other components it works with.<br>
+    Layout: class name on top; responsibilities on the left; collaborators on the right.
+    <pre>┌──────────── Food ─────────────┐
+│ Responsibilities │ Collaborators│
+│ know grocery ID  │ Grocery Store│
+│ know name        │              │
+│ know manufacturer│              │
+│ know expiry date │              │
+│ know price       │              │
+│ know if on sale  │              │
+└───────────────────────────────┘</pre>
+  </div></details></div>
+
+  <div class="pq"><div class="q">6. Convert the Food class diagram to Java.<br><code>Food | groceryID: String, name: String, manufacturer: String, expiryDate: Date, price: double | isOnSale(date: Date): boolean</code></div><details><summary></summary><div class="a">
+    <pre>public class Food {
+    public String groceryID;
+    public String name;
+    public String manufacturer;
+    public Date expiryDate;
+    public double price;
+
+    public boolean isOnSale(Date date) {
+    }
+}</pre>
+    Class name → class. Properties → member variables. Operations → methods.
+  </div></details></div>
+
+  <div class="tier">Very likely</div>
+
+  <div class="pq"><div class="q">7. Why is OOAD important? What does OO thinking give you?</div><details><summary></summary><div class="a">
+    OOAD turns requirements into a design that is <b>flexible, reusable and maintainable</b>, and it breaks a complex problem into manageable objects before any code is written.<br>
+    OO thinking makes code <b>Organised</b> (related details live in one place), <b>Flexible</b> (change one object without breaking the rest) and <b>Reusable</b> (objects can be used again elsewhere).
+  </div></details></div>
+
+  <div class="pq"><div class="q">8. Explain how programming languages moved towards objects (1960s to 1980s).</div><details><summary></summary><div class="a">
+    <b>1960s, COBOL/Fortran</b>: global data. Any change could break code anywhere.<br>
+    <b>1970s, Algol/Pascal</b>: local variables and abstract data types (ADTs).<br>
+    <b>C/Modula-2</b>: separate files and header files, but ADTs could not inherit, so code was repeated.<br>
+    <b>1980s, OOP</b>: classes and inheritance solved this.
+  </div></details></div>
+
+  <div class="pq"><div class="q">9. What is a model? Differentiate between static and dynamic models. What is UML?</div><details><summary></summary><div class="a">
+    <b>Model</b>: a simplified representation of the system used to understand and communicate the design.<br>
+    <b>Static</b>: shows structure (what exists). <i>e.g. a class diagram.</i><br>
+    <b>Dynamic</b>: shows behaviour over time (what happens). <i>e.g. a sequence diagram.</i><br>
+    <b>UML</b> = Unified Modelling Language, the standard visual notation for software models.
+  </div></details></div>
+
+  <div class="pq"><div class="q">10. What do <code>-</code> and <code>+</code> mean in a class diagram? What are getters and setters, and why use them?</div><details><summary></summary><div class="a">
+    <code>-</code> = private (only accessible inside the class). <code>+</code> = public (accessible from other classes).<br>
+    <b>Getter</b> (<code>get&lt;Attribute&gt;</code>): retrieves private data.<br>
+    <b>Setter</b> (<code>set&lt;Attribute&gt;</code>): changes private data in a safe, approved way.<br>
+    Why: they are the "gate" to the data, which prevents unexpected direct changes and <b>preserves data integrity</b>.
+  </div></details></div>
+
+  <div class="pq"><div class="q">11. Write a user story for a student portal app.</div><details><summary></summary><div class="a">
+    Format: <b>As a</b> &lt;role&gt;, <b>I want</b> &lt;goal&gt;, <b>so that</b> &lt;benefit&gt;.<br>
+    <i>As a student, I want to view my results so that I can track my GPA.</i><br>
+    The nouns (student, results, GPA) become candidate objects and attributes.
+  </div></details></div>
+
+  <div class="pq"><div class="q">12. State the three ideas of encapsulation.</div><details><summary></summary><div class="a">
+    ① Data and the functions that manipulate it are <b>bundled</b> into a self-contained object.<br>
+    ② Data and functions can be <b>exposed</b> (made accessible) to other objects.<br>
+    ③ Data and functions can be <b>restricted</b> to inside the object only.
+  </div></details></div>
+
+  <div class="tier">If Lecture 05 is in scope</div>
+
+  <div class="pq"><div class="q">13. State the three decomposition relationships and differentiate between them.</div><details><summary></summary><div class="a">
+    <b>Association</b>: a loose relationship; the objects interact for a while but are completely independent. Plain line.<br>
+    <b>Aggregation</b>: a weak "has-a". The whole has parts, but both can exist without each other. Hollow diamond ◇ on the whole.<br>
+    <b>Composition</b>: a strong "has-a". The part cannot exist without the whole; destroy the whole and the parts go too. Filled diamond ◆ on the whole.
+  </div></details></div>
+
+  <div class="pq"><div class="q">14. Name the relationship and draw it: (a) Airliner–Crew Member (b) House–Room (c) Student–Sport.</div><details><summary></summary><div class="a">
+    (a) <b>Aggregation</b>: <code>Airliner ◇───── CrewMember</code>, <code>0..*</code> on both ends.<br>
+    (b) <b>Composition</b>: <code>House ◆───── Room</code>, <code>1..*</code> at the Room end.<br>
+    (c) <b>Association</b>: <code>Student ───── Sport</code>, <code>0..*</code> on both ends.
+  </div></details></div>
+
+  <div class="pq"><div class="q">15. Write the Java for (a) aggregation, Airliner and CrewMember, and (b) composition, House and Room.</div><details><summary></summary><div class="a">
+    <pre>// (a) aggregation: list starts empty, parts are added from outside
+public class Airliner {
+    private ArrayList&lt;CrewMember&gt; crew;
+    public Airliner() {
+        crew = new ArrayList&lt;CrewMember&gt;();
+    }
+    public void add(CrewMember crewMember) { ... }
+}
+
+// (b) composition: the part is created inside the whole's constructor
+public class House {
+    private Room room;
+    public House() {
+        room = new Room();
+    }
+}</pre>
+  </div></details></div>
+
+  <div class="pq"><div class="q">16. What do <code>0..*</code> and <code>1..*</code> mean?</div><details><summary></summary><div class="a">
+    <code>0..*</code> = zero or more. <code>1..*</code> = one or more (at least one is required).
+  </div></details></div>
+
+  <div class="tier">Wildcards</div>
+
+  <div class="pq"><div class="q">17. During conceptual design, apart from the components themselves, what two critical pieces of information must you specify?</div><details><summary></summary><div class="a">
+    Their <b>responsibilities</b> and their <b>connections</b>.
+  </div></details></div>
+
+  <div class="pq"><div class="q">18. Give the two types of generalization and their Java keywords.</div><details><summary></summary><div class="a">
+    <b>Inheritance</b> → <code>extends</code> (e.g. <code>class Lion extends Animal</code>).<br>
+    <b>Interface</b> → <code>implements</code> (e.g. <code>class Lion implements IAnimal</code>).
+  </div></details></div>
+
+  <div class="pq"><div class="q">19. Write a setter that lets a student change their degree programme only if their GPA is greater than 2.7.</div><details><summary></summary><div class="a">
+    <pre>public void setDegreeProgram(String degreeProgram) {
+    if (gpa &gt; 2.7) {
+        this.degreeProgram = degreeProgram;
+    }
+}</pre>
+  </div></details></div>
+
+  <div class="tier">If it's objective, drill these one-liners</div>
+  <div class="pq"><div class="q">20. Rapid fire</div><details><summary></summary><div class="a">
+    Which symbol means private? <b><code>-</code></b><br>
+    Hollow diamond? <b>Aggregation</b>. Filled diamond? <b>Composition</b>.<br>
+    The "weak has-a"? <b>Aggregation</b>.<br>
+    Which object category talks to the user? <b>Boundary</b>.<br>
+    Which section of the class box holds the methods? <b>The bottom section (operations)</b>.<br>
+    OOP with classes and inheritance came in the <b>1980s</b>. Global data was the <b>1960s</b> (COBOL/Fortran).
+  </div></details></div>
+  </div>
+  <p class="sub">The full notes, the past-paper list and the worked examples are in the detailed notes (switch, top right).</p>
+</main>
+<main id="mDet" hidden>
+  <span class="sub">SEN 301 · Object-Oriented Analysis &amp; Design · midterm notes (Lectures 01–05)</span>
+  <h1>SEN 301 Sketch Notes</h1>
+
+  <div class="dboard fy">
+    <p class="big">What's on Monday's paper</p>
+    <ul>
+      <li><b>Lectures 01–04 for sure.</b> Lecture 05 (Decomposition) was taught at the online make-up class on Sat 28 Nov. Someone asked whether it's in the exam, and nobody had answered when I checked. <span class="warn">Learn it anyway</span>: it came up on both past papers.</li>
+      <li>Also covered: the <b>User Stories</b> PDF (Week 02) and the <b>Categories of Objects</b> PDF (Week 03).</li>
+      <li>Format unknown. One student said his midterms are always objective. Nobody has confirmed it.</li>
+    </ul>
+    <p class="sub">The past papers are the 2024 and 2025 finals (old code SEN 303, same lecturer, answer 4 of 5–6). The questions that fit Lectures 01–05 are tagged 📝. He reuses his slide examples word for word: Airliner, PetStore, house, lion.</p>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#s1">1 · Intro to OOAD</a><a href="#s2">2 · Software process + CRC</a><a href="#s3">3 · OO modelling + 4 principles</a>
+    <a href="#s4">4 · UML class diagrams</a><a href="#s5">5 · Decomposition</a><a href="#s6">6 · Exam drill</a>
+  </nav>
+
+  <!-- ============ LECTURE 1 ============ -->
+  <span class="tag">LECTURE 01 · INTRODUCTION TO OOAD</span>
+  <h2 id="s1">1 · Introduction to OOAD</h2>
+
+  <h3>1.1 Why learn OOAD?</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fp"><span class="t">Without good design</span>
+        <ul><li>Code is hard to change</li><li>A small change causes a <b>ripple effect</b> elsewhere</li><li>Code is hard to reuse</li><li>Software is hard to maintain after release</li></ul></div>
+      <span class="arrow">→</span>
+      <div class="box fg"><span class="t">With good design, software is…</span>
+        <ul><li>easier to implement</li><li>less in need of major changes</li><li>less of a headache later</li><li><span class="hy"><b>flexible, reusable and maintainable</b></span></li></ul></div>
+    </div>
+    <p class="exam">2024 Q1a: Discuss the importance of learning OOAD to software engineers (6 marks).</p>
+  </div>
+
+  <h3>1.2 Software designer vs software architect</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fb"><span class="t">🏛 Architect = big picture</span>Looks at the <b>entire system</b>: chooses frameworks, data storage and solutions, and decides <b>how components interact</b>. <span class="ann">Higher-level aspects.</span><br><i>Building: the architect plans the major structures and services.</i></div>
+      <span class="vs">vs</span>
+      <div class="box fy"><span class="t">🛋 Designer = details</span>Outlines the solution to a <b>specific problem</b> by designing the <b>details of individual components and their responsibilities</b>. <span class="ann">Lower-level aspects.</span><br><i>Building: the interior designer plans the smaller spaces inside.</i></div>
+    </div>
+    <p>Both need to be detail-oriented, forward-thinking, creative problem solvers who can see the product at both the low and the high level.</p>
+    <p class="exam">2024 Q1b: Difference between a software designer and a software architect (7 marks).</p>
+  </div>
+
+  <h3>1.3 How languages evolved towards OO</h3>
+  <div class="dboard">
+    <p>Each new paradigm fixed the previous one's problem. Read left to right:</p>
+    <div class="era">
+      <div class="box"><span class="t">COBOL, Fortran</span><span class="when">1960s · imperative paradigm</span>
+        <span class="ok">Large programs were broken into <b>subroutines</b>. Processing time was expensive, so <b>global data</b> was kept in one place in memory where every subroutine could reach it.</span>
+        <span class="bad">If the data changed, subroutines could find the global data wasn't what they expected. Data needed better management.</span></div>
+      <div class="box"><span class="t">Algol 68, Pascal</span><span class="when">early 1970s</span>
+        <span class="ok"><b>Scopes and local variables</b>: each procedure has its own variables. <b>Abstract data types</b> (ADTs): the programmer groups related information under a <b>type</b>.</span>
+        <span class="bad">Computers got cheaper and people got more expensive. Software grew quickly, and keeping a program in <b>one file</b> became too hard to maintain.</span></div>
+      <div class="box"><span class="t">C, Modula-2</span><span class="when">mid-1970s</span>
+        <span class="ok">Programs were organised into <b>separate files</b>. In C, each file holds its data and functions, and a <b>header file</b> declares what can be accessed. You could make multiple, unique copies of ADTs.</span>
+        <span class="bad"><span class="hy">An ADT could not inherit from another</span>. You could make as many types as you wanted, but one type could not be declared an extension of another.</span></div>
+      <div class="box fg"><span class="t">Object-oriented (Java, C++, C#)</span><span class="when">1980s → now</span>
+        <span class="ok">OO design aims to: ① make ADTs easier to write ② structure the system around ADTs called <b>classes</b> ③ let one ADT <b>extend</b> another through <b>inheritance</b>.</span>
+        <span>A <b>class</b> replaces the C/Modula-2 file. It defines a type with data plus functions (<b>methods</b>), and acts like a <b>factory</b> that makes objects of that type.</span></div>
+    </div>
+    <p class="exam">2025 Q1b: Unresolved issues of 1970s languages that led to OOP, and the solution OOP offered (13 marks). Your answer is the two "still broken" boxes in the middle, then the green box.</p>
+  </div>
+
+  <h3>1.4 Objects + classes</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fb"><span class="t">Object</span>A real-world element with a <b>physical</b> (customer, car) or <b>conceptual</b> (project, process) existence. Every object has:
+        <ul><li><b>Identity</b>: what distinguishes it from other objects</li><li><b>State</b>: its properties and their current values</li><li><b>Behaviour</b>: externally visible activities that change its state</li></ul></div>
+      <div class="box fy"><span class="t">Class</span>A collection of objects with the same properties and common behaviour. It is the <b>blueprint</b> for objects.
+        <ul><li>Contains <b>attributes</b> (class data) and <b>operations</b> (methods)</li><li>Creating an object from a class = <span class="hy"><b>instantiation</b></span>, so an object is an <b>instance</b> of a class</li></ul></div>
+    </div>
+    <div class="box"><span class="t">OOP features</span>Bottom-up design · programs organised around objects grouped into classes · focus on data plus the methods that act on it · objects interact through functions · reuse by adding features to existing classes. <span class="ann">Languages: C++, Java, Smalltalk, C#, Python, Ruby, PHP.</span></div>
+    <div class="box"><span class="t">History (easy MCQ marks)</span>
+      <b>Simula</b> (1960, Norwegian Computing Centre) = first OO language → <b>Smalltalk</b> (1970, Alan Kay, Xerox PARC, for the Dynabook) = first <i>pure</i> OOPL → <b>Grady Booch</b> (1980s, "Object Oriented Design", for Ada) → <b>Coad</b> (1990s, behavioural ideas) · <b>OMT</b> = James Rumbaugh · <b>OOSE</b> = Ivar Jacobson.</div>
+  </div>
+
+  <h3>1.5 Object-oriented thinking</h3>
+  <div class="dboard">
+    <p><span class="hy">Examine the problem, break it into component parts, and think of those parts as objects.</span> In OO <b>modelling</b>, that means representing key concepts as objects in your software.</p>
+    <div class="flow">
+      <div class="box fy"><span class="t">Organised</span>Related details and functions live in distinct, easy-to-find places</div>
+      <div class="box fg"><span class="t">Flexible</span>Details change in one object (modular) without affecting the rest of the code</div>
+      <div class="box fb"><span class="t">Reusable</span>Less code to write, so programs stay simple</div>
+    </div>
+    <div class="box"><span class="t">Seminar room example</span>Room (number, capacity) · projector (resolution, brightness; powers on and displays an image) · chair (seat dimensions) · person (name, age, occupation; writes on the board). <b>Even inanimate objects "know" their own information</b>: a door knows its frame height and how far it's open.</div>
+    <div class="sticky">Why use objects? <b>O-F-R</b>: <b>O</b>rganised, <b>F</b>lexible, <b>R</b>eusable.</div>
+    <p class="exam">2024 Q1c and 2025 Q4a: Describe object-oriented thinking and why it is useful in software design (6–10 marks).</p>
+  </div>
+
+  <!-- ============ LECTURE 2 ============ -->
+  <span class="tag">LECTURE 02 · SOFTWARE PROCESS</span>
+  <h2 id="s2">2 · Software process, design + CRC</h2>
+
+  <h3>2.1 The software process (it repeats)</h3>
+  <div class="dboard">
+    <div class="flow">
+      <div class="box fp center"><span class="t">Requirements</span>what the client wants</div><span class="arrow">→</span>
+      <div class="box fy center"><span class="t">Conceptual design</span>mock-ups</div><span class="arrow">→</span>
+      <div class="box fy center"><span class="t">Technical design</span>diagrams</div><span class="arrow">→</span>
+      <div class="box fg center"><span class="t">Implementation</span>working code</div><span class="arrow">→</span>
+      <div class="box fb center"><span class="t">Testing</span>must pass</div>
+    </div>
+    <p class="center ann">↺ iterative: loop back as problems are found</p>
+    <p><span class="warn">Many projects fail when this process is skipped</span>, especially when work starts straight away with coding. A Standish Group survey found most project failures come from <b>requirements and design</b> problems.</p>
+    <p class="exam">2024 Q1d: Describe the software process and its stages (6 marks).</p>
+  </div>
+
+  <h3>2.2 Requirements</h3>
+  <div class="dboard">
+    <p><b>Requirements</b> are conditions or capabilities that must be implemented in a product, based on what the client or user asks for. They are <b>the starting point of a project</b>.</p>
+    <div class="box fy"><span class="t">Eliciting requirements = listen, then probe</span>The client wants a one-storey house with a gym, a bathroom, 3 bedrooms and a living room. 👉 <b>No kitchen?</b> Ask! Also: room sizes, overall size, building restrictions, which way it faces, which rooms go close together. <span class="ann">The skill is asking revealing follow-up questions, including about trade-offs.</span></div>
+    <p>Once you start coding on top of assumptions, those assumptions become hard to change. So think like an architect first.</p>
+  </div>
+
+  <h3>2.3 Conceptual vs technical design</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">Conceptual design</span>
+        <ul><li>Identifies the <b>major components, connections and responsibilities</b></li><li>Expressed as <b>conceptual mock-ups</b> (hand-drawn sketches or computer drawings)</li><li>Helps clarify decisions with clients</li><li>Leaves out technical details</li></ul>
+        <i>House: lot, house, kitchen, gym… the kitchen connects to the living room. The gym's responsibility is space and power for exercise.</i></div>
+      <span class="arrow">→</span>
+      <div class="box fb"><span class="t">Technical design</span>
+        <ul><li>Describes <b>how</b> those responsibilities are met</li><li>Splits components into smaller and smaller ones until each can be designed in detail</li><li>Expressed as <b>technical diagrams</b></li><li>Helps coordinate development work</li></ul>
+        <i>House: wiring, plumbing, size of the electrical panel.</i></div>
+    </div>
+    <p><b>Compromise:</b> the client wants an open kitchen, but a support post is needed. Keep communicating. Rework the design if the technical design can't achieve the conceptual one. <span class="hy">Re-designing is cheaper before coding starts.</span> Bigger systems need more design time.</p>
+    <p class="exam">2025 Q2a: Explain the two main types of design in OO design (6 marks).</p>
+  </div>
+
+  <h3>2.4 CRC cards (Class · Responsibility · Collaborator)</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="crc" role="img" aria-label="CRC card for a Bank Account">
+        <div class="h">Class name: BankAccount</div>
+        <div class="l"><small>Responsibilities</small>Know balance<br>Deposit money<br>Withdraw money</div>
+        <div class="r"><small>Collaborators</small>Customer<br>Transaction</div>
+      </div>
+      <div class="box"><span class="t">Draw it, then label</span>
+        <ul><li><b>Top:</b> class (component) name</li><li><b>Left:</b> responsibilities</li><li><b>Right:</b> collaborators = the other classes it works with to do its job (its <b>connections</b>)</li></ul></div>
+    </div>
+    <div class="row">
+      <div class="box fg"><span class="t">Why use them?</span>
+        <ul><li>Cheap, editable and widely available</li><li>Sort information into manageable pieces</li><li><b>You can physically rearrange them</b>: put collaborating cards together to <span class="hy">prototype and simulate</span> the system and find gaps in the design</li><li>Force you to keep breaking components down</li></ul></div>
+      <div class="box fp"><span class="t">CRC vs use-case diagram</span>
+        <ul><li><b>CRC</b>: the <b>classes</b> inside the system, what each one does, and who it works with. Used in <b>conceptual design</b>.</li><li><b>Use case</b>: the <b>actors</b> (users) and what they can do <b>with</b> the system. It describes requirements from the user's side.</li></ul>
+        <small class="sub">The use-case side isn't on these slides. It's standard UML.</small></div>
+    </div>
+    <p class="exam">2025 Q2c: Describe CRC and explain how it differs from a use-case diagram (10 marks).</p>
+  </div>
+
+  <!-- ============ LECTURE 3 ============ -->
+  <span class="tag">LECTURE 03 · OBJECT-ORIENTED MODELLING</span>
+  <h2 id="s3">3 · OO modelling + the 4 design principles</h2>
+
+  <h3>3.1 Where design sits</h3>
+  <div class="dboard">
+    <div class="flow">
+      <div class="box fp center">Understand requirements<br><small>problem space</small></div><span class="arrow">→</span>
+      <div class="box fy center"><b>DESIGN</b><br><small>works in both spaces, repeatedly</small></div><span class="arrow">→</span>
+      <div class="box fg center">Build product<br><small>solution space</small></div>
+    </div>
+    <p>OO design describes concepts as <b>objects</b>, which <span class="hy">both users and developers understand</span>, so they can discuss complex problems in common terms.</p>
+    <ul><li><b>Conceptual design</b> uses OO <b>analysis</b> to find the key objects and break the problem into manageable pieces.</li><li><b>Technical design</b> uses OO <b>design</b> to refine object details (attributes and behaviours).</li></ul>
+  </div>
+
+  <h3>3.2 Three categories of objects</h3>
+  <div class="dboard">
+    <div class="flow">
+      <div class="box fy"><span class="t">Entity</span>A real-world thing in the <b>problem space</b>: chair, building, customer. Knows its own attributes and can modify itself by rules. <span class="ann">You find these first.</span></div>
+      <div class="box fb"><span class="t">Boundary</span>Sits <b>between systems</b>: the user interface, or an object that gets data from the Internet or another system.</div>
+      <div class="box fg"><span class="t">Control</span><b>Coordinates</b> other objects and receives events. Found when you break down a big object. <span class="ann">e.g. a Mediator, which keeps objects loosely coupled.</span></div>
+    </div>
+    <div class="sticky"><b>E-B-C</b>: "<b>E</b>very <b>B</b>oy <b>C</b>oordinates". Entity, Boundary, Control.</div>
+    <p>Software isn't only entity objects. Organising it into all three makes the code flexible, reusable and maintainable.</p>
+    <p class="exam">2025 Q2b: Explain the three categories of objects (9 marks).</p>
+  </div>
+
+  <h3>3.3 Software models + UML</h3>
+  <div class="dboard">
+    <p>Models help you understand and organise the design of objects. They also serve as <b>design documentation</b>. <span class="warn">Keep critiquing them</span> to make sure they solve the original problem and stay reusable, flexible and maintainable.</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Visual notation = UML</span><b>Unified Modelling Language</b>. Different UML diagrams focus on different software issues.</div>
+      <div class="box fy"><span class="t">Two kinds of model</span><ul><li><b>Static / structural</b>: what objects do and how they relate (e.g. class diagram)</li><li><b>Dynamic / behavioural</b>: how objects behave and interact over time (e.g. sequence diagram)</li></ul></div>
+    </div>
+    <p class="exam">2025 Q3a: Visual notation for software models and their benefits (5 marks). 2025 Q3b: Two kinds of model and the issues they focus on (8 marks).</p>
+  </div>
+
+  <h3>3.4 The 4 major design principles</h3>
+  <div class="dboard">
+    <div class="sticky"><b>A-E-D-G</b>: "<b>A</b>ll <b>E</b>ngineers <b>D</b>raw <b>G</b>raphs". Abstraction, Encapsulation, Decomposition, Generalization.</div>
+
+    <div class="box fy"><span class="t">① Abstraction: simplify to the essentials</span>
+      Simplify a concept, <b>ignoring unimportant details</b> and keeping the essentials, <span class="hy">within some context</span>.
+      <ul><li><b>Rule of least astonishment</b>: capture the essential attributes and behaviours, with no surprises and nothing outside its scope</li><li>Context changes what's essential: a "person" means nothing until you know its purpose</li><li>Two parts: <b>basic attributes</b>, which never disappear even if their values change (a lion's <i>age</i>), and <b>basic behaviours</b> (hunt, eat, sleep)</li><li>Student app → attributes: courses, grades, ID · behaviours: study, do assignments, attend lectures</li><li>In OO, abstraction maps most directly to a <b>class</b>. Benefit: designs that are focused, concise and easy to understand.</li></ul></div>
+
+    <div class="box fb"><span class="t">② Encapsulation: the capsule</span>
+      Three ideas:
+      <ol><li><b>Bundle</b> data and the functions that act on it into one self-contained object</li><li><b>Expose</b> some data and functions to other objects, through an interface</li><li><b>Restrict</b> some data and functions to inside the object only</li></ol>
+      <ul><li><b>Integrity and security</b>: data can't be changed by direct assignment, and sensitive data isn't revealed</li><li><b>Changeable implementation</b>: callers use the same interface even when the inside changes</li><li><b>Black box</b>: the inner workings don't matter to the outside. This creates an abstraction barrier, reduces complexity and increases reuse.</li><li>A lion knows the food it hunts, not the animals on other continents</li></ul></div>
+
+    <div class="box fp"><span class="t">③ Decomposition: whole ⇄ parts</span>
+      Split a whole into parts, <b>or</b> combine parts into a whole. Rule: look at the whole's <b>responsibilities</b> and separate them into parts, each with one specific responsibility. Each part is its own class (e.g. a car → engine, wheels, seats…).
+      <br><b>Things to decide:</b> is the number of parts fixed or dynamic? What are their lifetimes? Are parts shared? <span class="ann">The three relationship types are in §5.</span></div>
+
+    <div class="box fg"><span class="t">④ Generalization: factor out what's common</span>
+      Reduces <b>redundancy</b>. Methods generalise a behaviour so it works on different data. In OO it's done with <b>inheritance</b>:
+      <ul><li><b>Parent = superclass</b> (general) → <b>child = subclass</b> (specialised, adds its own attributes and behaviours)</li><li>Many children can inherit from one parent. Example: Cat and Dog → superclass Animal.</li><li>Benefits: change shared code <b>once</b> in the superclass · add new subclasses easily · more robust, reusable code</li></ul></div>
+
+    <p class="exam">2024 Q2a: Discuss the 4 design principles: meaning and practical use (13 marks). 2025 Q1a: Identify the principles and their basic concepts (12 marks).</p>
+  </div>
+
+  <h3>3.5 User stories → objects</h3>
+  <div class="dboard">
+    <div class="box fy center big">As a <u>&nbsp;role&nbsp;</u>, I want to <u>&nbsp;goal&nbsp;</u> so that <u>&nbsp;reason&nbsp;</u>.</div>
+    <p>A <b>user story</b> is a requirement, stated in natural language, usually from the end-user's point of view. The "so that" part can be left out if the reason is obvious.</p>
+    <div class="flow">
+      <div class="box fb"><span class="t">Nouns → objects</span>online shopper, item, shopping cart</div>
+      <div class="box fg"><span class="t">Verbs → responsibilities</span>add, purchase (the cart's jobs)</div>
+      <div class="box fp"><span class="t">Connections</span>1 shopper ↔ 1 cart · 1 cart holds many items</div>
+    </div>
+    <div class="box"><span class="t">Apply it: 2024 Q3 (the "Thing" lending app)</span>
+      <b>Classes:</b> Owner · Thing · Photograph · Contact (the borrower).<br>
+      <b>Contact attributes:</b> name, phone, email, address · <b>behaviours:</b> add, edit, delete, plus <code>isBorrowing()</code>, because a contact can only be edited or deleted when they aren't borrowing anything.<br>
+      <b>Thing:</b> title, maker, description, length × width × height, status ("Available" / "Borrowed"), borrower.<br>
+      <b>Relationships:</b> Owner ◇— Thing (aggregation, 0..*) · Thing ◆— Photograph (composition, 0..1: the photo is deleted with the thing) · Thing —— Contact (association, borrowed by, 0..1).</div>
+    <p class="exam">2024 Q3a–c: Identify classes from user stories, draw the UML with relationships and multiplicity, and list the contact's attributes and behaviours (25 marks).</p>
+  </div>
+
+  <!-- ============ LECTURE 4 ============ -->
+  <span class="tag">LECTURE 04 · ABSTRACTION + ENCAPSULATION IN JAVA + UML</span>
+  <h2 id="s4">4 · UML class diagrams ⇄ Java</h2>
+
+  <h3>4.1 Why class diagrams?</h3>
+  <div class="dboard">
+    <p>Architect's <b>sketch</b> = CRC card / mock-up: quick, good for the client. Builder's <b>blueprint</b> = <span class="hy">UML class diagram</span>: more detailed, close to the code, and easy to turn into Java classes. It's used to communicate <b>technical design</b>.</p>
+  </div>
+
+  <h3>4.2 CRC card → class diagram → Java (abstraction)</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="crc" role="img" aria-label="Food CRC card">
+        <div class="h">Food</div>
+        <div class="l"><small>Responsibilities</small>Know grocery ID<br>Know name<br>Know manufacturer<br>Know expiry date<br>Know price<br>Check if on sale</div>
+        <div class="r"><small>Collaborators</small>–</div>
+      </div>
+      <span class="arrow">→</span>
+      <div class="uml"><div>Food</div>
+        <div><span class="lbl">properties = member variables</span>groceryID: String<br>name: String<br>manufacturer: String<br>expiryDate: Date<br>price: double</div>
+        <div><span class="lbl">operations = methods</span>isOnSale(date: Date): boolean</div></div>
+    </div>
+    <div class="row">
+      <div class="box fy"><span class="t">Templates (learn them)</span>Property: <code>name : type</code><br>Operation: <code>name(param: type) : returnType</code><br><span class="ann">Class diagrams separate data from behaviour. CRC cards mix them together.</span></div>
+      <div class="box"><span class="t">Mapping (works both ways)</span>class box → <code>class</code> · properties → member variables · operations → methods</div>
+    </div>
+<pre>public class Food {
+    public String groceryID;  public String name;
+    public String manufacturer;  public Date expiryDate;
+    public double price;
+    public boolean isOnSale(Date date) { }
+}</pre>
+  </div>
+
+  <h3>4.3 Practice: code → diagram (the slide exercise)</h3>
+  <div class="dboard">
+    <div class="row">
+<pre>public class ClickCounter {
+  private int count;
+  public ClickCounter() { count = 0; }
+  public void click() { count++; }
+  public void setClickCount(int clickCount)
+      { count = clickCount; }
+  public int getClickCount() { return count; }
+}</pre>
+      <span class="arrow">→</span>
+      <div class="uml"><div>ClickCounter</div><div>- count: int</div><div>+ click(): void<br>+ setClickCount(clickCount: int): void<br>+ getClickCount(): int</div></div>
+    </div>
+    <p class="sub">The constructor isn't listed. <code>-</code> = private, <code>+</code> = public.</p>
+  </div>
+
+  <h3>4.4 Encapsulation in UML: <code>-</code> and <code>+</code></h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="uml"><div>Student</div><div>- gpa: float<br>- degreeProgram: String</div><div>+ getGPA(): float<br>+ setGPA(float)<br>+ getDegreeProgram(): String<br>+ setDegreeProgram(String)</div></div>
+      <div class="box"><span class="t">Read it</span>
+        <ul><li><b><code>-</code> private</b>: only accessible inside the class (the data is hidden)</li><li><b><code>+</code> public</b>: anyone can call it. These public methods are the <span class="hy">"gate"</span> to the data.</li><li><b>Getter</b> <code>get&lt;Attribute&gt;()</code>: retrieves private data</li><li><b>Setter</b> <code>set&lt;Attribute&gt;()</code>: changes private data <b>safely</b></li></ul></div>
+    </div>
+<pre>public void setDegreeProgram(String newDegreeProgram) {
+    <b>if (gpa > 2.7)</b> { degreeProgram = newDegreeProgram; }   // only allowed if GPA > 2.7
+}</pre>
+    <p>Encapsulation protects the class, gives other classes an interface of approved methods, and hides how it works inside. Outside classes only care that methods return the right output.</p>
+  </div>
+
+  <!-- ============ LECTURE 5 ============ -->
+  <span class="tag">LECTURE 05 · DECOMPOSITION IN JAVA + UML</span>
+  <h2 id="s5">5 · Decomposition: association, aggregation, composition</h2>
+
+  <h3>5.1 From loose to tight</h3>
+  <div class="dboard">
+    <div class="ladder">
+      <div class="box fb"><span class="t">Association: "uses"</span>A <b>loose</b> relationship. Two <b>independent</b> objects interact for a while. Neither owns the other. If one is destroyed, the other continues. Any numbers on each side.</div>
+      <span class="arrow">→</span>
+      <div class="box fy"><span class="t">Aggregation: weak "has-a"</span>A whole has parts, and <b>parts can be shared</b>. Both can <b>exist independently</b>.</div>
+      <span class="arrow">→</span>
+      <div class="box fp"><span class="t">Composition: strong "has-a"</span>The parts are <b>exclusive</b> to the whole. Destroy the whole and the parts die too. You reach parts only through the whole. <span class="ann">The most dependent of the three.</span></div>
+    </div>
+    <div class="sticky">Plain line → <b>hollow</b> ◇ → <b>filled</b> ◆. The more ink, the tighter the bond. The diamond always sits on the <b>whole</b>.</div>
+  </div>
+
+  <h3>5.2 Draw them</h3>
+  <div class="dboard">
+    <div class="rel">
+      <figure class="box" style="margin:0">
+        <svg viewBox="0 0 360 110" role="img" aria-label="Association: Person 0..* to Hotel 0..*">
+          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">Person</text>
+          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">Hotel</text>
+          <line class="u-line" x1="116" y1="53" x2="244" y2="53"/>
+          <text class="u-m" x="140" y="42">0..*</text><text class="u-m" x="220" y="42">0..*</text>
+        </svg>
+        <figcaption class="center"><b>Association</b>: a plain line<br><small class="sub">also Student–Sport, Wine–Food</small></figcaption>
+      </figure>
+      <figure class="box" style="margin:0">
+        <svg viewBox="0 0 360 110" role="img" aria-label="Aggregation: Airliner with hollow diamond 0..* to CrewMember 0..*">
+          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">Airliner</text>
+          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">CrewMember</text>
+          <polygon class="u-hollow" points="116,53 132,44 148,53 132,62"/>
+          <line class="u-line" x1="148" y1="53" x2="244" y2="53"/>
+          <text class="u-m" x="132" y="34">0..*</text><text class="u-m" x="220" y="42">0..*</text>
+        </svg>
+        <figcaption class="center"><b>Aggregation</b>: hollow ◇ on the whole<br><small class="sub">also PetStore–Pet, Course–Student, Bookshelf–Book</small></figcaption>
+      </figure>
+      <figure class="box" style="margin:0">
+        <svg viewBox="0 0 360 110" role="img" aria-label="Composition: House with filled diamond to Room 1..*">
+          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">House</text>
+          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">Room</text>
+          <polygon class="u-solid" points="116,53 132,44 148,53 132,62"/>
+          <line class="u-line" x1="148" y1="53" x2="244" y2="53"/>
+          <text class="u-m" x="220" y="42">1..*</text>
+        </svg>
+        <figcaption class="center"><b>Composition</b>: filled ◆ on the whole<br><small class="sub">also Human–Brain, Employee–salary</small></figcaption>
+      </figure>
+    </div>
+    <p><b>Multiplicity:</b> <code>0..*</code> = zero or more · <code>1..*</code> = one or more. The number goes next to the class it counts. <i>"An Airliner has 0..* crew members; a CrewMember can belong to 0..* airliners."</i></p>
+  </div>
+
+  <h3>5.3 Spot it in Java</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fb"><span class="t">Association</span>The other object is <b>passed in as a parameter</b>, used, and not kept.
+<pre>public class Student {
+  public void play(Sport sport) {
+    execute.play(sport);
+  }
+}</pre></div>
+      <div class="box fy"><span class="t">Aggregation</span>A <b>list</b> that starts empty, plus an <b>add()</b> method. The parts come from outside.
+<pre>public class Airliner {
+  private ArrayList&lt;CrewMember&gt; crew;
+  public Airliner() {
+    crew = new ArrayList&lt;CrewMember&gt;();
+  }
+  public void add(CrewMember crewMember) { … }
+}</pre></div>
+      <div class="box fp"><span class="t">Composition</span>The part is <b>created with <code>new</code> inside the whole's constructor</b>. It isn't passed in from outside.
+<pre>public class House {
+  private Room room;
+  public House() {
+    room = new Room();
+  }
+}</pre></div>
+    </div>
+    <p class="exam">2024 Q2b: Present and discuss the three types of relationship in decomposition (6 marks). 2025 Q3c: Airliner ◇ CrewMember → Java and name the relationship (aggregation) (4 marks). 2025 Q3d: PetStore code → UML (PetStore ◇—0..* Pet, aggregation) (8 marks).</p>
+  </div>
+
+  <h3>5.4 The Dog-and-Food question</h3>
+  <div class="dboard">
+    <p class="exam">2025 Q6b (11 marks): The UML shows Dog ◇— Food (Dog has <code>-food: Food</code> and <code>+eatFood(Food): String</code>). Is this correct?</p>
+    <div class="row">
+      <div class="box fp"><span class="t">Answer: not correct</span>A dog doesn't <b>own</b> its food as a part of itself, and the food isn't a lasting part of the dog. Food is given to the dog, it interacts with it briefly, and both exist independently. So it's <b>association</b>, not aggregation. Remove the <code>food</code> attribute and pass food in as a parameter.</div>
+      <div class="uml"><div>Dog</div><div>- name: String</div><div>+ eat(food: Food): void</div></div>
+    </div>
+    <p class="sub">Draw Dog —— Food with a plain line. That's the same pattern as Student.play(Sport) in 5.3.</p>
+  </div>
+
+  <!-- ============ DRILL ============ -->
+  <span class="tag">EXAM DRILL</span>
+  <h2 id="s6">6 · Exam drill</h2>
+
+  <h3>6.1 In-scope questions from past papers (cover the § and answer)</h3>
+  <div class="dboard">
+    <ol>
+      <li>Discuss the importance of learning OOAD to software engineers. <span class="ann">§1.1</span></li>
+      <li>Difference between a software designer and a software architect. <span class="ann">§1.2</span></li>
+      <li>Unresolved issues with 1970s languages that led to OOP, and OOP's solution. <span class="ann">§1.3</span></li>
+      <li>Describe object-oriented thinking and why it's useful in software design. <span class="ann">§1.5</span></li>
+      <li>Describe the software process and its stages. <span class="ann">§2.1</span></li>
+      <li>Explain the two main types of design in OO design. <span class="ann">§2.3</span></li>
+      <li>Describe CRC and how it differs from a use-case diagram. <span class="ann">§2.4</span></li>
+      <li>Explain the three categories of objects. <span class="ann">§3.2</span></li>
+      <li>Visual notation for software models, plus the benefits of models. Two kinds of model. <span class="ann">§3.3</span></li>
+      <li>Identify and discuss the 4 design principles. <span class="ann">§3.4</span></li>
+      <li>From user stories: classes, a UML diagram with multiplicity, contact attributes and behaviours. <span class="ann">§3.5</span></li>
+      <li>Three types of relationship in decomposition. <span class="ann">§5.1–5.2</span></li>
+      <li>Airliner–CrewMember UML → Java and name the relationship. <span class="ann">§5.3</span></li>
+      <li>PetStore code → UML. <span class="ann">§5.3</span></li>
+      <li>Is Dog ◇ Food correct? If not, give a better design. <span class="ann">§5.4</span></li>
+    </ol>
+  </div>
+
+  <h3>6.2 Predicted (from slide examples he hasn't used yet)</h3>
+  <div class="dboard">
+    <ul>
+      <li>Convert the <b>ClickCounter</b> code to a class diagram, or the <b>Student</b> diagram to Java. <span class="ann">§4.3–4.4</span></li>
+      <li>Turn the <b>Food</b> CRC card into a class diagram and Java class. <span class="ann">§4.2</span></li>
+      <li>What do <code>-</code> and <code>+</code> mean? What are getters and setters for? <span class="ann">§4.4</span></li>
+      <li>Explain the 3 ideas behind encapsulation and how it helps integrity and security. <span class="ann">§3.4②</span></li>
+      <li>House–Room or Human–Brain → UML and Java (composition). <span class="ann">§5.2–5.3</span></li>
+      <li>What is eliciting requirements? Use the house example. <span class="ann">§2.2</span></li>
+      <li>Object: identity, state, behaviour. Class vs object, instantiation. <span class="ann">§1.4</span></li>
+      <li>Write a user story and pick out the objects. <span class="ann">§3.5</span></li>
+    </ul>
+  </div>
+
+  <div class="box"><span class="t">Just in case: generalization in Java (taught after the midterm)</span>
+    Subclass inherits from a class: <code>class Lion <b>extends</b> Animal</code> (UML: hollow triangle ▷ pointing at the parent). Class implements an interface: <code>class Lion <b>implements</b> IAnimal</code> (UML: dashed line with a hollow triangle).</div>
+  <p class="skip">past-paper questions from later lectures: interface inheritance and multiple-inheritance problems, sequence diagrams, coupling and cohesion metrics, design complexity, separation of concerns, information hiding, conceptual integrity, design patterns.</p>
+
+  <style>
+    .pq{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0}
+    .pq .q{font-weight:700}
+    .pq details{margin-top:6px}
+    .pq summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none;user-select:none}
+    .pq summary::-webkit-details-marker{display:none}
+    .pq summary::before{content:"▸ Show answer"}
+    .pq details[open] summary::before{content:"▾ Hide answer"}
+    .pq .a{margin-top:6px;padding:8px 10px;border-left:4px solid var(--green);background:var(--g);border-radius:6px}
+    .pq pre{white-space:pre-wrap;overflow-x:auto;margin:6px 0 0;font-size:.9em}
+    .tier{margin:18px 0 4px;color:var(--red);font-weight:700}
+    .pq-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .pq-btns button{font:inherit;padding:6px 12px;border-radius:8px;border:1.5px solid var(--ink);background:var(--y);color:var(--ink);cursor:pointer}
+  </style>
+
+  <h2 id="s7">7 · Predicted midterm (practice mode)</h2>
+  <p class="ann">Answer out loud or on paper first, then open the answer. Mark misses in red.</p>
+  <div class="pq-btns">
+    <button type="button" onclick="document.querySelectorAll('#pqset details').forEach(d=>d.open=false)">Hide all answers</button>
+    <button type="button" onclick="document.querySelectorAll('#pqset details').forEach(d=>d.open=true)">Show all answers</button>
+  </div>
+
+  <div id="pqset">
+  <div class="tier">Near-certain</div>
+
+  <div class="pq"><div class="q">1. State and explain the four design principles.</div><details><summary></summary><div class="a">
+    <b>A E D G</b><br>
+    <b>Abstraction</b>: simplify a concept to its essentials, ignoring unimportant details, within some context.<br>
+    <b>Encapsulation</b>: bundle data and the functions that use it into one object; expose some parts, restrict others.<br>
+    <b>Decomposition</b>: break a whole into parts that are easier to understand and solve (and combine parts into a whole).<br>
+    <b>Generalization</b>: pull common characteristics into a parent class to reduce repetition, so subclasses reuse them.
+  </div></details></div>
+
+  <div class="pq"><div class="q">2. Differentiate between a software designer and a software architect.</div><details><summary></summary><div class="a">
+    <b>Designer</b>: outlines the solution to a specific problem by designing the details of individual components and their responsibilities (lower-level).<br>
+    <b>Architect</b>: designs the high-level structure: the major components and how they fit together into the whole system.<br>
+    <i>Building: the architect plans the building, the interior designer plans the rooms.</i>
+  </div></details></div>
+
+  <div class="pq"><div class="q">3. Differentiate between conceptual design and technical design.</div><details><summary></summary><div class="a">
+    <b>Conceptual</b>: identifies the major components, their connections and responsibilities. Expressed as mock-ups (sketches). No technical detail. Used to clarify with the client.<br>
+    <b>Technical</b>: describes how each component is implemented: its attributes, methods and details. Expressed as technical diagrams (UML class diagrams) for developers.
+  </div></details></div>
+
+  <div class="pq"><div class="q">4. State the three categories of objects, with an example of each.</div><details><summary></summary><div class="a">
+    <b>Entity</b>: represents a real-world thing and its data. <i>e.g. Student, Food.</i><br>
+    <b>Boundary</b>: sits at the edge of the system and talks to users or outside systems. <i>e.g. a login screen, a sensor.</i><br>
+    <b>Control</b>: coordinates and manages the other objects. <i>e.g. a checkout controller.</i>
+  </div></details></div>
+
+  <div class="pq"><div class="q">5. What is a CRC card? Draw one for a Food item in a grocery store.</div><details><summary></summary><div class="a">
+    <b>CRC = Class, Responsibility, Collaborator.</b> An index card used in conceptual design to record a component, what it must do or know, and which other components it works with.<br>
+    Layout: class name on top; responsibilities on the left; collaborators on the right.
+    <pre>┌──────────── Food ─────────────┐
+│ Responsibilities │ Collaborators│
+│ know grocery ID  │ Grocery Store│
+│ know name        │              │
+│ know manufacturer│              │
+│ know expiry date │              │
+│ know price       │              │
+│ know if on sale  │              │
+└───────────────────────────────┘</pre>
+  </div></details></div>
+
+  <div class="pq"><div class="q">6. Convert the Food class diagram to Java.<br><code>Food | groceryID: String, name: String, manufacturer: String, expiryDate: Date, price: double | isOnSale(date: Date): boolean</code></div><details><summary></summary><div class="a">
+    <pre>public class Food {
+    public String groceryID;
+    public String name;
+    public String manufacturer;
+    public Date expiryDate;
+    public double price;
+
+    public boolean isOnSale(Date date) {
+    }
+}</pre>
+    Class name → class. Properties → member variables. Operations → methods.
+  </div></details></div>
+
+  <div class="tier">Very likely</div>
+
+  <div class="pq"><div class="q">7. Why is OOAD important? What does OO thinking give you?</div><details><summary></summary><div class="a">
+    OOAD turns requirements into a design that is <b>flexible, reusable and maintainable</b>, and it breaks a complex problem into manageable objects before any code is written.<br>
+    OO thinking makes code <b>Organised</b> (related details live in one place), <b>Flexible</b> (change one object without breaking the rest) and <b>Reusable</b> (objects can be used again elsewhere).
+  </div></details></div>
+
+  <div class="pq"><div class="q">8. Explain how programming languages moved towards objects (1960s to 1980s).</div><details><summary></summary><div class="a">
+    <b>1960s, COBOL/Fortran</b>: global data. Any change could break code anywhere.<br>
+    <b>1970s, Algol/Pascal</b>: local variables and abstract data types (ADTs).<br>
+    <b>C/Modula-2</b>: separate files and header files, but ADTs could not inherit, so code was repeated.<br>
+    <b>1980s, OOP</b>: classes and inheritance solved this.
+  </div></details></div>
+
+  <div class="pq"><div class="q">9. What is a model? Differentiate between static and dynamic models. What is UML?</div><details><summary></summary><div class="a">
+    <b>Model</b>: a simplified representation of the system used to understand and communicate the design.<br>
+    <b>Static</b>: shows structure (what exists). <i>e.g. a class diagram.</i><br>
+    <b>Dynamic</b>: shows behaviour over time (what happens). <i>e.g. a sequence diagram.</i><br>
+    <b>UML</b> = Unified Modelling Language, the standard visual notation for software models.
+  </div></details></div>
+
+  <div class="pq"><div class="q">10. What do <code>-</code> and <code>+</code> mean in a class diagram? What are getters and setters, and why use them?</div><details><summary></summary><div class="a">
+    <code>-</code> = private (only accessible inside the class). <code>+</code> = public (accessible from other classes).<br>
+    <b>Getter</b> (<code>get&lt;Attribute&gt;</code>): retrieves private data.<br>
+    <b>Setter</b> (<code>set&lt;Attribute&gt;</code>): changes private data in a safe, approved way.<br>
+    Why: they are the "gate" to the data, which prevents unexpected direct changes and <b>preserves data integrity</b>.
+  </div></details></div>
+
+  <div class="pq"><div class="q">11. Write a user story for a student portal app.</div><details><summary></summary><div class="a">
+    Format: <b>As a</b> &lt;role&gt;, <b>I want</b> &lt;goal&gt;, <b>so that</b> &lt;benefit&gt;.<br>
+    <i>As a student, I want to view my results so that I can track my GPA.</i><br>
+    The nouns (student, results, GPA) become candidate objects and attributes.
+  </div></details></div>
+
+  <div class="pq"><div class="q">12. State the three ideas of encapsulation.</div><details><summary></summary><div class="a">
+    ① Data and the functions that manipulate it are <b>bundled</b> into a self-contained object.<br>
+    ② Data and functions can be <b>exposed</b> (made accessible) to other objects.<br>
+    ③ Data and functions can be <b>restricted</b> to inside the object only.
+  </div></details></div>
+
+  <div class="tier">If Lecture 05 is in scope</div>
+
+  <div class="pq"><div class="q">13. State the three decomposition relationships and differentiate between them.</div><details><summary></summary><div class="a">
+    <b>Association</b>: a loose relationship; the objects interact for a while but are completely independent. Plain line.<br>
+    <b>Aggregation</b>: a weak "has-a". The whole has parts, but both can exist without each other. Hollow diamond ◇ on the whole.<br>
+    <b>Composition</b>: a strong "has-a". The part cannot exist without the whole; destroy the whole and the parts go too. Filled diamond ◆ on the whole.
+  </div></details></div>
+
+  <div class="pq"><div class="q">14. Name the relationship and draw it: (a) Airliner–Crew Member (b) House–Room (c) Student–Sport.</div><details><summary></summary><div class="a">
+    (a) <b>Aggregation</b>: <code>Airliner ◇───── CrewMember</code>, <code>0..*</code> on both ends.<br>
+    (b) <b>Composition</b>: <code>House ◆───── Room</code>, <code>1..*</code> at the Room end.<br>
+    (c) <b>Association</b>: <code>Student ───── Sport</code>, <code>0..*</code> on both ends.
+  </div></details></div>
+
+  <div class="pq"><div class="q">15. Write the Java for (a) aggregation, Airliner and CrewMember, and (b) composition, House and Room.</div><details><summary></summary><div class="a">
+    <pre>// (a) aggregation: list starts empty, parts are added from outside
+public class Airliner {
+    private ArrayList&lt;CrewMember&gt; crew;
+    public Airliner() {
+        crew = new ArrayList&lt;CrewMember&gt;();
+    }
+    public void add(CrewMember crewMember) { ... }
+}
+
+// (b) composition: the part is created inside the whole's constructor
+public class House {
+    private Room room;
+    public House() {
+        room = new Room();
+    }
+}</pre>
+  </div></details></div>
+
+  <div class="pq"><div class="q">16. What do <code>0..*</code> and <code>1..*</code> mean?</div><details><summary></summary><div class="a">
+    <code>0..*</code> = zero or more. <code>1..*</code> = one or more (at least one is required).
+  </div></details></div>
+
+  <div class="tier">Wildcards</div>
+
+  <div class="pq"><div class="q">17. During conceptual design, apart from the components themselves, what two critical pieces of information must you specify?</div><details><summary></summary><div class="a">
+    Their <b>responsibilities</b> and their <b>connections</b>.
+  </div></details></div>
+
+  <div class="pq"><div class="q">18. Give the two types of generalization and their Java keywords.</div><details><summary></summary><div class="a">
+    <b>Inheritance</b> → <code>extends</code> (e.g. <code>class Lion extends Animal</code>).<br>
+    <b>Interface</b> → <code>implements</code> (e.g. <code>class Lion implements IAnimal</code>).
+  </div></details></div>
+
+  <div class="pq"><div class="q">19. Write a setter that lets a student change their degree programme only if their GPA is greater than 2.7.</div><details><summary></summary><div class="a">
+    <pre>public void setDegreeProgram(String degreeProgram) {
+    if (gpa &gt; 2.7) {
+        this.degreeProgram = degreeProgram;
+    }
+}</pre>
+  </div></details></div>
+
+  <div class="tier">If it's objective, drill these one-liners</div>
+  <div class="pq"><div class="q">20. Rapid fire</div><details><summary></summary><div class="a">
+    Which symbol means private? <b><code>-</code></b><br>
+    Hollow diamond? <b>Aggregation</b>. Filled diamond? <b>Composition</b>.<br>
+    The "weak has-a"? <b>Aggregation</b>.<br>
+    Which object category talks to the user? <b>Boundary</b>.<br>
+    Which section of the class box holds the methods? <b>The bottom section (operations)</b>.<br>
+    OOP with classes and inheritance came in the <b>1980s</b>. Global data was the <b>1960s</b> (COBOL/Fortran).
+  </div></details></div>
+  </div>
+</main>
+
+<script>
+/* ---------- engine ---------- */
+const W=1500, NS="http://www.w3.org/2000/svg";
+const BOARDS=[];
+const N=(k,x,y,w,s,h)=>({k,x,y,w,s,h});
+const E=(a,b,l,o)=>({a,b,l:l||"",o:o||{}});
+const B=(id,nodes,edges,draw,minH)=>BOARDS.push({id,nodes,edges:edges||[],draw,minH:minH||0});
+const FILL={y:"var(--y)",g:"var(--g)",p:"var(--p)",b:"var(--b)",w:"var(--card)",r:"var(--card)"};
+
+function fallbackRC(svg){
+  const mk=(d,o)=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("stroke",o.stroke||"var(--ink)");p.setAttribute("stroke-width",o.strokeWidth||2);p.setAttribute("fill",o.fill||"none");if(o.strokeLineDash)p.setAttribute("stroke-dasharray",o.strokeLineDash.join(" "));const g=document.createElementNS(NS,"g");g.appendChild(p);return g};
+  const pts=a=>a.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
+  return{rectangle:(x,y,w,h,o={})=>mk(`M${x} ${y} h${w} v${h} h${-w} Z`,o),
+    ellipse:(cx,cy,w,h,o={})=>mk(`M${cx-w/2} ${cy} a${w/2} ${h/2} 0 1 0 ${w} 0 a${w/2} ${h/2} 0 1 0 ${-w} 0`,o),
+    circle:(cx,cy,d,o={})=>mk(`M${cx-d/2} ${cy} a${d/2} ${d/2} 0 1 0 ${d} 0 a${d/2} ${d/2} 0 1 0 ${-d} 0`,o),
+    line:(x1,y1,x2,y2,o={})=>mk(`M${x1} ${y1} L${x2} ${y2}`,o),
+    linearPath:(a,o={})=>mk(pts(a),o), polygon:(a,o={})=>mk(pts(a)+" Z",o),
+    curve:(a,o={})=>mk(a.length===3?`M${a[0][0]} ${a[0][1]} Q${2*a[1][0]-(a[0][0]+a[2][0])/2} ${2*a[1][1]-(a[0][1]+a[2][1])/2} ${a[2][0]} ${a[2][1]}`:pts(a),o),
+    arc:(x,y,w,h,s,e,closed,o={})=>{const p=t=>[x+w/2*Math.cos(t),y+h/2*Math.sin(t)];const a=p(s),b=p(e);return mk(`M${closed?x+" "+y+" L":""}${a[0]} ${a[1]} A${w/2} ${h/2} 0 ${e-s>Math.PI?1:0} 1 ${b[0]} ${b[1]}${closed?" Z":""}`,o)},
+    path:(d,o={})=>mk(d,o)};
+}
+function add(svg,node){svg.appendChild(node);node.querySelectorAll("path").forEach(p=>{["stroke","fill"].forEach(a=>{const v=p.getAttribute(a);if(v&&v.indexOf("var(")===0){p.style[a]=v;p.removeAttribute(a)}})});return node}
+function T(svg,x,y,str,o={}){const t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",y);t.setAttribute("text-anchor",o.anchor||"middle");t.style.fill=o.color||"var(--ink)";t.style.fontFamily=o.mark?"var(--f-mark)":"var(--f-hand)";t.style.fontSize=(o.size||18)+"px";t.style.fontWeight=o.weight||400;if(o.rotate)t.setAttribute("transform",`rotate(${o.rotate} ${x} ${y})`);t.textContent=str;svg.appendChild(t);return t}
+
+function parseRef(v){const [type,keys,g]=v.split(":");return{type,keys:(keys||"").split(","),g:+(g||0)}}
+function rx(v,R,w){if(typeof v==="number")return v;const p=parseRef(v),r=R[p.keys[0]];
+  if(p.type==="r")return r.x+r.w+p.g; if(p.type==="l")return r.x+p.g; if(p.type==="c")return r.x+r.w/2-w/2+p.g; if(p.type==="lw")return r.x-w-p.g; return 0}
+function ry(v,R,h){if(typeof v==="number")return v;const p=parseRef(v),rs=p.keys.map(k=>R[k]);
+  if(p.type==="b")return Math.max(...rs.map(r=>r.y+r.h))+p.g; if(p.type==="t")return rs[0].y+p.g;
+  if(p.type==="m")return rs[0].y+rs[0].h/2-h/2+p.g; if(p.type==="o")return rs[0].y+p.g;
+  if(p.type==="mo"){const a=rs[0],b=rs[rs.length-1];return (a.y+b.y+b.h)/2-h/2+p.g} if(p.type==="a")return rs[0].y-h-p.g; return 0}
+
+function boundary(r,tx,ty,pad){const cx=r.x+r.w/2,cy=r.y+r.h/2;let dx=tx-cx,dy=ty-cy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;let t;
+  if(/oval/.test(r.s)){const a=r.w*0.55,b=r.h*0.67;t=1/Math.sqrt((dx/a)**2+(dy/b)**2);pad=Math.min(pad,4)}
+  else{const hw=r.w/2,hh=r.h/2;t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9)}
+  return[cx+dx*(t+pad),cy+dy*(t+pad)]}
+/* drawn extent of a node: ovals are drawn 1.1w x 1.34h around their text */
+function ext(r){return /oval/.test(r.s)?{x:r.x-r.w*0.05,y:r.y-r.h*0.17,w:r.w*1.1,h:r.h*1.34}:r}
+/* a point on the bottom (dir=1) or top (dir=-1) edge of a node, as close as possible to x=tx */
+function edgeAt(r0,tx,dir,pad){const e=ext(r0),x=Math.max(e.x+0.18*e.w,Math.min(e.x+0.82*e.w,tx));
+  if(/oval/.test(r0.s)){const a=e.w/2,b=e.h/2,cx=e.x+a,cy=e.y+b;return[x,cy+dir*(b*Math.sqrt(Math.max(0,1-((x-cx)/a)**2))+pad)]}
+  return[x,dir>0?e.y+e.h+pad:e.y-pad]}
+/* a port on side s (l/r/t/b) of a node, slid along that side toward v (a y for l/r, an x for t/b); hugs ovals */
+function port(r0,s,v,pad){const e=ext(r0),oval=/oval/.test(r0.s);if(oval)pad=Math.min(pad,4);
+  if(s==="l"||s==="r"){const y=Math.max(e.y+e.h*0.25,Math.min(e.y+e.h*0.75,v)),dir=s==="r"?1:-1;
+    if(oval){const a=e.w/2,b=e.h/2,cy=e.y+b;return[e.x+a+dir*(a*Math.sqrt(Math.max(0,1-((y-cy)/b)**2))+pad),y]}
+    return[s==="r"?e.x+e.w+pad:e.x-pad,y]}
+  const x=Math.max(e.x+e.w*0.2,Math.min(e.x+e.w*0.8,v));return edgeAt(r0,x,s==="b"?1:-1,pad)}
+function side(r0,s,pad){const r=ext(r0),cx=r.x+r.w/2,cy=r.y+r.h/2;return s==="t"?[cx,r.y-pad]:s==="b"?[cx,r.y+r.h+pad]:s==="l"?[r.x-pad,cy]:[r.x+r.w+pad,cy]}
+function head(rc,svg,x,y,fx,fy,col){const a=Math.atan2(y-fy,x-fx),L=15;[0.45,-0.45].forEach(d=>add(svg,rc.line(x,y,x-L*Math.cos(a+d),y-L*Math.sin(a+d),{stroke:col,strokeWidth:2.4,roughness:0.8})))}
+function arrow(rc,svg,p1,p2,o={}){const col=o.color==="blue"?"var(--blue)":o.color==="ink"?"var(--ink)":o.color==="green"?"var(--green)":"var(--red)";
+  const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy)||1,bend=o.bend==null?0.12:o.bend;
+  const c=[(p1[0]+p2[0])/2+(-dy/L)*bend*L,(p1[1]+p2[1])/2+(dx/L)*bend*L];
+  const opt={stroke:col,strokeWidth:2.4,roughness:1.1,bowing:1};if(o.dash)opt.strokeLineDash=[9,7];
+  add(svg,rc.curve([p1,c,p2],opt));
+  if(!o.nohead)head(rc,svg,p2[0],p2[1],c[0],c[1],col);
+  if(o.both)head(rc,svg,p1[0],p1[1],c[0],c[1],col);
+  return c}
+
+function render(cfg,rough_){
+  const host=document.getElementById(cfg.id);if(!host)return;host.innerHTML="";
+  const sizer=document.createElement("div");sizer.className="sizer";const inner=document.createElement("div");inner.className="inner";inner.style.width=W+"px";
+  const svg=document.createElementNS(NS,"svg");inner.appendChild(svg);sizer.appendChild(inner);host.appendChild(sizer);
+  const R={};
+  const ready=n=>[n.x,n.y].every(v=>typeof v==="number"||parseRef(v).keys.every(k=>R[k]));
+  const queue=[...cfg.nodes];let guard=0;
+  while(queue.length&&guard<2000){const n=queue.shift();if(!ready(n)){queue.push(n);guard++;continue}
+    const d=document.createElement("div");d.className="nd "+n.s.split(" ").map(t=>"s-"+t).join(" ");d.style.width=n.w+"px";d.innerHTML=n.h;
+    if((ICONS[cfg.id]||{})[n.k]&&/\bbox\b/.test(n.s))d.classList.add("has-ic");inner.appendChild(d);
+    const h=d.offsetHeight,x=rx(n.x,R,n.w),y=ry(n.y,R,h);d.style.left=x+"px";d.style.top=y+"px";R[n.k]={x,y,w:n.w,h,s:n.s}}
+  if(queue.length)console.error(cfg.id,"unresolved",queue.map(n=>n.k));
+  /* edge geometry first, so curves + labels count toward the board height */
+  const geo=cfg.edges.map(e=>{const A=R[e.a],Bn=R[e.b];if(!A||!Bn)return null;const o=e.o,bend=o.bend==null?0.12:o.bend;
+    const mid=(p1,p2)=>{const ex=p2[0]-p1[0],ey=p2[1]-p1[1],EL=Math.hypot(ex,ey)||1;return[(p1[0]+p2[0])/2+(-ey/EL)*bend*EL,(p1[1]+p2[1])/2+(ex/EL)*bend*EL]};
+    /* the old way: aim at the other box's centre, clip at the outline */
+    const centre=()=>{const ca=[A.x+A.w/2,A.y+A.h/2],cb=[Bn.x+Bn.w/2,Bn.y+Bn.h/2];
+      let p1=o.from?side(A,o.from,8):null,p2=o.to?side(Bn,o.to,8):null;
+      const s1=p1||ca,s2=p2||cb,dx=s2[0]-s1[0],dy=s2[1]-s1[1],L=Math.hypot(dx,dy)||1;
+      const c0=[(s1[0]+s2[0])/2+(-dy/L)*bend*L,(s1[1]+s2[1])/2+(dx/L)*bend*L];
+      if(!p1)p1=boundary(A,c0[0],c0[1],8);if(!p2)p2=boundary(Bn,c0[0],c0[1],10);return[p1,p2]};
+    let cands=[];
+    const tow=(r,sd)=>{const e=ext(r);return sd==="l"||sd==="r"?e.y+e.h/2:e.x+e.w/2};
+    if(o.free||(!!o.from!==!!o.to))cands=[{p:centre(),s:null}];
+    else if(o.from&&o.to)cands=[{p:[port(A,o.from,tow(Bn,o.from),4),port(Bn,o.to,tow(A,o.to),6)],s:[o.from,o.to]}];
+    else{/* port anchoring: candidate routes between the sides that face each other.
+        Rows of boxes share one y (straight arrows); otherwise each end leans toward the other box. */
+      const ea=ext(A),eb=ext(Bn),ov=(a0,a1,b0,b1)=>{const lo=Math.max(a0,b0),hi=Math.min(a1,b1);return hi-lo>12?(lo+hi)/2:null};
+      const yAl=ov(ea.y,ea.y+ea.h,eb.y,eb.y+eb.h),xAl=ov(ea.x,ea.x+ea.w,eb.x,eb.x+eb.w);
+      const ca=[ea.x+ea.w/2,ea.y+ea.h/2],cb=[eb.x+eb.w/2,eb.y+eb.h/2];
+      if(eb.x-(ea.x+ea.w)>16)cands.push({p:[port(A,"r",yAl??cb[1],4),port(Bn,"l",yAl??ca[1],6)],s:["r","l"]});
+      if(ea.x-(eb.x+eb.w)>16)cands.push({p:[port(A,"l",yAl??cb[1],4),port(Bn,"r",yAl??ca[1],6)],s:["l","r"]});
+      if(eb.y-(ea.y+ea.h)>10)cands.push({p:[port(A,"b",xAl??cb[0],4),port(Bn,"t",xAl??ca[0],6)],s:["b","t"]});
+      if(ea.y-(eb.y+eb.h)>10)cands.push({p:[port(A,"t",xAl??cb[0],4),port(Bn,"b",xAl??ca[0],6)],s:["t","b"]});
+      cands.push({p:centre(),s:null})}
+    /* score each route: boxes it cuts (worst) · tips landing next to some other box · arriving almost parallel to the edge it enters */
+    const score=({p:[p1,p2],s})=>{const c=mid(p1,p2),q=[2*c[0]-(p1[0]+p2[0])/2,2*c[1]-(p1[1]+p2[1])/2];let n=0,near=0;
+      Object.entries(R).forEach(([k,r])=>{const own=k===e.a||k===e.b,x0=ext(r),pd=/oval/.test(r.s)?0:(own?6:1);
+        for(let t=own?0.2:0.04;t<=(own?0.8:0.96);t+=0.04){const u=1-t,x=u*u*p1[0]+2*u*t*q[0]+t*t*p2[0],y=u*u*p1[1]+2*u*t*q[1]+t*t*p2[1];
+          const inn=/oval/.test(r.s)?(((x-(x0.x+x0.w/2))/(x0.w/2))**2+((y-(x0.y+x0.h/2))/(x0.h/2))**2<1):(x>x0.x+pd&&x<x0.x+x0.w-pd&&y>x0.y+pd&&y<x0.y+x0.h-pd);if(inn)n++}
+        if(!own)[p1,p2].forEach(p=>{if(p[0]>x0.x-14&&p[0]<x0.x+x0.w+14&&p[1]>x0.y-14&&p[1]<x0.y+x0.h+14)near++})});
+      let ang=s?0:0.6;if(s){const d1=[q[0]-p1[0],q[1]-p1[1]],d2=[p2[0]-q[0],p2[1]-q[1]];
+        [[d1,s[0]],[d2,s[1]]].forEach(([d,sd])=>{const L=Math.hypot(...d)||1,along=(sd==="l"||sd==="r")?Math.abs(d[1])/L:Math.abs(d[0])/L;if(along>0.72)ang+=1})}
+      return n*100+near*40+ang*25};
+    let best=cands[0],bs=score(best);for(let i=1;i<cands.length;i++){const sc=score(cands[i]);if(sc<bs-0.01){best=cands[i];bs=sc}}
+    const [p1,p2]=best.p,c=mid(p1,p2);
+    return{e,p1,p2,c,s:best.s,mid,lab:e.l?[c[0]+(o.lx||0),c[1]+(o.ly||0)]:null}});
+  /* endpoints sharing one side of one box: if any two are crowded, re-space the whole group evenly along that side
+     (in the order of the boxes they lead to) and snap them back onto the outline, so arrowheads never merge */
+  {const grp={};geo.forEach(g=>{if(!g||!g.s)return;[[0,g.e.a,g.s[0],g.e.b],[1,g.e.b,g.s[1],g.e.a]].forEach(([i,k,sd,other])=>{(grp[k+"|"+sd]=grp[k+"|"+sd]||[]).push({g,i,k,sd,other})})});
+    Object.values(grp).forEach(list=>{if(list.length<2)return;const h=list[0].sd==="l"||list[0].sd==="r",cv=a=>(a.i?a.g.p2:a.g.p1)[h?1:0];
+      const vals=list.map(cv).sort((a,b)=>a-b);if(!vals.some((v,j)=>j&&v-vals[j-1]<30))return;
+      const ok=list.map(a=>{const r=ext(R[a.other]);return h?r.y+r.h/2:r.x+r.w/2});list.sort((a,b)=>ok[list.indexOf(a)]-ok[list.indexOf(b)]);
+      const r=ext(R[list[0].k]),lo=h?r.y+r.h*0.15:r.x+r.w*0.15,hi=h?r.y+r.h*0.85:r.x+r.w*0.85;
+      list.forEach((a,j)=>{const v=list.length===1?(lo+hi)/2:lo+(hi-lo)*j/(list.length-1),p=port(R[a.k],a.sd,v,a.i?6:4);
+        if(a.i)a.g.p2=p;else a.g.p1=p;a.g.c=a.g.mid(a.g.p1,a.g.p2);if(a.g.lab)a.g.lab=[a.g.c[0]+(a.g.e.o.lx||0),a.g.c[1]+(a.g.e.o.ly||0)]})})}
+  geo.forEach(g=>{if(g&&Math.hypot(g.p2[0]-g.p1[0],g.p2[1]-g.p1[1])<24)console.warn(cfg.id,"stub arrow",g.e.a,"→",g.e.b)});
+  let H=Math.max(cfg.minH,...Object.values(R).map(r=>r.y+r.h),...geo.filter(Boolean).map(g=>Math.max(g.c[1],g.p1[1],g.p2[1])+(g.lab?Math.max(0,g.lab[1]-g.c[1])+14:0)))+40;
+  inner.style.height=H+"px";svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const rc=rough_?rough_.svg(svg):fallbackRC(svg);
+  const n0=svg.childNodes.length;if(cfg.draw)cfg.draw(rc,svg,R,H);cfg._drawN=[n0,svg.childNodes.length];
+  let seed=7;
+  cfg.nodes.forEach(n=>{const r=R[n.k],toks=n.s.split(" "),f=FILL[toks.find(t=>FILL[t])]||"var(--card)";seed+=3;
+    const o={stroke:toks.includes("r")?"var(--red)":"var(--ink)",strokeWidth:2.2,roughness:1.3,fill:f,fillStyle:"solid",seed};if(toks.includes("dash"))o.strokeLineDash=[10,7];
+    if(toks.includes("oval"))add(svg,rc.ellipse(r.x+r.w/2,r.y+r.h/2,r.w*1.1,r.h*1.34,o));
+    else if(toks.includes("box"))add(svg,rc.rectangle(r.x,r.y,r.w,r.h,o));});
+  const icm=ICONS[cfg.id]||{};
+  Object.keys(icm).forEach(k=>{const r=R[k],f=I[icm[k]];if(!r||!f||!/\bbox\b/.test(r.s))return;try{f(rc,svg,r.x+r.w-36,r.y+34)}catch(e){console.error(cfg.id,k,e)}});
+  const labels=[];
+  geo.forEach(g=>{if(!g)return;const e=g.e,o=e.o;arrow(rc,svg,g.p1,g.p2,o);
+    if(e.l){const d=document.createElement("div");d.className="el"+(o.color==="blue"?" blue":"");d.textContent=e.l;d.style.left=g.lab[0]+"px";d.style.top=g.lab[1]+"px";labels.push(d);g.el=d}});
+  labels.forEach(d=>inner.appendChild(d));
+  /* a label longer than about half its arrow would hide it → move it beside the line instead of on it */
+  geo.forEach(g=>{if(!g||!g.el||g.e.o.lx!=null||g.e.o.ly!=null)return;const dx=g.p2[0]-g.p1[0],dy=g.p2[1]-g.p1[1],L=Math.hypot(dx,dy),w=g.el.offsetWidth,h=g.el.offsetHeight;
+    if(w>0.4*L||(Math.abs(dy)>Math.abs(dx)&&h>0.4*L)){if(Math.abs(dx)>=Math.abs(dy))g.el.style.top=(g.c[1]-h/2-12)+"px";else g.el.style.left=(g.c[0]+w/2+14)+"px"}});
+  cfg._H=H;cfg._host=host;cfg._inner=inner;cfg._sizer=sizer;cfg._R=R;cfg._geo=geo.filter(Boolean);cfg._svg=svg;fit(cfg);
+}
+function fit(cfg){if(!cfg._host)return;const avail=cfg._host.clientWidth||W;let s=Math.min(1,avail/W);if(s<0.6)s=0.6;
+  cfg._inner.style.transform=`scale(${s})`;cfg._sizer.style.width=(W*s)+"px";cfg._sizer.style.height=(cfg._H*s)+"px"}
+window.addEventListener("resize",()=>BOARDS.forEach(fit));
+
+
+const ICONS={};
+const gap=(h)=>`<div style="height:${h}px"></div>`;
+
+/* ===== 0 · memory trees: parent → kids → grandkids, one view per topic ===== */
+const MTC=[["var(--b)","var(--blue)"],["var(--g)","var(--green)"],["var(--p)","var(--red)"],["var(--y)","var(--ink)"]];
+const MTL={x:[0,250,560,1000],w:[210,270,400,420],leaf:[210,290,560,420]};
+function mtH(n){return n.pic?n.ph:n.d?36+n.d.split("\n").length*21:40}
+function mtSpan(n){const own=mtH(n)+14;if(!n.c||!n.c.length)return n._s=own;n._t=n.c.reduce((a,c)=>a+mtSpan(c),0);return n._s=Math.max(own,n._t)}
+function mtPos(n,dep,y){n._dep=dep;n._h=mtH(n);if(!n.c||!n.c.length){n._y=y+n._s/2;return}
+  let cy=y+(n._s-n._t)/2;n.c.forEach(c=>{mtPos(c,dep+1,cy);cy+=c._s});
+  n._y=Math.min(y+n._s-n._h/2-7,Math.max(y+n._h/2+7,(n.c[0]._y+n.c[n.c.length-1]._y)/2))}
+function mtEst(n){const ls=(n.d||"").split("\n");return Math.max(n.t.length*8.2,...ls.map(l=>l.length*6.8))+36}
+function mtW(n,L){return n.w||n._w||(n.c&&n.c.length?L.w:L.leaf)[n._dep]}
+function mtDraw(rc,svg,ox,n,col,seed,L){const d=n._dep,x=ox+L.x[d],w=mtW(n,L),h=n._h,y=n._y-h/2;
+  if(n.pic)n.pic(rc,svg,x,y,w,h);
+  else{const strong=d<2,f=d===0?"var(--y)":strong?col[0]:"var(--card)",st=d===0?"var(--ink)":strong?col[1]:"var(--ink)";
+    add(svg,rc.rectangle(x,y,w,h,{stroke:st,strokeWidth:strong?2.6:1.6,roughness:0.9,fill:f,fillStyle:"solid",seed:seed%997+1}));
+    T(svg,x+12,y+(n.d?25:26),n.t,{anchor:"start",size:d===0?22:d===1?19:17,weight:700,color:d===1?col[1]:"var(--ink)"});
+    if(n.d)n.d.split("\n").forEach((s,i)=>T(svg,x+12,y+47+i*21,s,{anchor:"start",size:15,color:d===0?"var(--ink)":"var(--soft)"}))}
+  {const lv=(n.c||[]).filter(c=>!c.pic&&!(c.c&&c.c.length));if(lv.length){const sw=Math.min(L.leaf[d+1],Math.max(170,...lv.map(mtEst)));lv.forEach(c=>c._w=sw)}
+    if(d+1>=2){const nl=(n.c||[]).filter(c=>c.c&&c.c.length);if(nl.length){const nw=Math.min(L.w[d+1],Math.max(170,...nl.map(mtEst)));nl.forEach(c=>c._w=nw)}}}
+  (n.c||[]).forEach((c,i)=>{const cc=d===0?MTC[i%MTC.length]:col,x1=x+w,y1=n._y,x2=ox+L.x[d+1],y2=c._y,mx=(x1+x2)/2;
+    add(svg,rc.path(`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`,{stroke:cc[1],strokeWidth:2.2,roughness:0.5,seed:(seed+i*7)%997+1}));
+    mtDraw(rc,svg,ox,c,cc,seed*3+i*11+5,L)})}
+function MT(id,tree,L){L=L||MTL;mtSpan(tree);
+  B(id,[N("dg",40,20,1420,"plain",gap(tree._s+10))],[],(rc,svg,R)=>{mtPos(tree,0,R.dg.y+4);mtDraw(rc,svg,R.dg.x,tree,null,id.charCodeAt(2)*13,L)})}
+const mt=(t,d,c,o)=>Object.assign({t,d,c},o||{});
+const mtPic=(w,ph,pic)=>({pic,w,ph});
+
+
+/* SEN 301 memory trees: one per lecture, parent → kids → grandkids */
+MT("t1",mt("INTRO TO OOAD","Lecture 01",[
+  mt("Why learn OOAD","",[mt("without design","hard to change · ripple effect · hard to reuse + maintain"),mt("with design","flexible · reusable · maintainable")]),
+  mt("Architect vs designer","",[mt("Architect = big picture","whole system · frameworks, storage · how parts interact"),mt("Designer = details","one problem · each component + its responsibilities")]),
+  mt("Languages → OO","each fixed the last one's problem",[
+    mt("1960s · COBOL, Fortran","subroutines + GLOBAL data → data changed unexpectedly"),
+    mt("early 70s · Algol 68, Pascal","local variables + ADTs → one file too big"),
+    mt("mid 70s · C, Modula-2","separate files + headers → an ADT can't INHERIT"),
+    mt("1980s → · Java, C++, C#","classes + inheritance: a class = a factory of objects")]),
+  mt("Object","physical or conceptual",[mt("Identity","what makes it unique"),mt("State","its properties + current values"),mt("Behaviour","visible actions that change its state")]),
+  mt("Class","the blueprint",[mt("attributes + operations","data + methods"),mt("instantiation","object = an INSTANCE of a class")]),
+  mt("OO thinking","break the problem into objects",[mt("Organised · Flexible · Reusable","even a door 'knows' its own height")]),
+  mt("History (MCQ)","",[mt("Simula 1960 · first OO language","Smalltalk 1970 (Alan Kay) · first PURE OOPL"),mt("Booch · Coad · Rumbaugh (OMT)","Jacobson (OOSE)")])]));
+
+MT("t2",mt("PROCESS + CRC","software process, design\nLecture 02",[
+  mt("The process","iterative ↺",[mt("requirements → conceptual design","→ technical design → implementation → testing"),mt("skip it and projects fail","most failures = requirements + design problems")]),
+  mt("Requirements","the starting point",[mt("eliciting = listen, then probe","house with no kitchen? ask! sizes, facing, trade-offs")]),
+  mt("Two kinds of design","",[mt("Conceptual","major components, connections, responsibilities\nmock-ups · no technical details"),mt("Technical","HOW they're met · split into smaller parts\ntechnical diagrams"),mt("compromise","re-designing is cheaper before coding")]),
+  mt("CRC card","Class · Responsibility\n· Collaborator",[mt("top · left · right","class name · its jobs · classes it works with"),mt("why use them","cheap · rearrange to simulate the system, find gaps"),mt("vs use-case diagram","CRC = classes inside · use case = actors + what they do")])]));
+
+MT("t3",mt("OO MODELLING","Lecture 03",[
+  mt("Where design sits","",[mt("problem space → DESIGN → solution space","objects = terms users + developers share"),mt("conceptual → OO analysis","technical → OO design")]),
+  mt("3 object categories","",[mt("Entity","real-world thing in the problem space · found first"),mt("Boundary","between systems: UI, data from the internet"),mt("Control","coordinates other objects · e.g. a Mediator")]),
+  mt("Models + UML","UML = the visual notation",[mt("Static / structural","what objects are + how they relate · class diagram"),mt("Dynamic / behavioural","how they act over time · sequence diagram")]),
+  mt("User stories","As a [role], I want [goal]\nso that [reason]",[mt("nouns → objects","online shopper, item, cart"),mt("verbs → responsibilities","add, purchase"),mt("2024 Q3 lending app","Owner ◇ Thing · Thing ◆ Photograph · Thing — Contact")])]));
+
+MT("t4",mt("4 PRINCIPLES","of design · Lecture 03\nA · E · D · G",[
+  mt("Abstraction","keep the essentials",[mt("ignore detail, within a CONTEXT","rule of least astonishment: no surprises"),mt("basic attributes + behaviours","lion: age · hunt, eat, sleep"),mt("maps to a CLASS","")]),
+  mt("Encapsulation","the capsule",[mt("bundle · expose · restrict","data + methods together · interface out · rest hidden"),mt("why","integrity + security · change the inside freely · black box")]),
+  mt("Decomposition","whole ⇄ parts",[mt("one responsibility per part","car → engine, wheels, seats"),mt("decide","fixed or dynamic number? lifetimes? shared?"),mt("3 relationships","association · aggregation · composition (Lecture 05)")]),
+  mt("Generalization","factor out what's common",[mt("inheritance","superclass (general) → subclass (specialised)"),mt("Cat, Dog → Animal","change shared code ONCE · add subclasses easily")])]));
+
+MT("t5",mt("UML ⇄ JAVA","Lecture 04",[
+  mt("Why class diagrams","",[mt("CRC = architect's sketch","class diagram = builder's blueprint, close to code")]),
+  mt("The class box","3 compartments",[mt("top · name","Food"),mt("middle · properties","name : type  →  member variables"),mt("bottom · operations","name(param: type) : returnType  →  methods")]),
+  mt("Visibility","encapsulation in UML",[mt("-  private","only inside the class · the data"),mt("+  public","anyone · the methods are the 'gate'")]),
+  mt("Getters + setters","",[mt("getGPA()","reads private data"),mt("setDegreeProgram()","changes it safely · only if gpa > 2.7")]),
+  mt("Slide examples","",[mt("Food CRC → diagram → Java","isOnSale(date: Date): boolean"),mt("ClickCounter code → diagram","- count: int · constructor not listed")])]));
+
+MT("t6",mt("DECOMPOSITION","Lecture 05\nloose → tight",[
+  mt("Association","\"uses\" · plain line",[mt("independent, interact for a while","neither owns the other"),mt("Java: passed in as a parameter","Student.play(Sport) · Dog.eat(Food)")]),
+  mt("Aggregation","weak \"has-a\" · hollow ◇",[mt("parts can be shared","both exist independently"),mt("Java: empty list + add()","Airliner ◇ CrewMember · PetStore ◇ Pet")]),
+  mt("Composition","strong \"has-a\" · filled ◆",[mt("parts die with the whole","reached only through the whole"),mt("Java: new inside the constructor","House ◆ Room · Human ◆ Brain")]),
+  mt("Multiplicity","",[mt("0..*  ·  1..*","zero or more · one or more · next to the class it counts")]),
+  mt("Dog ◇ Food?","2025 Q6b",[mt("NOT correct → association","food is passed in, not owned")])]));
+
+/* ---------- boot ---------- */
+function boot(){const r=window.rough||null;
+  /* #only=b1a,b5b shows just those boards (handy for checking one diagram) */
+  const m=/^#only=(.+)$/.exec(location.hash);if(m){const ids=decodeURIComponent(m[1]).split(",");
+    document.querySelectorAll("main>*").forEach(el=>{const keep=(el.classList.contains("board")&&ids.includes(el.id))||(el.tagName==="H3"&&el.nextElementSibling&&ids.includes(el.nextElementSibling.id));el.style.display=keep?"":"none"})}
+  BOARDS.forEach(b=>{const el=document.getElementById(b.id);if(el&&el.offsetParent===null)return;try{render(b,r)}catch(e){console.error(b.id,e)}})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
+</script>
+
+<script>
+(function(){const b=document.getElementById("styleSw"),d=document.getElementById("mDia"),x=document.getElementById("mDet");
+  function draw(){BOARDS.forEach(bd=>{const el=document.getElementById(bd.id);if(el&&el.offsetParent!==null&&!el.querySelector("svg"))try{render(bd,window.rough||null)}catch(e){console.error(bd.id,e)}})}
+  function set(m){const dia=m!=="det";d.hidden=!dia;x.hidden=dia;b.textContent=dia?"Switch to detailed notes":"Switch to diagram notes";b.setAttribute("aria-pressed",String(!dia));try{localStorage.setItem("noteStyle",dia?"dia":"det")}catch(e){}requestAnimationFrame(draw)}
+  let m="dia";try{m=localStorage.getItem("noteStyle")||"dia"}catch(e){}
+  set(m);b.addEventListener("click",()=>{set(d.hidden?"dia":"det");window.scrollTo(0,0)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(draw));
+})();
+</script>
+<aside class="bps-cta" aria-label="About Blue Particle Studios">
+  <p><span class="k">Made by Blue Particle Studios</span>Free study notes for students. Blue Particle Studios is a motion design studio in Abuja: we make brand films, ads, launch videos and websites. Share these notes with your class.</p>
+  <div class="btns"><a class="hot" href="/">See our work →</a><a href="/student-notes/">More student notes</a><a href="https://wa.me/2349061950587">WhatsApp us</a></div>
+</aside>
+<footer class="bps-foot"><span>© 2026 Blue Particle Studios · CAC BN 9846749</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
