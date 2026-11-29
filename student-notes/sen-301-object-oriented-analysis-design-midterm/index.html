@@ -134,7 +134,23 @@ pre b{color:var(--red);font-weight:700}
 .inner{position:absolute;left:0;top:0;transform-origin:0 0}
 .inner>svg{position:absolute;left:0;top:0;overflow:visible}
 .nd{position:absolute;padding:12px 16px;font:400 18px/1.4 var(--f-hand);color:var(--ink)}
+.nd.s-oval{text-align:center;padding:16px 24px}
+.nd.s-big{font-size:21px;font-weight:700}
 .nd.s-plain{padding:4px 6px}
+.nd.s-center{text-align:center}
+.nd.s-sticky{background:var(--y);transform:rotate(-1.6deg);box-shadow:4px 5px 0 rgba(0,0,0,.13);padding:12px 18px}
+.nd.s-sticky::before{content:"🧠 memory trick";display:block;font:400 14px var(--f-mark);color:var(--red);margin-bottom:2px}
+.nd .t{display:block;font-weight:700;font-size:20px;margin-bottom:2px}
+.nd small{font-size:15px;color:var(--soft)}
+.nd ul,.nd ol{margin:4px 0 0;padding-left:22px}
+.nd .bigp{font-weight:700;font-size:22px}
+.nd .ex{color:var(--red);font-weight:700}
+.nd code{font:14.5px/1.35 Consolas,"Cascadia Mono",monospace;background:rgba(36,87,184,.09);padding:0 3px;border-radius:3px}
+.nd pre{font:14px/1.42 Consolas,"Cascadia Mono",monospace;margin:6px 0 2px;white-space:pre;background:rgba(36,87,184,.07);padding:8px 10px;border-radius:6px}
+.nd pre b{color:var(--red)}
+.nd .uml{width:100%}
+.el{position:absolute;font:700 16px/1.1 var(--f-hand);color:var(--red);background:var(--paper);padding:1px 5px;transform:translate(-50%,-50%);white-space:nowrap;border-radius:4px}
+.el.blue{color:var(--blue)}
 main[hidden]{display:none!important}
 #styleSw{position:fixed;top:58px;right:14px;z-index:60;font:700 16px var(--f-hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;padding:6px 14px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.18)}
 #styleSw:hover{background:var(--y)}
@@ -177,139 +193,43 @@ main[hidden]{display:none!important}
     </ul>
     <p class="sub">The past papers are the 2024 and 2025 finals (old code SEN 303, same lecturer, answer 4 of 5–6). The questions that fit Lectures 01–05 are tagged 📝. He reuses his slide examples word for word: Airliner, PetStore, house, lion.</p>
   </div>
-  <nav class="toc" aria-label="Trees"><a href="#t1">1 · Introduction to OOAD</a><a href="#t2">2 · Software process, design + CRC</a><a href="#t3">3 · Object-oriented modelling</a><a href="#t4">4 · The 4 design principles</a><a href="#t5">5 · UML class diagrams ⇄ Java</a><a href="#t6">6 · Decomposition</a></nav>
-  <p class="sub">Each topic is one tree: parent → kids → their kids. Read left to right, then cover the right side and say it back.</p>
-  <span class="tag">LECTURE 01 · AS A TREE</span>
-  <h3>1 · Introduction to OOAD</h3><div class="board" id="t1"></div>
-  <span class="tag">LECTURE 02 · AS A TREE</span>
-  <h3>2 · Software process, design + CRC</h3><div class="board" id="t2"></div>
-  <h3>A CRC card, drawn</h3>
-  <div class="dboard">
-    <div class="row">
-      <div class="crc" role="img" aria-label="CRC card for a Bank Account">
-        <div class="h">Class name: BankAccount</div>
-        <div class="l"><small>Responsibilities</small>Know balance<br>Deposit money<br>Withdraw money</div>
-        <div class="r"><small>Collaborators</small>Customer<br>Transaction</div>
-      </div>
-      <div class="box"><span class="t">Draw it, then label</span>
-        <ul><li><b>Top:</b> class (component) name</li><li><b>Left:</b> responsibilities</li><li><b>Right:</b> collaborators = the other classes it works with to do its job (its <b>connections</b>)</li></ul></div>
-    </div>
-    <div class="row">
-      <div class="box fg"><span class="t">Why use them?</span>
-        <ul><li>Cheap, editable and widely available</li><li>Sort information into manageable pieces</li><li><b>You can physically rearrange them</b>: put collaborating cards together to <span class="hy">prototype and simulate</span> the system and find gaps in the design</li><li>Force you to keep breaking components down</li></ul></div>
-      <div class="box fp"><span class="t">CRC vs use-case diagram</span>
-        <ul><li><b>CRC</b>: the <b>classes</b> inside the system, what each one does, and who it works with. Used in <b>conceptual design</b>.</li><li><b>Use case</b>: the <b>actors</b> (users) and what they can do <b>with</b> the system. It describes requirements from the user's side.</li></ul>
-        <small class="sub">The use-case side isn't on these slides. It's standard UML.</small></div>
-    </div>
-    <p class="exam">2025 Q2c: Describe CRC and explain how it differs from a use-case diagram (10 marks).</p>
-  </div>
-  <span class="tag">LECTURE 03 · AS TREES</span>
-  <h3>3 · Object-oriented modelling</h3><div class="board" id="t3"></div>
-  <h3>4 · The 4 design principles</h3><div class="board" id="t4"></div>
-  <span class="tag">LECTURE 04 · AS A TREE</span>
-  <h3>5 · UML class diagrams ⇄ Java</h3><div class="board" id="t5"></div>
-  <h3>CRC card → class diagram → Java</h3>
-  <div class="dboard">
-    <div class="row">
-      <div class="crc" role="img" aria-label="Food CRC card">
-        <div class="h">Food</div>
-        <div class="l"><small>Responsibilities</small>Know grocery ID<br>Know name<br>Know manufacturer<br>Know expiry date<br>Know price<br>Check if on sale</div>
-        <div class="r"><small>Collaborators</small>–</div>
-      </div>
-      <span class="arrow">→</span>
-      <div class="uml"><div>Food</div>
-        <div><span class="lbl">properties = member variables</span>groceryID: String<br>name: String<br>manufacturer: String<br>expiryDate: Date<br>price: double</div>
-        <div><span class="lbl">operations = methods</span>isOnSale(date: Date): boolean</div></div>
-    </div>
-    <div class="row">
-      <div class="box fy"><span class="t">Templates (learn them)</span>Property: <code>name : type</code><br>Operation: <code>name(param: type) : returnType</code><br><span class="ann">Class diagrams separate data from behaviour. CRC cards mix them together.</span></div>
-      <div class="box"><span class="t">Mapping (works both ways)</span>class box → <code>class</code> · properties → member variables · operations → methods</div>
-    </div>
-<pre>public class Food {
-    public String groceryID;  public String name;
-    public String manufacturer;  public Date expiryDate;
-    public double price;
-    public boolean isOnSale(Date date) { }
-}</pre>
-  </div>
-  <h3>Encapsulation in a class diagram: - and +</h3>
-  <div class="dboard">
-    <div class="row">
-      <div class="uml"><div>Student</div><div>- gpa: float<br>- degreeProgram: String</div><div>+ getGPA(): float<br>+ setGPA(float)<br>+ getDegreeProgram(): String<br>+ setDegreeProgram(String)</div></div>
-      <div class="box"><span class="t">Read it</span>
-        <ul><li><b><code>-</code> private</b>: only accessible inside the class (the data is hidden)</li><li><b><code>+</code> public</b>: anyone can call it. These public methods are the <span class="hy">"gate"</span> to the data.</li><li><b>Getter</b> <code>get&lt;Attribute&gt;()</code>: retrieves private data</li><li><b>Setter</b> <code>set&lt;Attribute&gt;()</code>: changes private data <b>safely</b></li></ul></div>
-    </div>
-<pre>public void setDegreeProgram(String newDegreeProgram) {
-    <b>if (gpa > 2.7)</b> { degreeProgram = newDegreeProgram; }   // only allowed if GPA > 2.7
-}</pre>
-    <p>Encapsulation protects the class, gives other classes an interface of approved methods, and hides how it works inside. Outside classes only care that methods return the right output.</p>
-  </div>
-  <span class="tag">LECTURE 05 · AS A TREE</span>
-  <h3>6 · Decomposition</h3><div class="board" id="t6"></div>
-  <h3>The three relationships, drawn</h3>
-  <div class="dboard">
-    <div class="rel">
-      <figure class="box" style="margin:0">
-        <svg viewBox="0 0 360 110" role="img" aria-label="Association: Person 0..* to Hotel 0..*">
-          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">Person</text>
-          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">Hotel</text>
-          <line class="u-line" x1="116" y1="53" x2="244" y2="53"/>
-          <text class="u-m" x="140" y="42">0..*</text><text class="u-m" x="220" y="42">0..*</text>
-        </svg>
-        <figcaption class="center"><b>Association</b>: a plain line<br><small class="sub">also Student–Sport, Wine–Food</small></figcaption>
-      </figure>
-      <figure class="box" style="margin:0">
-        <svg viewBox="0 0 360 110" role="img" aria-label="Aggregation: Airliner with hollow diamond 0..* to CrewMember 0..*">
-          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">Airliner</text>
-          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">CrewMember</text>
-          <polygon class="u-hollow" points="116,53 132,44 148,53 132,62"/>
-          <line class="u-line" x1="148" y1="53" x2="244" y2="53"/>
-          <text class="u-m" x="132" y="34">0..*</text><text class="u-m" x="220" y="42">0..*</text>
-        </svg>
-        <figcaption class="center"><b>Aggregation</b>: hollow ◇ on the whole<br><small class="sub">also PetStore–Pet, Course–Student, Bookshelf–Book</small></figcaption>
-      </figure>
-      <figure class="box" style="margin:0">
-        <svg viewBox="0 0 360 110" role="img" aria-label="Composition: House with filled diamond to Room 1..*">
-          <rect class="u-box" x="6" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="61" y="53">House</text>
-          <rect class="u-box" x="244" y="30" width="110" height="46" rx="3"/><text class="u-txt" x="299" y="53">Room</text>
-          <polygon class="u-solid" points="116,53 132,44 148,53 132,62"/>
-          <line class="u-line" x1="148" y1="53" x2="244" y2="53"/>
-          <text class="u-m" x="220" y="42">1..*</text>
-        </svg>
-        <figcaption class="center"><b>Composition</b>: filled ◆ on the whole<br><small class="sub">also Human–Brain, Employee–salary</small></figcaption>
-      </figure>
-    </div>
-    <p><b>Multiplicity:</b> <code>0..*</code> = zero or more · <code>1..*</code> = one or more. The number goes next to the class it counts. <i>"An Airliner has 0..* crew members; a CrewMember can belong to 0..* airliners."</i></p>
-  </div>
-  <h3>Spot them in Java</h3>
-  <div class="dboard">
-    <div class="row">
-      <div class="box fb"><span class="t">Association</span>The other object is <b>passed in as a parameter</b>, used, and not kept.
-<pre>public class Student {
-  public void play(Sport sport) {
-    execute.play(sport);
-  }
-}</pre></div>
-      <div class="box fy"><span class="t">Aggregation</span>A <b>list</b> that starts empty, plus an <b>add()</b> method. The parts come from outside.
-<pre>public class Airliner {
-  private ArrayList&lt;CrewMember&gt; crew;
-  public Airliner() {
-    crew = new ArrayList&lt;CrewMember&gt;();
-  }
-  public void add(CrewMember crewMember) { … }
-}</pre></div>
-      <div class="box fp"><span class="t">Composition</span>The part is <b>created with <code>new</code> inside the whole's constructor</b>. It isn't passed in from outside.
-<pre>public class House {
-  private Room room;
-  public House() {
-    room = new Room();
-  }
-}</pre></div>
-    </div>
-    <p class="exam">2024 Q2b: Present and discuss the three types of relationship in decomposition (6 marks). 2025 Q3c: Airliner ◇ CrewMember → Java and name the relationship (aggregation) (4 marks). 2025 Q3d: PetStore code → UML (PetStore ◇—0..* Pet, aggregation) (8 marks).</p>
-  </div>
+  <nav class="toc" aria-label="Sections"><a href="#d1">1 · Introduction to OOAD</a><a href="#d2">2 · Software process, design + CRC</a><a href="#d3">3 · OO modelling + the 4 design principles</a><a href="#d4">4 · UML class diagrams ⇄ Java</a><a href="#d5">5 · Decomposition: association, aggregation, composition</a></nav>
+  <p class="sub">Every point from the detailed notes, drawn out. Follow the arrows; 📝 marks what's been asked before.</p>
+  <span class="tag">LECTURE 01</span>
+  <h2 id="d1">1 · Introduction to OOAD</h2>
+  <h3>1.1 Why learn OOAD?</h3><div class="board" id="s11"></div>
+  <h3>1.2 Architect vs designer</h3><div class="board" id="s12"></div>
+  <h3>1.3 How languages evolved towards OO</h3><div class="board" id="s13"></div>
+  <h3>1.4 Objects + classes</h3><div class="board" id="s14"></div>
+  <h3>1.5 Object-oriented thinking</h3><div class="board" id="s15"></div>
+  <span class="tag">LECTURE 02</span>
+  <h2 id="d2">2 · Software process, design + CRC</h2>
+  <h3>2.1 The software process (it repeats)</h3><div class="board" id="s21"></div>
+  <h3>2.2 Requirements</h3><div class="board" id="s22"></div>
+  <h3>2.3 Conceptual vs technical design</h3><div class="board" id="s23"></div>
+  <h3>2.4 CRC cards</h3><div class="board" id="s24"></div>
+  <span class="tag">LECTURE 03</span>
+  <h2 id="d3">3 · OO modelling + the 4 design principles</h2>
+  <h3>3.1 Where design sits</h3><div class="board" id="s31"></div>
+  <h3>3.2 Three categories of objects</h3><div class="board" id="s32"></div>
+  <h3>3.3 Software models + UML</h3><div class="board" id="s33"></div>
+  <h3>3.4 The 4 design principles</h3><div class="board" id="s34"></div>
+  <h3>① Abstraction</h3><div class="board" id="s34a"></div>
+  <h3>② Encapsulation</h3><div class="board" id="s34b"></div>
+  <h3>③ Decomposition</h3><div class="board" id="s34c"></div>
+  <h3>④ Generalization</h3><div class="board" id="s34d"></div>
+  <h3>3.5 User stories → objects</h3><div class="board" id="s35"></div>
+  <span class="tag">LECTURE 04</span>
+  <h2 id="d4">4 · UML class diagrams ⇄ Java</h2>
+  <h3>4.1 CRC card → class diagram → Java</h3><div class="board" id="s41"></div>
+  <h3>4.2 Code → diagram (the slide exercise)</h3><div class="board" id="s43"></div>
+  <h3>4.3 Encapsulation in UML: - and +</h3><div class="board" id="s44"></div>
+  <span class="tag">LECTURE 05 · CONFIRMED</span>
+  <h2 id="d5">5 · Decomposition: association, aggregation, composition</h2>
+  <h3>5.1 Loose → tight: meaning, drawing, Java</h3><div class="board" id="s51"></div>
+  <h3>5.2 The Dog-and-Food question</h3><div class="board" id="s54"></div>
   <span class="tag">EXAM DRILL</span>
-  <h2 id="drill">Predicted midterm (practice mode)</h2>
+  <h2 id="drill">6 · Predicted midterm (practice mode)</h2>
   <p class="ann">Answer out loud or on paper first, then open the answer. Mark misses in red.</p>
   <div class="pq-btns">
     <button type="button" onclick="document.querySelectorAll('#pqsetD details').forEach(d=>d.open=false)">Hide all answers</button>
@@ -478,7 +398,8 @@ public class House {
     OOP with classes and inheritance came in the <b>1980s</b>. Global data was the <b>1960s</b> (COBOL/Fortran).
   </div></details></div>
   </div>
-  <p class="sub">The full notes, the past-paper list and the worked examples are in the detailed notes (switch, top right).</p>
+  <p class="skip">past-paper questions from later lectures: interface inheritance + multiple-inheritance problems, sequence diagrams, coupling + cohesion metrics, design complexity, separation of concerns, information hiding, conceptual integrity, design patterns.</p>
+  <p class="sub">The same content as running text is in the detailed notes (switch, top right).</p>
 </main>
 <main id="mDet" hidden>
   <span class="sub">SEN 301 · Object-Oriented Analysis &amp; Design · midterm notes (Lectures 01–05)</span>
@@ -1236,80 +1157,360 @@ window.addEventListener("resize",()=>BOARDS.forEach(fit));
 
 
 const ICONS={};
-const gap=(h)=>`<div style="height:${h}px"></div>`;
+/* ---------- shared board helpers (loaded before a course's boards.js) ---------- */
+const gap=h=>`<div style="height:${h}px"></div>`;
+const sticky=(p,s)=>`<span class="bigp">${p}</span>${s?`<br><small>${s}</small>`:""}`;
+const ex=s=>`<span class="ex">📝 asked before: ${s}</span>`;
+const X=s=>`<pre>${s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\[\[/g,"<b>").replace(/\]\]/g,"</b>")}</pre>`;
+const uml=(n,a,o)=>`<div class="uml"><div>${n}</div>${a?`<div>${a.join("<br>")||"&nbsp;"}</div>`:""}${o?`<div>${o.join("<br>")||"&nbsp;"}</div>`:""}</div>`;
+const crc=(n,r,c)=>`<div class="crc"><div class="h">${n}</div><div class="l"><small>Responsibilities</small>${r.join("<br>")}</div><div class="r"><small>Collaborators</small>${c.join("<br>")||"–"}</div></div>`;
+const box=(rc,svg,x,y,w,h,f,seed,o={})=>add(svg,rc.rectangle(x,y,w,h,Object.assign({stroke:"var(--ink)",strokeWidth:2,roughness:0.9,fill:f||"var(--card)",fillStyle:"solid",seed:seed||3},o)));
+/* a side point of a node rect: r/l/t/b, slid by d along that side */
+const P=(r,s,d=0)=>s==="r"?[r.x+r.w,r.y+r.h/2+d]:s==="l"?[r.x,r.y+r.h/2+d]:s==="t"?[r.x+r.w/2+d,r.y]:[r.x+r.w/2+d,r.y+r.h];
+/* a UML relationship line p1 → p2. kind: assoc | agg (hollow ◇ at p1) | comp (filled ◆ at p1) | gen (hollow ▷ at p2). o: {ma, mb, lab, dash} */
+function rel(rc,svg,p1,p2,kind,o={}){const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux;
+  const q=(b,a,s)=>[b[0]+ux*a+px*s,b[1]+uy*a+py*s];let s=p1,e=p2;const st={stroke:"var(--ink)",strokeWidth:2.3,roughness:0.6};
+  if(kind==="agg"||kind==="comp"){add(svg,rc.polygon([q(p1,0,0),q(p1,16,-9),q(p1,32,0),q(p1,16,9)],Object.assign({},st,{fill:kind==="comp"?"var(--ink)":"var(--card)",fillStyle:"solid"})));s=q(p1,32,0)}
+  if(kind==="gen"){add(svg,rc.polygon([q(p2,0,0),q(p2,-22,-12),q(p2,-22,12)],Object.assign({},st,{fill:"var(--card)",fillStyle:"solid"})));e=q(p2,-22,0)}
+  add(svg,rc.line(s[0],s[1],e[0],e[1],o.dash?Object.assign({},st,{strokeLineDash:[9,7]}):st));
+  const side=Math.abs(ux)>Math.abs(uy)?-14:16;
+  if(o.ma){const m=q(p1,(kind==="agg"||kind==="comp")?54:24,side);T(svg,m[0],m[1]+5,o.ma,{size:16,color:"var(--red)",mark:true})}
+  if(o.mb){const m=q(p2,-26,side);T(svg,m[0],m[1]+5,o.mb,{size:16,color:"var(--red)",mark:true})}
+  if(o.lab){const m=[(s[0]+e[0])/2+px*(side<0?-16:30),(s[1]+e[1])/2+py*(side<0?-16:30)];T(svg,m[0],m[1]+(side<0?0:5),o.lab,{size:15,color:"var(--blue)",weight:700,anchor:Math.abs(ux)>Math.abs(uy)?"middle":"start"})}}
+/* a stick figure, feet at (x,y) */
+function stick(rc,svg,x,y,lab){const st={stroke:"var(--ink)",strokeWidth:2.2,roughness:0.8};add(svg,rc.circle(x,y-78,24,st));
+  add(svg,rc.line(x,y-66,x,y-30,st));add(svg,rc.line(x-18,y-54,x+18,y-54,st));add(svg,rc.line(x,y-30,x-14,y,st));add(svg,rc.line(x,y-30,x+14,y,st));
+  if(lab)T(svg,x,y+22,lab,{size:16,weight:700})}
 
-/* ===== 0 · memory trees: parent → kids → grandkids, one view per topic ===== */
-const MTC=[["var(--b)","var(--blue)"],["var(--g)","var(--green)"],["var(--p)","var(--red)"],["var(--y)","var(--ink)"]];
-const MTL={x:[0,250,560,1000],w:[210,270,400,420],leaf:[210,290,560,420]};
-function mtH(n){return n.pic?n.ph:n.d?36+n.d.split("\n").length*21:40}
-function mtSpan(n){const own=mtH(n)+14;if(!n.c||!n.c.length)return n._s=own;n._t=n.c.reduce((a,c)=>a+mtSpan(c),0);return n._s=Math.max(own,n._t)}
-function mtPos(n,dep,y){n._dep=dep;n._h=mtH(n);if(!n.c||!n.c.length){n._y=y+n._s/2;return}
-  let cy=y+(n._s-n._t)/2;n.c.forEach(c=>{mtPos(c,dep+1,cy);cy+=c._s});
-  n._y=Math.min(y+n._s-n._h/2-7,Math.max(y+n._h/2+7,(n.c[0]._y+n.c[n.c.length-1]._y)/2))}
-function mtEst(n){const ls=(n.d||"").split("\n");return Math.max(n.t.length*8.2,...ls.map(l=>l.length*6.8))+36}
-function mtW(n,L){return n.w||n._w||(n.c&&n.c.length?L.w:L.leaf)[n._dep]}
-function mtDraw(rc,svg,ox,n,col,seed,L){const d=n._dep,x=ox+L.x[d],w=mtW(n,L),h=n._h,y=n._y-h/2;
-  if(n.pic)n.pic(rc,svg,x,y,w,h);
-  else{const strong=d<2,f=d===0?"var(--y)":strong?col[0]:"var(--card)",st=d===0?"var(--ink)":strong?col[1]:"var(--ink)";
-    add(svg,rc.rectangle(x,y,w,h,{stroke:st,strokeWidth:strong?2.6:1.6,roughness:0.9,fill:f,fillStyle:"solid",seed:seed%997+1}));
-    T(svg,x+12,y+(n.d?25:26),n.t,{anchor:"start",size:d===0?22:d===1?19:17,weight:700,color:d===1?col[1]:"var(--ink)"});
-    if(n.d)n.d.split("\n").forEach((s,i)=>T(svg,x+12,y+47+i*21,s,{anchor:"start",size:15,color:d===0?"var(--ink)":"var(--soft)"}))}
-  {const lv=(n.c||[]).filter(c=>!c.pic&&!(c.c&&c.c.length));if(lv.length){const sw=Math.min(L.leaf[d+1],Math.max(170,...lv.map(mtEst)));lv.forEach(c=>c._w=sw)}
-    if(d+1>=2){const nl=(n.c||[]).filter(c=>c.c&&c.c.length);if(nl.length){const nw=Math.min(L.w[d+1],Math.max(170,...nl.map(mtEst)));nl.forEach(c=>c._w=nw)}}}
-  (n.c||[]).forEach((c,i)=>{const cc=d===0?MTC[i%MTC.length]:col,x1=x+w,y1=n._y,x2=ox+L.x[d+1],y2=c._y,mx=(x1+x2)/2;
-    add(svg,rc.path(`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`,{stroke:cc[1],strokeWidth:2.2,roughness:0.5,seed:(seed+i*7)%997+1}));
-    mtDraw(rc,svg,ox,c,cc,seed*3+i*11+5,L)})}
-function MT(id,tree,L){L=L||MTL;mtSpan(tree);
-  B(id,[N("dg",40,20,1420,"plain",gap(tree._s+10))],[],(rc,svg,R)=>{mtPos(tree,0,R.dg.y+4);mtDraw(rc,svg,R.dg.x,tree,null,id.charCodeAt(2)*13,L)})}
-const mt=(t,d,c,o)=>Object.assign({t,d,c},o||{});
-const mtPic=(w,ph,pic)=>({pic,w,ph});
+/* SEN 301 sketch boards: every point of the detailed notes, drawn (rough.js engine) */
 
+/* ===== Lecture 01 ===== */
+B("s11",[
+  N("bad",40,30,440,"box p",`<span class="t">✘ Without good design</span><ul><li>code is <b>hard to change</b></li><li>a small change → a <b>ripple effect</b> elsewhere</li><li>code is <b>hard to reuse</b></li><li>software is <b>hard to maintain</b> after release</li></ul>`),
+  N("oo","r:bad:110","m:bad",190,"oval y big",`good OOAD`),
+  N("good","r:oo:110","t:bad",520,"box g",`<span class="t">✔ With good design, software is…</span><ul><li>easier to implement</li><li>less in need of major changes</li><li>less of a headache later</li></ul><span class="bigp">FLEXIBLE · REUSABLE · MAINTAINABLE</span>`),
+  N("rip","l:bad","b:bad:16",440,"plain",gap(120)),
+  N("ex","l:good","b:good:30",520,"plain",ex("2024 Q1a · why learning OOAD matters to software engineers · 6 marks"))
+],[E("bad","oo","",{bend:0}),E("oo","good","",{bend:0})],(rc,svg,R)=>{const r=R.rip,cx=r.x+80,cy=r.y+60;
+  [36,80,124].forEach((w,i)=>add(svg,rc.ellipse(cx,cy,w,w*0.6,{stroke:"var(--red)",strokeWidth:2,roughness:1,seed:11+i})));
+  T(svg,cx,cy+6,"change",{size:14,weight:700});T(svg,r.x+160,cy-8,"one small change ripples out…",{size:16,anchor:"start",color:"var(--red)"});T(svg,r.x+160,cy+18,"…and breaks code somewhere else",{size:16,anchor:"start",color:"var(--red)"})});
 
-/* SEN 301 memory trees: one per lecture, parent → kids → grandkids */
-MT("t1",mt("INTRO TO OOAD","Lecture 01",[
-  mt("Why learn OOAD","",[mt("without design","hard to change · ripple effect · hard to reuse + maintain"),mt("with design","flexible · reusable · maintainable")]),
-  mt("Architect vs designer","",[mt("Architect = big picture","whole system · frameworks, storage · how parts interact"),mt("Designer = details","one problem · each component + its responsibilities")]),
-  mt("Languages → OO","each fixed the last one's problem",[
-    mt("1960s · COBOL, Fortran","subroutines + GLOBAL data → data changed unexpectedly"),
-    mt("early 70s · Algol 68, Pascal","local variables + ADTs → one file too big"),
-    mt("mid 70s · C, Modula-2","separate files + headers → an ADT can't INHERIT"),
-    mt("1980s → · Java, C++, C#","classes + inheritance: a class = a factory of objects")]),
-  mt("Object","physical or conceptual",[mt("Identity","what makes it unique"),mt("State","its properties + current values"),mt("Behaviour","visible actions that change its state")]),
-  mt("Class","the blueprint",[mt("attributes + operations","data + methods"),mt("instantiation","object = an INSTANCE of a class")]),
-  mt("OO thinking","break the problem into objects",[mt("Organised · Flexible · Reusable","even a door 'knows' its own height")]),
-  mt("History (MCQ)","",[mt("Simula 1960 · first OO language","Smalltalk 1970 (Alan Kay) · first PURE OOPL"),mt("Booch · Coad · Rumbaugh (OMT)","Jacobson (OOSE)")])]));
+B("s12",[
+  N("ar",40,40,440,"box b",`<span class="t">🏛 ARCHITECT = big picture</span>looks at the <b>entire system</b><ul><li>chooses <b>frameworks, data storage</b> + solutions</li><li>decides <b>how components interact</b></li></ul><span class="ann">higher-level aspects · plans the building's major structures + services</span>`),
+  N("pic","r:ar:60",20,400,"plain",gap(310)),
+  N("de","r:pic:60","t:ar",440,"box y",`<span class="t">🛋 DESIGNER = details</span>solves a <b>specific problem</b><ul><li>designs the <b>details of individual components</b> + their <b>responsibilities</b></li></ul><span class="ann">lower-level aspects · the interior designer planning the smaller spaces inside</span>`),
+  N("both",40,"b:ar,pic,de:10",880,"plain",`<b>Both:</b> detail-oriented · forward-thinking · creative problem solvers · see the product at both the low <i>and</i> the high level`),
+  N("ex","r:both:40","t:both",460,"plain",ex("2024 Q1b · designer vs architect · 7 marks"))
+],[],(rc,svg,R)=>{const p=R.pic,x0=p.x+50,y0=p.y+110,w=300,h=180,st={stroke:"var(--ink)",strokeWidth:2.4,roughness:1.1};
+  add(svg,rc.polygon([[x0-22,y0],[x0+w/2,y0-90],[x0+w+22,y0]],Object.assign({fill:"var(--b)",fillStyle:"solid"},st)));
+  add(svg,rc.rectangle(x0,y0,w,h,Object.assign({fill:"var(--card)",fillStyle:"solid"},st)));
+  add(svg,rc.rectangle(x0+w/2+6,y0+8,w/2-14,h-16,Object.assign({fill:"var(--y)",fillStyle:"solid",seed:5},st)));
+  add(svg,rc.line(x0+w/2,y0,x0+w/2,y0+h,st));add(svg,rc.line(x0,y0+h/2,x0+w/2,y0+h/2,st));
+  box(rc,svg,x0+w/2+28,y0+h-62,90,30,"var(--p)",8);box(rc,svg,x0+w/2+22,y0+h-74,16,42,"var(--p)",9);box(rc,svg,x0+w/2+110,y0+h-74,16,42,"var(--p)",10);
+  T(svg,x0+w/2,y0-34,"the whole building",{size:16,color:"var(--blue)",weight:700});T(svg,x0+w*0.75,y0+44,"one room",{size:16,color:"var(--red)",weight:700});
+  arrow(rc,svg,[R.ar.x+R.ar.w+8,R.ar.y+50],[x0+w/2-50,y0-56],{color:"blue"});arrow(rc,svg,[R.de.x-8,R.de.y+70],[x0+w-24,y0+70],{color:"red"})});
 
-MT("t2",mt("PROCESS + CRC","software process, design\nLecture 02",[
-  mt("The process","iterative ↺",[mt("requirements → conceptual design","→ technical design → implementation → testing"),mt("skip it and projects fail","most failures = requirements + design problems")]),
-  mt("Requirements","the starting point",[mt("eliciting = listen, then probe","house with no kitchen? ask! sizes, facing, trade-offs")]),
-  mt("Two kinds of design","",[mt("Conceptual","major components, connections, responsibilities\nmock-ups · no technical details"),mt("Technical","HOW they're met · split into smaller parts\ntechnical diagrams"),mt("compromise","re-designing is cheaper before coding")]),
-  mt("CRC card","Class · Responsibility\n· Collaborator",[mt("top · left · right","class name · its jobs · classes it works with"),mt("why use them","cheap · rearrange to simulate the system, find gaps"),mt("vs use-case diagram","CRC = classes inside · use case = actors + what they do")])]));
+B("s13",[
+  N("e1",40,30,320,"box w",`<small>1960s · imperative</small><span class="t">COBOL, Fortran</span>✔ big programs split into <b>subroutines</b><br>✔ <b>global data</b> in one place in memory, every subroutine reaches it <small>(processing time was expensive)</small>`),
+  N("e2","r:e1:50","t:e1",320,"box w",`<small>early 1970s</small><span class="t">Algol 68, Pascal</span>✔ <b>scopes + local variables</b>: each procedure has its own<br>✔ <b>abstract data types (ADTs)</b>: related info grouped under a <b>type</b>`),
+  N("e3","r:e2:50","t:e1",320,"box w",`<small>mid-1970s</small><span class="t">C, Modula-2</span>✔ <b>separate files</b>: a C file holds data + functions, a <b>header file</b> declares what others can access<br>✔ multiple, unique copies of ADTs`),
+  N("e4","r:e3:50","t:e1",320,"box g",`<small>1980s → now</small><span class="t">OO: Java, C++, C#</span>① ADTs easier to write<br>② system built around ADTs called <b>classes</b><br>③ one ADT <b>extends</b> another = <b>inheritance</b><br><span class="ann">a class replaces the C file: a type with data + <b>methods</b>, a <b>factory</b> that makes objects</span>`),
+  N("p1","l:e1:70","b:e1,e2,e3,e4:80",290,"box p dash",`<b>✘ still broken</b><br>data changed → subroutines found the global data <b>wasn't what they expected</b> → data needed better management`),
+  N("p2","l:e2:70","t:p1",290,"box p dash",`<b>✘ still broken</b><br>computers cheaper, people dearer → software grew fast → keeping it in <b>one file</b> too hard to maintain`),
+  N("p3","l:e3:70","t:p1",290,"box p dash",`<b>✘ still broken</b><br><b>an ADT could not inherit</b> from another: no type could be declared an extension of another`),
+  N("ex",40,"b:p1,p2,p3:30",1380,"plain",ex("2025 Q1b · problems with 1970s languages that led to OOP + OOP's fix · 13 marks → write the red boxes ② and ③, then the green box"))
+],[E("e1","p1"),E("p1","e2","fixed by",{color:"green"}),E("e2","p2"),E("p2","e3","fixed by",{color:"green"}),E("e3","p3"),E("p3","e4","fixed by",{color:"green"})]);
 
-MT("t3",mt("OO MODELLING","Lecture 03",[
-  mt("Where design sits","",[mt("problem space → DESIGN → solution space","objects = terms users + developers share"),mt("conceptual → OO analysis","technical → OO design")]),
-  mt("3 object categories","",[mt("Entity","real-world thing in the problem space · found first"),mt("Boundary","between systems: UI, data from the internet"),mt("Control","coordinates other objects · e.g. a Mediator")]),
-  mt("Models + UML","UML = the visual notation",[mt("Static / structural","what objects are + how they relate · class diagram"),mt("Dynamic / behavioural","how they act over time · sequence diagram")]),
-  mt("User stories","As a [role], I want [goal]\nso that [reason]",[mt("nouns → objects","online shopper, item, cart"),mt("verbs → responsibilities","add, purchase"),mt("2024 Q3 lending app","Owner ◇ Thing · Thing ◆ Photograph · Thing — Contact")])]));
+B("s14",[
+  N("cls",130,40,220,"plain",uml("Car",["colour","speed"],["drive()","brake()"])),
+  N("clsT",40,"b:cls:12",400,"plain center",`<b>CLASS = the blueprint</b><br>a collection of objects with the same properties + common behaviour · holds <b>attributes</b> (data) + <b>operations</b> (methods)`),
+  N("o1",560,30,240,"oval b",`<b>myCar</b><br><small>colour = red · speed = 0</small>`),
+  N("o2",560,"b:o1:60",240,"oval b",`<b>yourCar</b><br><small>colour = blue · speed = 60</small>`),
+  N("obj","r:o1:110","t:o1",480,"box b",`<span class="t">OBJECT</span>a real-world element · <b>physical</b> (customer, car) or <b>conceptual</b> (project, process) · an <b>instance</b> of a class`),
+  N("id","l:obj","b:obj:44",150,"box y",`<b>Identity</b><br><small>what makes it different from other objects</small>`),
+  N("st","r:id:15","t:id",150,"box y",`<b>State</b><br><small>its properties + their current values</small>`),
+  N("bh","r:st:15","t:id",150,"box y",`<b>Behaviour</b><br><small>visible activities that change its state</small>`),
+  N("feat",40,"b:clsT,o2,id,st,bh:40",820,"box w",`<span class="t">OOP features</span>bottom-up design · programs organised around <b>objects grouped into classes</b> · focus on data + the methods that act on it · objects interact through functions · reuse by adding features to existing classes<br><span class="ann">languages: C++, Java, Smalltalk, C#, Python, Ruby, PHP</span>`),
+  N("ht",40,"b:feat:24",600,"plain",`<span class="bigp">History</span> <span class="ann">(easy MCQ marks)</span>`),
+  N("h1",40,"b:ht:6",250,"box y",`<b>Simula</b> · 1960<br><small>Norwegian Computing Centre</small><br>first OO language`),
+  N("h2","r:h1:40","t:h1",270,"box y",`<b>Smalltalk</b> · 1970<br><small>Alan Kay, Xerox PARC, for the Dynabook</small><br>first <b>pure</b> OOPL`),
+  N("h3","r:h2:40","t:h1",260,"box y",`<b>Grady Booch</b> · 1980s<br>"Object Oriented Design", for Ada`),
+  N("h4","r:h3:40","t:h1",230,"box y",`<b>Coad</b> · 1990s<br>behavioural ideas`),
+  N("h5","r:h4:40","t:h1",250,"box w",`<b>OMT</b> = James Rumbaugh<br><b>OOSE</b> = Ivar Jacobson`)
+],[E("cls","o1","instantiation"),E("cls","o2",""),E("o1","obj","is an",{bend:0}),E("obj","id"),E("obj","st",""),E("obj","bh"),E("h1","h2","",{bend:0}),E("h2","h3","",{bend:0}),E("h3","h4","",{bend:0})]);
 
-MT("t4",mt("4 PRINCIPLES","of design · Lecture 03\nA · E · D · G",[
-  mt("Abstraction","keep the essentials",[mt("ignore detail, within a CONTEXT","rule of least astonishment: no surprises"),mt("basic attributes + behaviours","lion: age · hunt, eat, sleep"),mt("maps to a CLASS","")]),
-  mt("Encapsulation","the capsule",[mt("bundle · expose · restrict","data + methods together · interface out · rest hidden"),mt("why","integrity + security · change the inside freely · black box")]),
-  mt("Decomposition","whole ⇄ parts",[mt("one responsibility per part","car → engine, wheels, seats"),mt("decide","fixed or dynamic number? lifetimes? shared?"),mt("3 relationships","association · aggregation · composition (Lecture 05)")]),
-  mt("Generalization","factor out what's common",[mt("inheritance","superclass (general) → subclass (specialised)"),mt("Cat, Dog → Animal","change shared code ONCE · add subclasses easily")])]));
+B("s15",[
+  N("r1",420,20,330,"box b",`<b>Room</b>: number, capacity`),
+  N("r2","l:r1","b:r1:14",330,"box b",`<b>Projector</b>: resolution, brightness · <i>powers on, displays an image</i>`),
+  N("r3","l:r1","b:r2:14",330,"box b",`<b>Chair</b>: seat dimensions`),
+  N("r4","l:r1","b:r3:14",330,"box b",`<b>Person</b>: name, age, occupation · <i>writes on the board</i>`),
+  N("pb",50,"mo:r1,r4",220,"oval p big",`the PROBLEM<br><small>a seminar room</small>`),
+  N("def","r:r1:60","t:r1",620,"box y",`<span class="t">OO thinking</span>examine the problem → <b>break it into parts</b> → think of the parts as <b>objects</b><br><span class="ann">OO modelling = key concepts become objects in the software</span>`),
+  N("door","l:def","b:def:20",620,"box w",`🚪 even <b>inanimate</b> objects "know" their own information: a door knows its frame height + how far it's open`),
+  N("bo",40,"b:r4,door:40",440,"box y",`<span class="t">Organised</span>related details + functions live in distinct, easy-to-find places`),
+  N("bf","r:bo:30","t:bo",440,"box g",`<span class="t">Flexible</span>change details in one object (modular) without affecting the rest of the code`),
+  N("br","r:bf:30","t:bo",440,"box b",`<span class="t">Reusable</span>less code to write → programs stay simple`),
+  N("sk",40,"b:bo,bf,br:30",420,"sticky",sticky("O-F-R","why use objects: Organised · Flexible · Reusable")),
+  N("ex","r:sk:60","t:sk",800,"plain",ex("2024 Q1c + 2025 Q4a · describe OO thinking + why it's useful in design · 6–10 marks"))
+],[E("pb","r1","break into objects"),E("pb","r2"),E("pb","r3"),E("pb","r4")]);
 
-MT("t5",mt("UML ⇄ JAVA","Lecture 04",[
-  mt("Why class diagrams","",[mt("CRC = architect's sketch","class diagram = builder's blueprint, close to code")]),
-  mt("The class box","3 compartments",[mt("top · name","Food"),mt("middle · properties","name : type  →  member variables"),mt("bottom · operations","name(param: type) : returnType  →  methods")]),
-  mt("Visibility","encapsulation in UML",[mt("-  private","only inside the class · the data"),mt("+  public","anyone · the methods are the 'gate'")]),
-  mt("Getters + setters","",[mt("getGPA()","reads private data"),mt("setDegreeProgram()","changes it safely · only if gpa > 2.7")]),
-  mt("Slide examples","",[mt("Food CRC → diagram → Java","isOnSale(date: Date): boolean"),mt("ClickCounter code → diagram","- count: int · constructor not listed")])]));
+/* ===== Lecture 02 ===== */
+B("s21",[
+  N("rq",40,40,240,"box p center",`<span class="t">Requirements</span>what the client wants`),
+  N("cd","r:rq:50","t:rq",240,"box y center",`<span class="t">Conceptual design</span>mock-ups`),
+  N("td","r:cd:50","t:rq",240,"box y center",`<span class="t">Technical design</span>diagrams`),
+  N("im","r:td:50","t:rq",240,"box g center",`<span class="t">Implementation</span>working code`),
+  N("te","r:im:50","t:rq",240,"box b center",`<span class="t">Testing</span>must pass`),
+  N("w",40,"b:rq:220",880,"box p",`<span class="warn">Skip the process → projects fail</span>, especially when work starts straight away with coding<br><b>Standish Group</b> survey: most failures come from <b>requirements + design</b> problems`),
+  N("ex","r:w:40","t:w",480,"plain",ex("2024 Q1d · the software process + its stages · 6 marks"))
+],[E("rq","cd","",{bend:0}),E("cd","td","",{bend:0}),E("td","im","",{bend:0}),E("im","te","",{bend:0}),
+  E("te","rq","↺ iterative: loop back as problems are found",{from:"b",to:"b",bend:-0.12,dash:true})]);
 
-MT("t6",mt("DECOMPOSITION","Lecture 05\nloose → tight",[
-  mt("Association","\"uses\" · plain line",[mt("independent, interact for a while","neither owns the other"),mt("Java: passed in as a parameter","Student.play(Sport) · Dog.eat(Food)")]),
-  mt("Aggregation","weak \"has-a\" · hollow ◇",[mt("parts can be shared","both exist independently"),mt("Java: empty list + add()","Airliner ◇ CrewMember · PetStore ◇ Pet")]),
-  mt("Composition","strong \"has-a\" · filled ◆",[mt("parts die with the whole","reached only through the whole"),mt("Java: new inside the constructor","House ◆ Room · Human ◆ Brain")]),
-  mt("Multiplicity","",[mt("0..*  ·  1..*","zero or more · one or more · next to the class it counts")]),
-  mt("Dog ◇ Food?","2025 Q6b",[mt("NOT correct → association","food is passed in, not owned")])]));
+B("s22",[
+  N("def",40,30,520,"box y",`<span class="t">Requirements</span>conditions or capabilities that <b>must be implemented</b> in a product, based on what the client/user asks for<br><span class="bigp">= the starting point of a project</span>`),
+  N("ask","l:def","b:def:30",520,"box w",`<span class="t">Eliciting = listen, then probe</span>ask <b>revealing follow-up questions</b>, including about <b>trade-offs</b>`),
+  N("cl","r:def:80","t:def",380,"box b",`🗣 client: "a one-storey house with a <b>gym</b>, a <b>bathroom</b>, <b>3 bedrooms</b> and a <b>living room</b>"`),
+  N("kit","r:cl:70","m:cl",260,"oval p big",`No kitchen?!<br>ASK 👉`),
+  N("pr","l:cl","b:cl,kit:40",740,"box w",`also probe: <b>room sizes</b> · <b>overall size</b> · <b>building restrictions</b> · which way it <b>faces</b> · which rooms go <b>close together</b>`),
+  N("as",40,"b:ask,pr:36",1380,"plain",`⚠ start coding on top of <b>assumptions</b> → they become <b>hard to change</b> → think like an architect first`)
+],[E("def","ask"),E("cl","kit","",{bend:0}),E("cl","pr")]);
+
+B("s23",[
+  N("cd",40,30,600,"box y",`<span class="t">CONCEPTUAL design = WHAT</span><ul><li>the <b>major components</b>, their <b>connections</b> + <b>responsibilities</b></li><li>shown as <b>conceptual mock-ups</b> (hand sketches or computer drawings)</li><li>clarifies decisions with clients</li><li>no technical details</li></ul>`),
+  N("td","r:cd:160","t:cd",600,"box b",`<span class="t">TECHNICAL design = HOW</span><ul><li>how those responsibilities are <b>met</b></li><li>split components into smaller + smaller ones until each can be designed in detail</li><li>shown as <b>technical diagrams</b></li><li>coordinates development work</li></ul>`),
+  N("ch","l:cd","b:cd,td:16",600,"plain",`🏠 lot, house, kitchen, gym… · the <b>kitchen connects to the living room</b> · the gym's job: space + power for exercise`),
+  N("th","l:td","t:ch",600,"plain",`🔌 wiring, plumbing, the size of the electrical panel`),
+  N("co",40,"b:ch,th:36",820,"box p",`<span class="t">Compromise</span>client wants an <b>open kitchen</b> 🆚 a <b>support post</b> is needed → keep communicating · rework the design if the technical can't meet the conceptual · <span class="hy">re-designing is cheaper before coding</span> · bigger systems need more design time`),
+  N("ex","r:co:40","t:co",520,"plain",ex("2025 Q2a · the two main types of design in OO design · 6 marks"))
+],[E("cd","td","then refine",{bend:0})]);
+
+B("s24",[
+  N("card",40,40,400,"plain",crc("BankAccount",["Know balance","Deposit money","Withdraw money"],["Customer","Transaction"])),
+  N("lt","r:card:70",20,300,"plain",`<b>top</b> = the class (component) name`),
+  N("ll","l:lt","b:lt:24",300,"plain",`<b>left</b> = responsibilities (its jobs)`),
+  N("lr","l:lt","b:ll:24",300,"plain",`<b>right</b> = collaborators: the classes it works with = its <b>connections</b>`),
+  N("why","r:lt:60",20,560,"box g",`<span class="t">Why use them?</span><ul><li>cheap, editable, widely available</li><li>sort information into manageable pieces</li><li><b>physically rearrange</b> them: put collaborating cards together to <span class="hy">prototype + simulate</span> the system and find gaps</li><li>force you to keep breaking components down</li></ul>`),
+  N("cv",40,"b:card,lr,why:50",600,"box y",`<span class="t">CRC</span>the <b>classes inside</b> the system: what each one does + who it works with · used in <b>conceptual design</b>`),
+  N("ucp","r:cv:60","t:cv",340,"plain",gap(190)),
+  N("uc","r:ucp:20","t:cv",380,"box p",`<span class="t">Use-case diagram</span>the <b>actors</b> (users) + what they can do <b>with</b> the system · requirements from the user's side<br><small>standard UML, not on these slides</small>`),
+  N("ex",40,"b:cv,ucp,uc:20",1380,"plain",ex("2025 Q2c · describe CRC + how it differs from a use-case diagram · 10 marks"))
+],[E("lt","card","",{color:"blue"}),E("ll","card","",{color:"blue"}),E("lr","card","",{color:"blue"})],(rc,svg,R)=>{const p=R.ucp;
+  stick(rc,svg,p.x+40,p.y+130,"customer");
+  add(svg,rc.rectangle(p.x+110,p.y+6,220,176,{stroke:"var(--ink)",strokeWidth:1.8,roughness:0.9,strokeLineDash:[8,6]}));T(svg,p.x+220,p.y+26,"the system",{size:14,color:"var(--soft)"});
+  [["Deposit",p.y+70],["Withdraw",p.y+140]].forEach(([s,y],i)=>{add(svg,rc.ellipse(p.x+225,y,150,52,{stroke:"var(--ink)",strokeWidth:2,fill:"var(--p)",fillStyle:"solid",seed:20+i}));T(svg,p.x+225,y+6,s,{size:16,weight:700});
+    add(svg,rc.line(p.x+60,p.y+76,p.x+150,y,{stroke:"var(--ink)",strokeWidth:1.8,roughness:0.6}))});
+  T(svg,R.ucp.x+20,R.cv.y-14,"CRC 🆚 use case",{size:18,color:"var(--red)",weight:700,anchor:"start"})});
+
+/* ===== Lecture 03 ===== */
+B("s31",[
+  N("ps",60,50,290,"oval p",`<b>Problem space</b><br><small>understand the requirements</small>`),
+  N("ds","r:ps:150","t:ps",300,"oval y big",`DESIGN<br><small>works in both spaces, again + again</small>`),
+  N("ss","r:ds:150","t:ps",290,"oval g",`<b>Solution space</b><br><small>build the product</small>`),
+  N("ob",40,"b:ps,ds,ss:60",1380,"box w",`OO design describes concepts as <b>objects</b> → <span class="hy">users + developers both understand them</span> → they can discuss complex problems in common terms`),
+  N("ca",40,"b:ob:40",660,"box y",`<b>Conceptual design</b> → uses <b>OO ANALYSIS</b><br>find the key objects · break the problem into manageable pieces`),
+  N("ta","r:ca:60","t:ca",660,"box b",`<b>Technical design</b> → uses <b>OO DESIGN</b><br>refine each object's details: attributes + behaviours`)
+],[E("ps","ds","",{both:true,bend:0}),E("ds","ss","",{both:true,bend:0}),E("ca","ta","",{bend:0})]);
+
+B("s32",[
+  N("usr",40,70,120,"plain",gap(130)),
+  N("bd","r:usr:50",80,230,"box b center",`<span class="t">BOUNDARY</span><small>the login screen / UI</small>`),
+  N("ct","r:bd:110","t:bd",230,"oval g",`<b>CONTROL</b><br><small>e.g. a Mediator</small>`),
+  N("e1","r:ct:130",30,250,"box y",`<b>ENTITY</b> · Customer`),
+  N("e2","l:e1","b:e1:24",250,"box y",`<b>ENTITY</b> · Building`),
+  N("e3","l:e1","b:e2:24",250,"box y",`<b>ENTITY</b> · Chair`),
+  N("de",40,"b:e3,bd,ct,usr:60",440,"box y",`<span class="t">Entity</span>a real-world thing in the <b>problem space</b> (chair, building, customer) · knows its own attributes + can modify itself by rules · <span class="ann">you find these first</span>`),
+  N("db","r:de:30","t:de",440,"box b",`<span class="t">Boundary</span>sits <b>between systems</b>: the user interface, or an object that gets data from the <b>Internet</b> or another system`),
+  N("dc","r:db:30","t:de",440,"box g",`<span class="t">Control</span><b>coordinates</b> other objects + receives events · found when you break down a big object · e.g. a <b>Mediator</b>: keeps objects loosely coupled`),
+  N("sk",40,"b:de,db,dc:30",420,"sticky",sticky("E-B-C: \"Every Boy Coordinates\"","Entity · Boundary · Control")),
+  N("nt","r:sk:50","t:sk",900,"plain",`software isn't only entity objects: organising it into <b>all three</b> makes it flexible, reusable + maintainable<br>`+ex("2025 Q2b · the three categories of objects · 9 marks"))
+],[E("bd","ct","events",{bend:0}),E("ct","e1","coordinates"),E("ct","e2","",{bend:0}),E("ct","e3")],(rc,svg,R)=>{
+  const x0=R.bd.x-24,x1=R.e1.x+R.e1.w+24,y0=R.e1.y-14,y1=R.e3.y+R.e3.h+14;
+  add(svg,rc.rectangle(x0,y0,x1-x0,y1-y0,{stroke:"var(--soft)",strokeWidth:1.8,roughness:0.8,strokeLineDash:[9,7]}));T(svg,x1-8,y1+22,"the software system",{size:15,color:"var(--soft)",anchor:"end"});
+  stick(rc,svg,R.usr.x+50,R.usr.y+110,"user");arrow(rc,svg,[R.usr.x+78,R.usr.y+50],[R.bd.x-6,R.bd.y+R.bd.h/2],{bend:0,color:"ink",both:true})});
+
+B("s33",[
+  N("mo",40,30,600,"box w",`<span class="t">Software models</span><ul><li>help you <b>understand + organise</b> the design of objects</li><li>serve as <b>design documentation</b></li><li><span class="warn">keep critiquing them</span>: do they still solve the original problem? still reusable, flexible, maintainable?</li></ul>`),
+  N("uml","r:mo:130","t:mo",600,"box b",`<span class="t">Visual notation = UML</span><b>U</b>nified <b>M</b>odelling <b>L</b>anguage · different UML diagrams focus on different software issues`),
+  N("st",40,"b:mo,uml:50",430,"box y",`<span class="t">STATIC / structural</span><b>what</b> objects do + how they <b>relate</b><br>e.g. a <b>class diagram</b>`),
+  N("stp","r:st:30","t:st",230,"plain",gap(150)),
+  N("dy","r:stp:50","t:st",430,"box g",`<span class="t">DYNAMIC / behavioural</span>how objects <b>behave + interact over time</b><br>e.g. a <b>sequence diagram</b>`),
+  N("dyp","r:dy:30","t:st",230,"plain",gap(170)),
+  N("ex",40,"b:st,stp,dy,dyp:20",1380,"plain",ex("2025 Q3a · visual notation for models + their benefits · 5 marks &nbsp;·&nbsp; 2025 Q3b · the two kinds of model · 8 marks"))
+],[E("mo","uml","drawn in",{bend:0})],(rc,svg,R)=>{const a=R.stp,b=R.dyp,st={stroke:"var(--ink)",strokeWidth:2,roughness:0.6};
+  box(rc,svg,a.x+10,a.y+10,90,44,"var(--b)",31);T(svg,a.x+55,a.y+38,"Student",{size:15,weight:700});box(rc,svg,a.x+130,a.y+96,90,44,"var(--b)",32);T(svg,a.x+175,a.y+124,"Course",{size:15,weight:700});
+  add(svg,rc.line(a.x+100,a.y+40,a.x+150,a.y+96,st));T(svg,a.x+50,a.y+124,"structure",{size:14,color:"var(--soft)"});
+  [[b.x+10,"A"],[b.x+130,"B"]].forEach(([x,s],i)=>{box(rc,svg,x,b.y+6,80,36,"var(--g)",40+i);T(svg,x+40,b.y+30,s,{size:15,weight:700});add(svg,rc.line(x+40,b.y+42,x+40,b.y+165,Object.assign({strokeLineDash:[6,6]},st)))});
+  arrow(rc,svg,[b.x+50,b.y+75],[b.x+168,b.y+75],{bend:0,color:"ink"});arrow(rc,svg,[b.x+168,b.y+125],[b.x+52,b.y+125],{bend:0,color:"blue",dash:true});T(svg,b.x+110,b.y+67,"message",{size:13,color:"var(--soft)"});T(svg,b.x+110,b.y+148,"↓ time",{size:13,color:"var(--soft)"})});
+
+B("s34",[
+  N("c",545,30,310,"oval y big",`4 DESIGN PRINCIPLES`),
+  N("a",40,"b:c:140",320,"box y center",`<b>① Abstraction</b><br>keep the essentials, in a context`),
+  N("e","r:a:30","t:a",320,"box b center",`<b>② Encapsulation</b><br>bundle · expose · restrict`),
+  N("d","r:e:30","t:a",320,"box p center",`<b>③ Decomposition</b><br>whole ⇄ parts`),
+  N("g","r:d:30","t:a",320,"box g center",`<b>④ Generalization</b><br>factor out what's common`),
+  N("sk",40,"b:a,e,d,g:30",420,"sticky",sticky("A-E-D-G: \"All Engineers Draw Graphs\"","Abstraction · Encapsulation · Decomposition · Generalization")),
+  N("ex","r:sk:50","t:sk",900,"plain",ex("2024 Q2a · the 4 design principles: meaning + practical use · 13 marks &nbsp;·&nbsp; 2025 Q1a · the principles + their basic concepts · 12 marks"))
+],[E("c","a","",{from:"b",to:"t",bend:0.12}),E("c","e","",{from:"b",to:"t",bend:0.05}),E("c","d","",{from:"b",to:"t",bend:-0.05}),E("c","g","",{from:"b",to:"t",bend:-0.12})]);
+
+B("s34a",[
+  N("df",40,20,1380,"plain",`Simplify a concept, <b>ignoring unimportant details</b> and keeping the essentials, <span class="hy">within some context</span>`),
+  N("real",40,"b:df:30",300,"box w",`🦁 a real lion: endless details you'd never need in the software`),
+  N("cl","r:real:200","t:real",230,"plain",uml("Lion",["age"],["hunt()","eat()","sleep()"])),
+  N("ru","r:cl:70","t:real",560,"box y",`<span class="t">Rule of least astonishment</span>capture the <b>essential</b> attributes + behaviours · <b>no surprises</b> · nothing outside its scope`),
+  N("ba",40,"b:real,cl,ru:40",440,"box w",`<b>basic attributes</b> never disappear, even if their values change (a lion's <b>age</b>)<br><b>basic behaviours</b>: hunt, eat, sleep`),
+  N("cx","r:ba:30","t:ba",440,"box w",`<b>context</b> changes what's essential: a "person" means nothing until you know its <b>purpose</b><br><small>student app → attributes: courses, grades, ID · behaviours: study, do assignments, attend lectures</small>`),
+  N("mp","r:cx:30","t:ba",440,"box g",`in OO, an abstraction maps most directly to a <b>CLASS</b><br>benefit: designs that are <b>focused, concise + easy to understand</b>`)
+],[E("real","cl","abstraction",{bend:0})]);
+
+B("s34b",[
+  N("df",40,20,1380,"plain",`The capsule: data + the functions that act on it live together; some is shown, the rest is hidden`),
+  N("dat",110,"b:df:100",190,"box w center",`🔒 <b>data</b><br><small>restricted: inside only</small>`),
+  N("met","r:dat:40","t:dat",210,"box y center",`<b>methods</b><br><small>exposed: the interface</small>`),
+  N("oth","r:met:110","t:dat",180,"box w center",`other objects`),
+  N("i1","r:oth:60","b:df:30",500,"box b",`① <b>Bundle</b> data + the functions that act on it into one self-contained object`),
+  N("i2","l:i1","b:i1:14",500,"box b",`② <b>Expose</b> some data + functions to other objects (an interface)`),
+  N("i3","l:i1","b:i2:14",500,"box b",`③ <b>Restrict</b> some data + functions to inside the object only`),
+  N("b1",40,"b:dat,i3:80",440,"box g",`<span class="t">Integrity + security</span>data can't be changed by direct assignment · sensitive data isn't revealed`),
+  N("b2","r:b1:30","t:b1",440,"box g",`<span class="t">Changeable implementation</span>callers use the same interface even when the inside changes`),
+  N("b3","r:b2:30","t:b1",440,"box g",`<span class="t">Black box</span>inner workings don't matter outside → an abstraction barrier · less complexity · more reuse`),
+  N("li",40,"b:b1,b2,b3:20",1380,"plain",`🦁 a lion knows the food it hunts, not the animals on other continents`)
+],[E("oth","met","calls",{bend:0})],(rc,svg,R)=>{const a=R.dat,b=R.met,cx=(a.x+b.x+b.w)/2,cy=a.y+a.h/2,w=b.x+b.w-a.x+110,h=a.h+120;
+  add(svg,rc.ellipse(cx,cy,w,h,{stroke:"var(--ink)",strokeWidth:2.6,fill:"var(--b)",fillStyle:"solid",roughness:1.2,seed:4}));T(svg,cx,cy-h/2+30,"the object (capsule)",{size:16,weight:700,color:"var(--blue)"})});
+
+B("s34c",[
+  N("df",40,20,1380,"plain",`Split a whole into parts, <b>or</b> combine parts into a whole`),
+  N("car",230,"b:df:40",230,"oval y big",`🚗 Car (whole)`),
+  N("en",40,"b:car:80",180,"box b center","Engine"),
+  N("sc","r:car:40","m:car",200,"plain",`<span class="ex">split ⇄ combine</span>`),
+  N("wh","r:en:40","t:en",180,"box b center","Wheels"),
+  N("se","r:wh:40","t:en",180,"box b center","Seats"),
+  N("ru",760,"b:df:30",660,"box w",`<span class="t">The rule</span>look at the whole's <b>responsibilities</b> → split them into parts, each with <b>one</b> specific responsibility → each part is its own <b>class</b>`),
+  N("dc","l:ru","b:ru:18",660,"box p",`<span class="t">Things to decide</span>is the number of parts <b>fixed or dynamic</b>? · what are their <b>lifetimes</b>? · are parts <b>shared</b>?`),
+  N("nx","l:ru","b:dc:18",660,"box y",`→ the <b>3 relationship types</b>: association · aggregation · composition <span class="ann">(Lecture 05)</span>`)
+],[E("car","en"),E("car","wh","",{both:true,bend:0}),E("car","se")]);
+
+B("s34d",[
+  N("df",40,20,1380,"plain",`Factor out what's common → reduces <b>redundancy</b> · a method generalises a behaviour so it works on different data · in OO it's done with <b>inheritance</b>`),
+  N("an",230,"b:df:40",240,"plain",uml("Animal",["<i>shared attributes</i>"],["<i>shared behaviours</i>"])),
+  N("sup","r:an:20","t:an:20",230,"plain",`<b>superclass</b> = parent<br><small>general</small>`),
+  N("ca",90,"b:an:120",200,"plain",uml("Cat",["<i>its own extras</i>"])),
+  N("dg","r:ca:120","t:ca",200,"plain",uml("Dog",["<i>its own extras</i>"])),
+  N("sub",40,"b:ca,dg:10",620,"plain",`<b>subclasses</b> = children: <small>specialised, add their own attributes + behaviours · many children can inherit from one parent</small>`),
+  N("bn",760,"b:df:30",660,"box g",`<span class="t">Benefits</span><ul><li>change shared code <b>once</b>, in the superclass</li><li>add new subclasses easily</li><li>more robust, reusable code</li></ul>`),
+  N("jv","l:bn","b:bn:20",660,"box y",`<span class="t">In Java</span><small>taught after the midterm, just in case</small><br><code>class Lion <b>extends</b> Animal</code> → UML: solid line, hollow ▷ at the parent<br><code>class Lion <b>implements</b> IAnimal</code> → UML: dashed line, hollow ▷`)
+],[],(rc,svg,R)=>{[R.ca,R.dg].forEach(r=>rel(rc,svg,P(r,"t"),P(R.an,"b",(r.x+r.w/2-(R.an.x+R.an.w/2))*0.3),"gen"))});
+
+B("s35",[
+  N("tp",40,30,880,"box y big center",`As a <u>&nbsp;role&nbsp;</u>, I want to <u>&nbsp;goal&nbsp;</u> so that <u>&nbsp;reason&nbsp;</u>.`),
+  N("df","r:tp:40","t:tp",500,"plain",`a <b>user story</b> = a requirement in natural language, usually from the <b>end-user's</b> view · "so that" can be left out if the reason is obvious`),
+  N("nn",40,"b:tp,df:40",400,"box b",`<span class="t">nouns → objects</span>online shopper · item · shopping cart`),
+  N("vv","l:nn","b:nn:20",400,"box g",`<span class="t">verbs → responsibilities</span>add, purchase (the cart's jobs)`),
+  N("sh","r:nn:110","t:nn:20",170,"plain",uml("Shopper")),
+  N("ct","r:sh:130","t:sh",170,"plain",uml("Cart")),
+  N("it","r:ct:130","t:sh",170,"plain",uml("Item")),
+  N("cn","l:sh","b:sh:40",800,"plain",`<b>connections:</b> 1 shopper ↔ 1 cart · 1 cart holds many items`),
+  N("lh",40,"b:vv,cn:50",1380,"plain",`<span class="bigp">2024 Q3: the "Thing" lending app, drawn</span>`),
+  N("ow",40,"b:lh:20",200,"plain",uml("Owner")),
+  N("th","r:ow:200","t:ow",330,"plain",uml("Thing",["title, maker, description","length × width × height","status: Available / Borrowed","borrower"])),
+  N("co","r:th:200","t:ow",380,"plain",uml("Contact",["name, phone, email, address"],["add() · edit() · delete()","isBorrowing(): boolean"])),
+  N("ph","l:th:50","b:th:120",230,"plain",uml("Photograph")),
+  N("nt",40,"b:ph,co:40",1380,"box w",`<b>why isBorrowing()?</b> a contact can only be edited or deleted when they <b>aren't borrowing anything</b> · Photograph is <b>composition</b>: delete the thing → its photo goes too · Owner–Thing is <b>aggregation</b> · Thing–Contact is <b>association</b>`),
+  N("ex",40,"b:nt:16",1380,"plain",ex("2024 Q3a–c · classes from user stories, UML with relationships + multiplicity, Contact's attributes + behaviours · 25 marks"))
+],[],(rc,svg,R)=>{rel(rc,svg,P(R.sh,"r"),P(R.ct,"l"),"assoc",{ma:"1",mb:"1"});rel(rc,svg,P(R.ct,"r"),P(R.it,"l"),"assoc",{ma:"1",mb:"many"});
+  const yo=R.ow.y+R.ow.h/2;rel(rc,svg,[R.ow.x+R.ow.w,yo],[R.th.x,yo],"agg",{mb:"0..*",lab:"owns"});rel(rc,svg,[R.co.x,yo],[R.th.x+R.th.w,yo],"assoc",{ma:"0..1",lab:"borrowed by"});
+  rel(rc,svg,P(R.th,"b",-40),[P(R.th,"b",-40)[0],R.ph.y],"comp",{mb:"0..1"})});
+
+/* ===== Lecture 04 ===== */
+B("s41",[
+  N("sk",40,30,560,"box y",`<span class="t">Architect's SKETCH</span>CRC card / mock-up · quick · good for the <b>client</b>`),
+  N("bp","r:sk:200","t:sk",620,"box b",`<span class="t">Builder's BLUEPRINT</span><span class="hy">UML class diagram</span> · more detailed · close to the code · easy to turn into Java · communicates <b>technical design</b>`),
+  N("crc",40,"b:sk,bp:50",330,"plain",crc("Food",["Know grocery ID","Know name","Know manufacturer","Know expiry date","Know price","Check if on sale"],[])),
+  N("fu","r:crc:110","t:crc",330,"plain",`<div class="uml"><div>Food</div><div><span class="lbl">properties = member variables</span>groceryID: String<br>name: String<br>manufacturer: String<br>expiryDate: Date<br>price: double</div><div><span class="lbl">operations = methods</span>isOnSale(date: Date): boolean</div></div>`),
+  N("fj","r:fu:110","t:crc",480,"plain",X(`public class Food {
+    public String groceryID;
+    public String name;
+    public String manufacturer;
+    public Date expiryDate;
+    public double price;
+    public boolean isOnSale(Date date) { }
+}`)),
+  N("tm",40,"b:crc,fu,fj:40",660,"box y",`<span class="t">Templates (learn them)</span>property: <code>name : type</code><br>operation: <code>name(param: type) : returnType</code>`),
+  N("mp","r:tm:40","t:tm",680,"box w",`<span class="t">Mapping (works both ways)</span>class box → <code>class</code> · properties → member variables · operations → methods<br><span class="ann">class diagrams <b>separate</b> data from behaviour · CRC cards mix them together</span>`)
+],[E("sk","bp","then",{bend:0}),E("crc","fu","",{bend:0}),E("fu","fj","to Java",{bend:0})]);
+
+B("s43",[
+  N("cd",40,30,520,"plain",X(`public class ClickCounter {
+  private int count;
+  public ClickCounter() { count = 0; }
+  public void click() { count++; }
+  public void setClickCount(int clickCount)
+      { count = clickCount; }
+  public int getClickCount() { return count; }
+}`)),
+  N("um","r:cd:150","m:cd",380,"plain",uml("ClickCounter",["- count: int"],["+ click(): void","+ setClickCount(clickCount: int): void","+ getClickCount(): int"])),
+  N("nt","r:um:40","m:cd",320,"box y",`the <b>constructor isn't listed</b><br><code>-</code> = private · <code>+</code> = public`)
+],[E("cd","um","code → diagram",{bend:0})]);
+
+B("s44",[
+  N("st",80,60,330,"plain",uml("Student",["- gpa: float","- degreeProgram: String"],["+ getGPA(): float","+ setGPA(float)","+ getDegreeProgram(): String","+ setDegreeProgram(String)"])),
+  N("pv","r:st:110",30,400,"box p",`<b><code>-</code> private</b>: only reachable <b>inside</b> the class · the data is hidden 🔒`),
+  N("pb","l:pv","b:pv:40",400,"box g",`<b><code>+</code> public</b>: anyone can call it · these methods are the <span class="hy">"gate"</span> to the data`),
+  N("gs","r:pv:40","t:pv",500,"box w",`<b>getter</b> <code>get&lt;Attribute&gt;()</code>: <b>retrieves</b> private data<br><b>setter</b> <code>set&lt;Attribute&gt;()</code>: <b>changes</b> private data <b>safely</b>`),
+  N("code","l:gs","b:gs:20",500,"plain",X(`public void setDegreeProgram(String newDegreeProgram) {
+    [[if (gpa > 2.7)]] { degreeProgram = newDegreeProgram; }
+}   // only allowed if GPA > 2.7`)),
+  N("wh",40,"b:st,pb,code:40",1380,"plain",`encapsulation <b>protects</b> the class · gives other classes an <b>interface of approved methods</b> · <b>hides</b> how it works inside → outsiders only care that methods return the right output`)
+],[E("pv","st","",{color:"red"}),E("pb","st","",{color:"green"})]);
+
+/* ===== Lecture 05 ===== */
+B("s51",[
+  N("an",70,30,340,"box b",`<span class="t">ASSOCIATION · "uses"</span><b>loose</b>: two <b>independent</b> objects interact for a while · neither owns the other · destroy one, the other carries on · any numbers each side`),
+  N("ap","r:an:30","t:an",440,"plain",gap(130)),
+  N("aj","r:ap:30","t:an",560,"plain",`the other object is <b>passed in as a parameter</b>, used, not kept`+X(`public class Student {
+  public void play(Sport sport) {
+    execute.play(sport);
+  }
+}`)),
+  N("gg",70,"b:an,ap,aj:40",340,"box y",`<span class="t">AGGREGATION · weak "has-a"</span>a whole has parts · <b>parts can be shared</b> · both can <b>exist independently</b>`),
+  N("gp","r:gg:30","t:gg",440,"plain",gap(130)),
+  N("gj","r:gp:30","t:gg",560,"plain",`a <b>list that starts empty</b> + an <b>add()</b>: parts come from outside`+X(`public class Airliner {
+  private ArrayList<CrewMember> crew;
+  public Airliner() {
+    crew = new ArrayList<CrewMember>();
+  }
+  public void add(CrewMember crewMember) { … }
+}`)),
+  N("cm",70,"b:gg,gp,gj:40",340,"box p",`<span class="t">COMPOSITION · strong "has-a"</span>parts are <b>exclusive</b> to the whole · destroy the whole → the parts die too · reach parts only <b>through</b> the whole · the most dependent`),
+  N("cp","r:cm:30","t:cm",440,"plain",gap(130)),
+  N("cj","r:cp:30","t:cm",560,"plain",`the part is made with <b>new inside the whole's constructor</b>, not passed in`+X(`public class House {
+  private Room room;
+  public House() {
+    room = new Room();
+  }
+}`)),
+  N("mu",40,"b:cm,cp,cj:40",780,"box w",`<span class="t">Multiplicity</span><code>0..*</code> = zero or more · <code>1..*</code> = one or more · the number sits <b>next to the class it counts</b><br><i>"An Airliner has 0..* crew members; a CrewMember can belong to 0..* airliners."</i>`),
+  N("sk","r:mu:40","t:mu",560,"sticky",sticky("Plain line → hollow ◇ → filled ◆","the more ink, the tighter the bond · the diamond always sits on the WHOLE")),
+  N("ex",40,"b:mu,sk:20",1380,"plain",ex("2024 Q2b · the 3 relationship types · 6 marks &nbsp;·&nbsp; 2025 Q3c · Airliner ◇ CrewMember → Java, name it (aggregation) · 4 marks &nbsp;·&nbsp; 2025 Q3d · PetStore code → UML (PetStore ◇—0..* Pet, aggregation) · 8 marks"))
+],[],(rc,svg,R)=>{
+  const row=(p,a,b,kind,ma,mb,also,seed)=>{const y=p.y+14;box(rc,svg,p.x+6,y,120,46,"var(--card)",seed);T(svg,p.x+66,y+29,a,{size:16,weight:700});
+    box(rc,svg,p.x+p.w-136,y,130,46,"var(--card)",seed+1);T(svg,p.x+p.w-71,y+29,b,{size:16,weight:700});
+    rel(rc,svg,[p.x+126,y+23],[p.x+p.w-136,y+23],kind,{ma,mb});T(svg,p.x+p.w/2,y+92,"also: "+also,{size:15,color:"var(--soft)"})};
+  row(R.ap,"Person","Hotel","assoc","0..*","0..*","Student–Sport · Wine–Food · Dog–Food",60);
+  row(R.gp,"Airliner","CrewMember","agg","0..*","0..*","PetStore–Pet · Course–Student · Bookshelf–Book",64);
+  row(R.cp,"House","Room","comp","","1..*","Human–Brain · Employee–salary",68);
+  const x=34,y0=R.an.y+10,y1=R.cm.y+R.cm.h-10;arrow(rc,svg,[x,y0],[x,y1],{bend:0,color:"red"});T(svg,x-12,(y0+y1)/2,"looser → tighter",{size:16,color:"var(--red)",weight:700,rotate:-90})});
+
+B("s54",[
+  N("q",40,20,1380,"plain",ex("2025 Q6b · 11 marks")+` The UML shows Dog ◇— Food: Dog has <code>-food: Food</code> + <code>+eatFood(Food): String</code>. Is it correct?`),
+  N("wd",40,"b:q:50",230,"plain",uml("Dog",["- food: Food"],["+ eatFood(Food): String"])),
+  N("wf","r:wd:150","t:wd:20",140,"plain",uml("Food")),
+  N("ok","r:wf:130","t:wd",230,"plain",uml("Dog",["- name: String"],["+ eat(food: Food): void"])),
+  N("of","r:ok:150","t:wf",140,"plain",uml("Food")),
+  N("ans",40,"b:wd,ok:40",1380,"box p",`<span class="t">Answer: NOT correct → it's ASSOCIATION</span>a dog doesn't <b>own</b> its food as part of itself, and food isn't a lasting part of the dog · food is given, used briefly, both exist independently → <b>remove the food attribute</b> and pass food in as a <b>parameter</b> · draw a <b>plain line</b> · same pattern as <code>Student.play(Sport)</code>`)
+],[],(rc,svg,R)=>{const y1=R.wf.y+R.wf.h/2,y2=R.of.y+R.of.h/2;
+  rel(rc,svg,[R.wd.x+R.wd.w,y1],[R.wf.x,y1],"agg");rel(rc,svg,[R.ok.x+R.ok.w,y2],[R.of.x,y2],"assoc");
+  const cx=R.wd.x+R.wd.w+75;add(svg,rc.line(cx-24,y1-24,cx+24,y1+24,{stroke:"var(--red)",strokeWidth:4}));add(svg,rc.line(cx-24,y1+24,cx+24,y1-24,{stroke:"var(--red)",strokeWidth:4}));
+  T(svg,R.wd.x+150,R.wd.y-14,"✘ as given (aggregation)",{size:18,color:"var(--red)",weight:700});T(svg,R.ok.x+180,R.ok.y-14,"✔ better (association)",{size:18,color:"var(--green)",weight:700})});
 
 /* ---------- boot ---------- */
 function boot(){const r=window.rough||null;
