@@ -190,11 +190,11 @@ body.solo .brand{pointer-events:none}
   const folderCard = (f, i) => {
     const show = f.items.slice(0, f.n > 4 ? 3 : 4);
     return `
-      <button class="card fold" data-i="${i}" aria-label="Open folder ${esc(f.title)}, ${f.n} slides">
+      <button class="card fold" data-i="${i}" aria-label="Open folder ${esc(f.title)}, ${f.n} ${f.set ? "videos" : "slides"}">
         <div class="thumb">${show.map(v => `<img src="media/${v.slug}.jpg" alt="" loading="lazy" decoding="async">`).join("")}
           ${f.n > 4 ? `<span class="more">+${f.n - 3}</span>` : ""}
           <span class="badge fd">Folder · ${f.n}</span></div>
-        <h2>${esc(f.title)}</h2><p class="mono">${f.items.every(x => x.img) ? "Image carousel" : "Carousel"} · ${f.n} slides · ${f.mb} MB</p>
+        <h2>${esc(f.title)}</h2><p class="mono">${f.set ? `${f.n} videos` : `${f.items.every(x => x.img) ? "Image carousel" : "Carousel"} · ${f.n} slides`} · ${f.mb} MB</p>
       </button>`;
   };
 
@@ -211,8 +211,9 @@ body.solo .brand{pointer-events:none}
     if (!f) return;
     folder = f;
     $("fdTitle").textContent = f.title;
-    $("fdMeta").textContent = `Carousel · ${f.n} slides · ${f.shape} · ${f.mb} MB · tap a slide to ${f.items.every(x => x.img) ? "view" : "play"} it`;
-    $("fdGrid").innerHTML = f.items.map((v, i) => videoCard(v, i, `Slide ${i + 1}`)).join("");
+    $("fdMeta").textContent = f.set ? `${f.n} videos · ${f.shape} · ${f.mb} MB · tap one to play it`
+      : `Carousel · ${f.n} slides · ${f.shape} · ${f.mb} MB · tap a slide to ${f.items.every(x => x.img) ? "view" : "play"} it`;
+    $("fdGrid").innerHTML = f.items.map((v, i) => videoCard(v, i, f.set ? undefined : `Slide ${i + 1}`)).join("");
     $("fdDl").href = f.download || "#";
     $("fdDl").setAttribute("download", f.file);
     $("fdDl").style.display = f.download ? "" : "none";
