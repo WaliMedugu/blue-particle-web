@@ -108,6 +108,11 @@
       "source": "/webdesign/",
       "destination": "/web-design/",
       "permanent": false
+    },
+    {
+      "source": "/student-notes/sen-322-software-engineering-innovation-weeks-1-4/",
+      "destination": "/student-notes/sen-322-software-engineering-innovation-exam/",
+      "permanent": true
     }
   ]
 }

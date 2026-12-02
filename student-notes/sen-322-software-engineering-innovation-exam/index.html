@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEN 322 Software Engineering Innovation and New Technologies: Exam Notes | Blue Particle Studios</title>
+<meta name="description" content="Free visual notes for SEN 322 Software Engineering Innovation and New Technologies, Lectures 1–5: software products and product vision, agile and Scrum, features, personas, scenarios and user stories, software architecture, and cloud-based software, plus 36 practice questions.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Blue Particle Studios">
+<meta property="og:url" content="https://blueparticlestudios.com/student-notes/sen-322-software-engineering-innovation-exam/">
+<meta property="og:title" content="SEN 322 Software Engineering Innovation and New Technologies: Exam Notes">
+<meta property="og:description" content="Free visual notes for SEN 322 Software Engineering Innovation and New Technologies, Lectures 1–5: software products and product vision, agile and Scrum, features, personas, scenarios and user stories, software architecture, and cloud-based software, plus 36 practice questions.">
+<meta property="og:image" content="https://blueparticlestudios.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEN 322 Software Engineering Innovation and New Technologies: Exam Notes">
+<meta name="twitter:description" content="Free visual notes for SEN 322 Software Engineering Innovation and New Technologies, Lectures 1–5: software products and product vision, agile and Scrum, features, personas, scenarios and user stories, software architecture, and cloud-based software, plus 36 practice questions.">
+<meta name="twitter:image" content="https://blueparticlestudios.com/og.jpg">
+<link rel="canonical" href="https://blueparticlestudios.com/student-notes/sen-322-software-engineering-innovation-exam/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Permanent+Marker&family=Inter+Tight:wght@500;600&display=swap">
+<!-- Kalam + Permanent Marker draw "Z" like a "2": (and "1" like an "I"): this loads ONLY those glyphs from Patrick Hand, which is first in the font stacks -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&text=1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&text=Z&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: one column of hand-drawn boards on dotted paper; each board is a diagram first, words second. */
+:root{
+  --paper:#FCFCF8; --dot:rgba(36,87,184,.14); --ink:#1E2C45; --soft:#5C6A82;
+  --blue:#2457B8; --red:#D2462F; --green:#2B8A4B;
+  --y:#FFEB85; --g:#CDF2D4; --p:#FFD6E5; --b:#D8E8FF; --card:#FFFFFF;
+  --f-hand:"Comic Neue","Patrick Hand","Segoe Print","Comic Sans MS",cursive;
+  --f-mark:"Patrick Hand","Comic Neue","Segoe Print",cursive;
+  --f-code:Consolas,"Cascadia Mono","Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141D2B; --dot:rgba(141,184,255,.12); --ink:#E7EDF6; --soft:#A3B1C6;
+  --blue:#8DB8FF; --red:#FF8B74; --green:#7FDB9C;
+  --y:#4A4220; --g:#1F4430; --p:#4A2433; --b:#1E3556; --card:#1B2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141D2B; --dot:rgba(141,184,255,.12); --ink:#E7EDF6; --soft:#A3B1C6;
+  --blue:#8DB8FF; --red:#FF8B74; --green:#7FDB9C;
+  --y:#4A4220; --g:#1F4430; --p:#4A2433; --b:#1E3556; --card:#1B2738; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:18px/1.45 var(--f-hand);
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:400 clamp(38px,6vw,62px)/1.05 var(--f-mark);margin:0;text-wrap:balance}
+h2{font:400 clamp(28px,4vw,40px)/1.1 var(--f-mark);margin:48px 0 0;text-decoration:underline wavy var(--red) 2px;text-underline-offset:10px;text-wrap:balance}
+h3{font:700 22px/1.25 var(--f-hand);color:var(--blue);margin:20px 0 0;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--soft);font-size:17px}
+.toc{display:flex;flex-wrap:wrap;gap:10px}
+.toc a{font:700 16px var(--f-hand);color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:18px 14px 20px 12px;padding:3px 14px;background:var(--card)}
+.toc a:hover{background:var(--y)}
+.toc a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tag{font:400 20px var(--f-mark);color:var(--paper);background:var(--red);align-self:flex-start;padding:4px 16px;transform:rotate(-2deg);margin-top:30px}
+.skip{color:var(--soft);font-size:16px;border-top:2px dashed var(--soft);padding-top:8px}
+.skip::before{content:"✂ left out: "}
+
+/* boards */
+.dboard{background:var(--card);border:2.5px solid var(--ink);border-radius:16px 11px 18px 10px;padding:18px;box-shadow:4px 5px 0 rgba(0,0,0,.09);display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.row>*{flex:1 1 220px;min-width:0}
+.box{border:2px solid var(--ink);border-radius:12px 9px 14px 8px;padding:10px 14px;background:var(--card);min-width:0}
+.box .t{display:block;font-weight:700;font-size:20px;margin-bottom:2px}
+.box ul,.box ol,.dboard>ul,.dboard>ol{margin:4px 0 0;padding-left:22px}
+.box li,.dboard li{margin:2px 0}
+.fy{background:var(--y)} .fg{background:var(--g)} .fp{background:var(--p)} .fb{background:var(--b)}
+.oval{border-radius:50%;text-align:center;padding:14px 22px;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:21px;font-weight:700}
+.center{text-align:center}
+.arrow{flex:0 0 auto;align-self:center;font:700 30px var(--f-mark);color:var(--red);padding:0 2px}
+.down{flex:0 0 auto;align-self:center;font:700 26px/1 var(--f-mark);color:var(--red)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow>.box{flex:1 1 150px}
+.sticky{background:var(--y);transform:rotate(-1.2deg);box-shadow:4px 5px 0 rgba(0,0,0,.13);padding:12px 18px;border-radius:2px;align-self:flex-start;max-width:640px}
+.sticky::before{content:"🧠 memory trick";display:block;font:400 14px var(--f-mark);color:var(--red);margin-bottom:2px}
+.exam{border-left:5px solid var(--red);padding:6px 12px;background:var(--p);border-radius:0 10px 10px 0}
+.exam::before{content:"📝 asked before: ";font-weight:700;color:var(--red)}
+.c{display:inline-block;border:2px solid var(--red);border-radius:52% 46% 55% 44%/58% 50% 48% 52%;padding:0 8px;transform:rotate(-1.5deg);font-weight:700}
+.hy{background:linear-gradient(transparent 38%,var(--y) 38%,var(--y) 90%,transparent 90%);padding:0 2px}
+.hg{background:linear-gradient(transparent 38%,var(--g) 38%,var(--g) 90%,transparent 90%);padding:0 2px}
+.ann{color:var(--blue)}
+.warn{color:var(--red);font-weight:700}
+code{font:15px/1.35 var(--f-code);background:rgba(36,87,184,.10);padding:0 3px;border-radius:3px}
+pre{font:14.5px/1.45 var(--f-code);margin:4px 0 0;white-space:pre;background:rgba(36,87,184,.08);padding:10px 12px;border-radius:8px;overflow-x:auto;max-width:100%}
+pre b{color:var(--red);font-weight:700}
+.vs{font:400 26px var(--f-mark);color:var(--red);align-self:center;flex:0 0 auto}
+
+/* answer key */
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px;font-size:17px}
+.key div{border-bottom:1px dashed var(--soft);padding:3px 0}
+.key b{color:var(--red);display:inline-block;min-width:34px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.pq{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;margin:8px 0}
+.pq .q{font-weight:700}
+.pq details{margin-top:6px}
+.pq summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none;user-select:none}
+.pq summary::-webkit-details-marker{display:none}
+.pq summary::before{content:"▸ Show answer"}
+.pq details[open] summary::before{content:"▾ Hide answer"}
+.pq .a{margin-top:6px;padding:8px 10px;border-left:4px solid var(--green);background:var(--g);border-radius:6px}
+.tier{margin:18px 0 4px;color:var(--red);font-weight:700}
+.pq-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pq-btns button{font:inherit;padding:6px 12px;border-radius:8px;border:1.5px solid var(--ink);background:var(--y);color:var(--ink);cursor:pointer}
+.layers{display:flex;flex-direction:column;gap:4px;max-width:560px}
+.layers .box{text-align:center;padding:6px 10px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pyr .box{text-align:center}
+</style>
+
+<style>
+#mDia{max-width:1500px}
+.board{width:100%;overflow-x:auto;overflow-y:hidden}
+.sizer{position:relative}
+.inner{position:absolute;left:0;top:0;transform-origin:0 0}
+.inner>svg{position:absolute;left:0;top:0;overflow:visible}
+.nd{position:absolute;padding:12px 16px;font:400 18px/1.4 var(--f-hand);color:var(--ink)}
+.nd.s-oval{text-align:center;padding:16px 24px}
+.nd.s-big{font-size:21px;font-weight:700}
+.nd.s-plain{padding:4px 6px}
+.nd.s-center{text-align:center}
+.nd.s-sticky{background:var(--y);transform:rotate(-1.6deg);box-shadow:4px 5px 0 rgba(0,0,0,.13);padding:12px 18px}
+.nd.s-sticky::before{content:"🧠 memory trick";display:block;font:400 14px var(--f-mark);color:var(--red);margin-bottom:2px}
+.nd .t{display:block;font-weight:700;font-size:20px;margin-bottom:2px}
+.nd small{font-size:15px;color:var(--soft)}
+.nd ul,.nd ol{margin:4px 0 0;padding-left:22px}
+.nd .bigp{font-weight:700;font-size:22px}
+.nd .ex{color:var(--red);font-weight:700}
+.nd code{font:14.5px/1.35 Consolas,"Cascadia Mono",monospace;background:rgba(36,87,184,.09);padding:0 3px;border-radius:3px}
+.nd pre{font:14px/1.42 Consolas,"Cascadia Mono",monospace;margin:6px 0 2px;white-space:pre;background:rgba(36,87,184,.07);padding:8px 10px;border-radius:6px}
+.nd pre b{color:var(--red)}
+.nd .uml{width:100%}
+.el{position:absolute;font:700 16px/1.1 var(--f-hand);color:var(--red);background:var(--paper);padding:1px 5px;transform:translate(-50%,-50%);white-space:nowrap;border-radius:4px}
+.el.blue{color:var(--blue)}
+main[hidden]{display:none!important}
+#styleSw{position:fixed;top:58px;right:14px;z-index:60;font:700 16px var(--f-hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;padding:6px 14px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.18)}
+#styleSw:hover{background:var(--y)}
+@media (max-width:700px){#styleSw{top:auto;bottom:14px;font-size:15px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+
+<style>
+.bps-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1600px;margin:0 auto 8px;font:600 15px/1.2 "Inter Tight",system-ui,sans-serif}
+.bps-bar a{color:var(--ink);text-decoration:none}
+.bps-brand{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:-.02em;font-size:16px}
+.bps-brand svg{width:22px;height:22px}
+.bps-links{display:flex;gap:14px;flex-wrap:wrap}
+.bps-links a{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.bps-cta{max-width:1600px;margin:56px auto 0;border:2.5px solid var(--ink);border-radius:10px 16px 12px 18px;padding:22px 24px;background:var(--card);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.bps-cta p{margin:0;max-width:62ch}
+.bps-cta .k{font:400 22px var(--f-mark);display:block;margin-bottom:4px}
+.bps-cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.bps-cta .btns a{font:600 15px "Inter Tight",system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;color:var(--ink)}
+.bps-cta .btns a.hot{background:#2342ff;border-color:#2342ff;color:#fff}
+.bps-foot{max-width:1600px;margin:24px auto 0;font:500 13px "Inter Tight",system-ui,sans-serif;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bps-foot a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bps-bar" id="top">
+  <a class="bps-brand" href="/" aria-label="Blue Particle Studios, home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19" stroke="currentColor" stroke-width=".6" opacity=".45"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>Blue Particle</a>
+  <nav class="bps-links" aria-label="Notes"><a href="/student-notes/">All student notes</a><a href="/">Our studio</a></nav>
+</header>
+<button id="styleSw" type="button" aria-pressed="false">Switch to detailed notes</button>
+<main id="mDia">
+  <span class="sub">SEN 322 · SE Innovation &amp; New Technologies · exam notes (Lectures 1–5)</span>
+  <h1>SEN 322 Sketch Notes</h1>
+  <div class="dboard fy">
+    <p class="big">What's on tomorrow's paper</p>
+    <ul>
+      <li><b>AOC: the "Software notes", Lectures 1–5</b>, as stated by both reps on 1 Dec. These are the Sommerville slides from <i>Engineering Software Products</i>:
+        <ol><li>Software Products</li><li>Agile Software Engineering</li><li>Features, Scenarios &amp; Stories</li><li>Software Architecture</li><li>Cloud-based Software</li></ol></li>
+      <li><span class="warn">Not in scope:</span> the entrepreneurship PDFs (Startup / Innovation / Opportunity Blueprints, Field Notebook) and the Lean Startup readings.</li>
+      <li>45 minutes and written, format not announced. Expect "state and explain" and "list and describe" questions built on the slide lists below.</li>
+    </ul>
+  </div>
+  <nav class="toc" aria-label="Sections"><a href="#d1">1 · Software products</a><a href="#d2">2 · Agile + Scrum</a><a href="#d3">3 · Features, scenarios and stories</a><a href="#d4">4 · Software architecture</a><a href="#d5">5 · Cloud-based software</a></nav>
+  <p class="sub">Every point from the detailed notes, drawn out. Follow the arrows; 📝 marks what's been asked before.</p>
+  <span class="tag">LECTURE 1 · SOFTWARE PRODUCTS</span>
+  <h2 id="d1">1 · Software products</h2>
+  <h3>1.1 Product vs project</h3><div class="board" id="p11"></div>
+  <h3>1.2 Three execution models</h3><div class="board" id="p12"></div>
+  <h3>1.3 Product vision</h3><div class="board" id="p13"></div>
+  <h3>1.4 Product manager (PM)</h3><div class="board" id="p14"></div>
+  <h3>1.5 Prototyping</h3><div class="board" id="p15"></div>
+  <span class="tag">LECTURE 2 · AGILE</span>
+  <h2 id="d2">2 · Agile + Scrum</h2>
+  <h3>2.1 Why agile + the manifesto</h3><div class="board" id="p21"></div>
+  <h3>2.2 Incremental development + 5 agile principles</h3><div class="board" id="p22"></div>
+  <h3>2.3 Extreme Programming (XP)</h3><div class="board" id="p23"></div>
+  <h3>2.4 Scrum: roles + key terms</h3><div class="board" id="p24"></div>
+  <h3 data-sync="2.4">Scrum: the cycle, practices + benefits</h3><div class="board" id="p24b"></div>
+  <h3>2.5 Product backlog</h3><div class="board" id="p25"></div>
+  <h3>2.6 Sprints</h3><div class="board" id="p26"></div>
+  <h3>2.7 Teams</h3><div class="board" id="p27"></div>
+  <span class="tag">LECTURE 3 · FEATURES, SCENARIOS, STORIES</span>
+  <h2 id="d3">3 · Features, scenarios and stories</h2>
+  <h3>3.1 The big chain</h3><div class="board" id="p31"></div>
+  <h3>3.2 Feature</h3><div class="board" id="p32"></div>
+  <h3>3.3 Personas</h3><div class="board" id="p33"></div>
+  <h3>3.4 Scenarios</h3><div class="board" id="p34"></div>
+  <h3>3.5 User stories</h3><div class="board" id="p35"></div>
+  <h3>3.6 Designing the feature set</h3><div class="board" id="p36"></div>
+  <span class="tag">LECTURE 4 · ARCHITECTURE</span>
+  <h2 id="d4">4 · Software architecture</h2>
+  <h3>4.1 Definition + quality attributes</h3><div class="board" id="p41"></div>
+  <h3>4.2 Examples from the slides</h3><div class="board" id="p42"></div>
+  <h3>4.3 What influences architecture + trade-offs</h3><div class="board" id="p43"></div>
+  <h3>4.4 Organising components</h3><div class="board" id="p44"></div>
+  <h3>4.5 Generic layered web architecture</h3><div class="board" id="p45"></div>
+  <h3>4.6 Distribution architecture</h3><div class="board" id="p46"></div>
+  <h3>4.7 Technology choices</h3><div class="board" id="p47"></div>
+  <span class="tag">LECTURE 5 · CLOUD</span>
+  <h2 id="d5">5 · Cloud-based software</h2>
+  <h3>5.1 The cloud</h3><div class="board" id="p51"></div>
+  <h3>5.2 VMs vs containers</h3><div class="board" id="p52"></div>
+  <h3>5.3 Docker</h3><div class="board" id="p53"></div>
+  <h3>5.4 Everything as a service</h3><div class="board" id="p54"></div>
+  <h3>5.5 SaaS</h3><div class="board" id="p55"></div>
+  <h3>5.6 Multi-tenant vs multi-instance</h3><div class="board" id="p56"></div>
+  <h3>5.7 Architectural decisions for the cloud</h3><div class="board" id="p57"></div>
+  <span class="tag">PRACTICE</span>
+  <h2 id="drill">6 · Practice (answers hidden)</h2>
+  <p class="ann">45 minutes means short answers. Say it out loud or write it, then open the answer. Mark misses in red.</p>
+  <div class="pq-btns">
+    <button type="button" onclick="document.querySelectorAll('#pqsetD details').forEach(d=>d.open=false)">Hide all answers</button>
+    <button type="button" onclick="document.querySelectorAll('#pqsetD details').forEach(d=>d.open=true)">Show all answers</button>
+  </div>
+  <div id="pqsetD">
+  <div class="tier">Lecture 1 · Software products</div>
+  <div class="pq"><div class="q">1. Differentiate between project-based and product-based software engineering.</div><details><summary></summary><div class="a">Project-based: starts from requirements owned by an external client; a contractor builds it; the client changes requirements; long lifetime (10+ years). Product-based: starts from a business opportunity; the same company decides the features and builds them; it controls the timescale; rapid delivery is key.</div></details></div>
+  <div class="pq"><div class="q">2. State the three software execution models.</div><details><summary></summary><div class="a">Stand-alone (all on the customer's computer) · Hybrid (part local, part on the vendor's servers) · Software as a service (all on the vendor's servers, accessed by browser or app).</div></details></div>
+  <div class="pq"><div class="q">3. What three questions should a product vision answer? Give Moore's template.</div><details><summary></summary><div class="a">What is the product? Who are the target customers? Why should they buy it? Template: FOR (customer) WHO (need) THE (product) IS A (category) THAT (key benefit) UNLIKE (competitor) OUR PRODUCT (difference).</div></details></div>
+  <div class="pq"><div class="q">4. State four sources of information for developing a product vision.</div><details><summary></summary><div class="a">Domain experience · Product experience · Customer experience · Prototyping and playing around.</div></details></div>
+  <div class="pq"><div class="q">5. List the technical interactions of a product manager.</div><details><summary></summary><div class="a">Product vision management · Product roadmap development · User stories and scenarios · Product backlog management · Acceptance testing · Customer testing · User interface design. (The 3 concerns are business needs, technology constraints and customer experience.)</div></details></div>
+  <div class="pq"><div class="q">6. What is product prototyping? Explain two-stage prototyping.</div><details><summary></summary><div class="a">Building an early version to test ideas and convince funders; it should be done first, then thrown away. Stage 1, feasibility demonstration: show the new ideas work. Stage 2, customer demonstration: extend it with customer-specific features after user studies.</div></details></div>
+
+  <div class="tier">Lecture 2 · Agile</div>
+  <div class="pq"><div class="q">7. State the four values of the agile manifesto.</div><details><summary></summary><div class="a">Individuals and interactions over processes and tools · Working software over comprehensive documentation · Customer collaboration over contract negotiation · Responding to change over following a plan.</div></details></div>
+  <div class="pq"><div class="q">8. State the five agile development principles.</div><details><summary></summary><div class="a">Involve the customer · Embrace change · Develop and deliver incrementally · Maintain simplicity · Focus on people, not things.</div></details></div>
+  <div class="pq"><div class="q">9. Explain any four widely adopted XP practices.</div><details><summary></summary><div class="a">Incremental planning / user stories · Small releases · Test-driven development (tests before code) · Continuous integration (integrate when done; all tests must pass) · Refactoring (improve structure and readability).</div></details></div>
+  <div class="pq"><div class="q">10. Define product owner, ScrumMaster, sprint, velocity and potentially shippable increment.</div><details><summary></summary><div class="a">Product owner: identifies features and keeps the team product-focused. ScrumMaster: coaches the team on using Scrum. Sprint: a 2–4 week timeboxed period that builds an increment. Velocity: how much work a team can do per sprint. Shippable increment: sprint output good enough to deploy.</div></details></div>
+  <div class="pq"><div class="q">11. State the three states of a product backlog item, and the four backlog activities.</div><details><summary></summary><div class="a">States: ready for consideration → ready for refinement → ready for implementation. Activities: refinement, estimation, creation, prioritisation.</div></details></div>
+  <div class="pq"><div class="q">12. What are story points?</div><details><summary></summary><div class="a">An arbitrary, relative estimate of the effort for a PBI (size, complexity, technology, unknowns), estimated by comparison with an agreed baseline task. The other metric is effort in person-hours or person-days.</div></details></div>
+  <div class="pq"><div class="q">13. State three benefits of timeboxed sprints.</div><details><summary></summary><div class="a">Demonstrable progress · Problem discovery (rework limited to one sprint) · Work planning (the team learns its capacity).</div></details></div>
+  <div class="pq"><div class="q">14. What is a self-organising team, and why 5–8 people?</div><details><summary></summary><div class="a">A team that coordinates by discussion and consensus, makes its own schedule decisions, and limits external interactions. 5–8 is diverse enough, yet small enough to communicate informally and agree priorities.</div></details></div>
+
+  <div class="tier">Lecture 3 · Features, scenarios, stories</div>
+  <div class="pq"><div class="q">15. Define persona, scenario, user story and feature, and show how they relate.</div><details><summary></summary><div class="a">Persona: an imagined user. Scenario: a narrative of a user using the product. User story: one structured want or need. Feature: a fragment of functionality. Personas → inspire scenarios → inspire stories → define features.</div></details></div>
+  <div class="pq"><div class="q">16. State the four aspects of a persona description, and two benefits of personas.</div><details><summary></summary><div class="a">Personalisation, job-related, education, relevance. Benefits: empathy ("step into the user's shoes"), avoiding unneeded features and false assumptions.</div></details></div>
+  <div class="pq"><div class="q">17. State the elements of a scenario description.</div><details><summary></summary><div class="a">Overall objective · Personas involved · What's involved in the activity · Problems the existing system can't address · A possible way to tackle the problem.</div></details></div>
+  <div class="pq"><div class="q">18. Write a user story in standard format. What is an epic?</div><details><summary></summary><div class="a">As a &lt;role&gt;, I want to &lt;do something&gt; so that &lt;reason&gt;. An epic is a story too big for one sprint, which must be broken into smaller stories.</div></details></div>
+  <div class="pq"><div class="q">19. Features should be independent, coherent and relevant. Explain each.</div><details><summary></summary><div class="a">Independent: not dependent on other features or their order. Coherent: one item of functionality, no side-effects. Relevant: reflects how users normally work.</div></details></div>
+  <div class="pq"><div class="q">20. What is feature creep? Give its three causes.</div><details><summary></summary><div class="a">Adding features on request without checking whether they're useful, which makes the product hard to use. Causes: PMs won't say no · copying competitors · supporting both novice and expert users.</div></details></div>
+  <div class="pq"><div class="q">21. State the three feature trade-offs and the four kinds of knowledge for feature design.</div><details><summary></summary><div class="a">Trade-offs: simplicity ⇄ functionality, familiarity ⇄ novelty, automation ⇄ control. Knowledge: user, product, domain, technology.</div></details></div>
+
+  <div class="tier">Lecture 4 · Architecture</div>
+  <div class="pq"><div class="q">22. Give the IEEE definition of software architecture.</div><details><summary></summary><div class="a">The fundamental organisation of a software system embodied in its components, their relationships to each other and to the environment, and the principles guiding its design and evolution.</div></details></div>
+  <div class="pq"><div class="q">23. List the non-functional quality attributes affected by architecture.</div><details><summary></summary><div class="a">Responsiveness · Reliability · Availability · Security · Usability · Maintainability · Resilience.</div></details></div>
+  <div class="pq"><div class="q">24. Explain three architectural trade-offs.</div><details><summary></summary><div class="a">Maintainability vs performance (fine-grained components communicate slowly) · Security vs usability (more layers irritate users) · Availability vs time-to-market (redundancy adds time and cost).</div></details></div>
+  <div class="pq"><div class="q">25. State five issues that influence architectural decisions.</div><details><summary></summary><div class="a">Non-functional product characteristics · Product lifetime · Software reuse · Number of users · Software compatibility.</div></details></div>
+  <div class="pq"><div class="q">26. State the three architectural design guidelines. What is a cross-cutting concern?</div><details><summary></summary><div class="a">Separation of concerns, implement once, stable interfaces. A cross-cutting concern is a systemic concern that affects every layer: security, performance, reliability.</div></details></div>
+  <div class="pq"><div class="q">27. Draw the generic layered architecture for a web application.</div><details><summary></summary><div class="a">From top to bottom: browser/mobile UI → authentication and UI management → application-specific functionality → basic shared services → transaction and database management.</div></details></div>
+  <div class="pq"><div class="q">28. Differentiate multi-tier client-server from service-oriented architecture.</div><details><summary></summary><div class="a">Multi-tier: clients → web server → application server → database server; suits local business systems. SOA: stateless services behind a gateway; easy to replicate, scale and recover; best for the cloud.</div></details></div>
+  <div class="pq"><div class="q">29. Compare relational and NoSQL databases. State four mobile platform issues.</div><details><summary></summary><div class="a">Relational (MySQL): structured tables, transactions, predictable data. NoSQL (MongoDB): flexible and hierarchical, efficient for big data. Mobile issues: intermittent connectivity, processor power, power management, on-screen keyboard.</div></details></div>
+
+  <div class="tier">Lecture 5 · Cloud</div>
+  <div class="pq"><div class="q">30. Differentiate scaleability, elasticity and resilience.</div><details><summary></summary><div class="a">Scaleability: maintain performance as load rises. Elasticity: scale up and down with demand. Resilience: keep the service running when servers fail.</div></details></div>
+  <div class="pq"><div class="q">31. Differentiate virtual machines and containers.</div><details><summary></summary><div class="a">VM: a hypervisor emulates hardware and each VM has its own OS; GB in size, starts in minutes. Container: OS-level virtualisation where containers share the host OS; MB in size, starts in seconds.</div></details></div>
+  <div class="pq"><div class="q">32. Explain the elements of the Docker container system.</div><details><summary></summary><div class="a">Daemon (manages containers on the host) · Client (defines and controls containers) · Dockerfile (setup commands defining an image) · Image (runnable directories of software and data) · Docker hub (registry of images) · Container (an executing image).</div></details></div>
+  <div class="pq"><div class="q">33. Explain IaaS, PaaS and SaaS.</div><details><summary></summary><div class="a">IaaS: rented compute, network and storage. PaaS: the provider's libraries, frameworks and databases to build on. SaaS: an application delivered over the web on subscription.</div></details></div>
+  <div class="pq"><div class="q">34. State the benefits of SaaS for providers, and two disadvantages for customers.</div><details><summary></summary><div class="a">Provider: cash flow, update management, continuous deployment, payment flexibility, try before you buy, data collection. Customer disadvantages: privacy regulation, network constraints, security concerns, loss of control over updates, lock-in, data exchange.</div></details></div>
+  <div class="pq"><div class="q">35. Differentiate multi-tenant and multi-instance systems, with one advantage of each.</div><details><summary></summary><div class="a">Multi-tenant: one instance and a shared DB tagged by tenant ID; easier updates and resource use. Multi-instance: a separate system and DB per customer; flexible, with no data leakage.</div></details></div>
+  <div class="pq"><div class="q">36. State the four architectural decisions for cloud software. How is resilience achieved?</div><details><summary></summary><div class="a">Database organisation · Scaleability and resilience · Software structure (monolithic vs service-oriented) · Cloud platform. Resilience comes from redundancy: an active and a standby system in different locations, a mirrored DB, and a system monitor that switches over.</div></details></div>
+  </div>
+
+  <p class="skip">the entrepreneurship blueprints (Startup Architecture, Enterprise, Field Notebook, Innovation, Opportunity), the Lean Startup readings, and the long iLearn persona and scenario texts (know who Jack, Emma and Elena are; don't memorise their stories).</p>
+  <p class="sub">The same content as running text is in the detailed notes (switch, top right).</p>
+</main>
+<main id="mDet" hidden>
+  <span class="sub">SEN 322 · SE Innovation &amp; New Technologies · exam notes (Lectures 1–5) · 45 min written</span>
+  <h1>SEN 322 Sketch Notes</h1>
+
+  <div class="dboard fy">
+    <p class="big">What's on tomorrow's paper</p>
+    <ul>
+      <li><b>AOC: the "Software notes", Lectures 1–5</b>, as stated by both reps on 1 Dec. These are the Sommerville slides from <i>Engineering Software Products</i>:
+        <ol><li>Software Products</li><li>Agile Software Engineering</li><li>Features, Scenarios &amp; Stories</li><li>Software Architecture</li><li>Cloud-based Software</li></ol></li>
+      <li><span class="warn">Not in scope:</span> the entrepreneurship PDFs (Startup / Innovation / Opportunity Blueprints, Field Notebook) and the Lean Startup readings.</li>
+      <li>45 minutes and written, format not announced. Expect "state and explain" and "list and describe" questions built on the slide lists below.</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#s1">1 · Software products</a><a href="#s2">2 · Agile + Scrum</a><a href="#s3">3 · Features, scenarios, stories</a>
+    <a href="#s4">4 · Architecture</a><a href="#s5">5 · Cloud</a><a href="#s6">6 · Practice</a>
+  </nav>
+
+  <!-- ============ L1 ============ -->
+  <span class="tag">LECTURE 1 · SOFTWARE PRODUCTS</span>
+  <h2 id="s1">1 · Software products</h2>
+
+  <h3>1.1 Product vs project</h3>
+  <div class="dboard">
+    <p><b>Software product</b> = generic software that is useful to a <span class="hy">range of customers</span> (e.g. MS Excel, Evernote, a Sudoku app).</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Project-based (custom)</span>
+        <div class="flow"><div class="box">Problem</div><span class="arrow">→</span><div class="box">Requirements</div><span class="arrow">→</span><div class="box">Software</div></div>
+        <ul><li>Starts from requirements <b>owned by an external client</b></li><li>A contractor builds it</li><li>The customer can change requirements at any time</li><li>Long lifetime (10+ years)</li></ul></div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Product-based</span>
+        <div class="flow"><div class="box">Opportunity</div><span class="arrow">→</span><div class="box">Features</div><span class="arrow">→</span><div class="box">Software</div></div>
+        <ul><li>Starts from a <b>business opportunity</b></li><li>The <b>same company</b> decides the features and builds them</li><li>The developer controls the timescale and changes</li><li><b>Rapid delivery</b> is essential to capture the market</li></ul></div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="t">Software product line</span>Products that share a <b>common core</b>, each with customer-specific adaptations.</div>
+      <div class="box"><span class="t">Platform</span>A product others can <b>build new apps on</b>. <i>e.g. Facebook apps.</i></div>
+    </div>
+    <p class="sub">Also built with no external customer: <b>student projects</b>, <b>research software</b>, <b>internal tools</b>.</p>
+  </div>
+
+  <h3>1.2 Three execution models</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">Stand-alone</span>Runs <b>entirely on the customer's computer</b>.</div>
+      <div class="box fb"><span class="t">Hybrid</span><b>Part on the customer's computer</b>, part on the developer's servers.</div>
+      <div class="box fg"><span class="t">Software service (SaaS)</span><b>All features on the developer's servers</b>; accessed through a browser or app.</div>
+    </div>
+  </div>
+
+  <h3>1.3 Product vision</h3>
+  <div class="dboard">
+    <p>The starting point of product development. A simple statement of the product's essence that answers 3 questions:</p>
+    <div class="row"><div class="box fy center big">WHAT is the product?</div><div class="box fy center big">WHO are the target customers?</div><div class="box fy center big">WHY should they buy it?</div></div>
+    <div class="box fb"><span class="t">Moore's vision template</span>
+      <b>FOR</b> (target customer) <b>WHO</b> (need/opportunity) <b>THE</b> (product name) <b>IS A</b> (category) <b>THAT</b> (key benefit) <b>UNLIKE</b> (main competitor) <b>OUR PRODUCT</b> (main difference).
+      <p class="sub"><i>e.g. FOR teachers WHO need to help students use web resources, THE iLearn system is an open learning environment THAT teachers can configure themselves. UNLIKE Moodle, it focuses on learning, not administration…</i></p></div>
+    <div class="box"><span class="t">4 information sources for a vision</span>
+      <ul><li><b>Domain experience</b>: you work in the area and see what is missing</li><li><b>Product experience</b>: you use existing software and see a simpler or better way</li><li><b>Customer experience</b>: you talk with prospective customers about their problems</li><li><b>Prototyping and playing around</b>: you build an experiment to explore the idea</li></ul></div>
+    <div class="sticky">FOR WHO THE THAT UNLIKE OUR: "<b>F</b>ew <b>W</b>ise <b>T</b>eachers <b>T</b>hink <b>U</b>nlike <b>O</b>thers"</div>
+  </div>
+
+  <h3>1.4 Product manager (PM)</h3>
+  <div class="dboard">
+    <p>The PM takes overall responsibility for the product. They are the <b>interface between the business, the customers and the dev team</b>, from conception to withdrawal, and they look <b>outward to customers</b>.</p>
+    <div class="row">
+      <div class="box fp oval"><span class="t">3 concerns</span>Business needs · Technology constraints · Customer experience</div>
+    </div>
+    <div class="box"><span class="t">7 technical interactions</span>
+      <ol><li><b>Product vision management</b>: no "vision drift"</li><li><b>Product roadmap</b>: plan for development, release and marketing</li><li><b>User stories and scenarios</b></li><li><b>Product backlog</b>: the prioritised to-do list</li><li><b>Acceptance testing</b>: does the release meet the roadmap goals?</li><li><b>Customer testing</b>: real customers give feedback</li><li><b>User interface design</b>: act as a surrogate user</li></ol></div>
+  </div>
+
+  <h3>1.5 Prototyping</h3>
+  <div class="dboard">
+    <p>Build an early version to test ideas and convince funders. It should be <b>the first thing you do</b>, and you should plan to <span class="warn">throw it away</span> and re-implement it with security and reliability.</p>
+    <div class="flow"><div class="box fy"><span class="t">① Feasibility demo</span>Do the ideas work? Show funders.</div><span class="arrow">→</span><div class="box fg"><span class="t">② Customer demo</span>Extend it with customer-specific features (after user studies).</div></div>
+  </div>
+
+  <!-- ============ L2 ============ -->
+  <span class="tag">LECTURE 2 · AGILE SOFTWARE ENGINEERING</span>
+  <h2 id="s2">2 · Agile + Scrum</h2>
+
+  <h3>2.1 Why agile</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fp"><span class="t">Plan-driven</span>For large, long-life systems (aircraft control). Detailed plans, specs and models, but <b>heavy overheads and documentation</b>, so delivery is slow.</div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Agile (1990s)</span>Focus on <b>software, not documentation</b>; develop in <b>increments</b>; cut bureaucracy. There is <b>no "best" agile method</b>.</div>
+    </div>
+    <div class="box fy"><span class="t">Agile manifesto: we value…</span>
+      <ul><li><b>individuals and interactions</b> over processes and tools</li><li><b>working software</b> over comprehensive documentation</li><li><b>customer collaboration</b> over contract negotiation</li><li><b>responding to change</b> over following a plan</li></ul></div>
+  </div>
+
+  <h3>2.2 Incremental development + 5 agile principles</h3>
+  <div class="dboard">
+    <div class="flow">
+      <div class="box">Choose features for increment</div><span class="arrow">→</span><div class="box">Refine feature descriptions</div><span class="arrow">→</span><div class="box">Implement + test</div><span class="arrow">→</span><div class="box">Integrate + test</div><span class="arrow">→</span><div class="box fg">Deliver increment</div><span class="arrow">↺</span>
+    </div>
+    <div class="box"><span class="t">5 agile principles</span>
+      <ul><li><b>Involve the customer</b></li><li><b>Embrace change</b></li><li><b>Develop and deliver incrementally</b></li><li><b>Maintain simplicity</b></li><li><b>Focus on people, not things</b></li></ul></div>
+    <div class="sticky">"<b>I</b> <b>E</b>at <b>D</b>elicious <b>S</b>imple <b>P</b>ies": Involve · Embrace · Deliver · Simplicity · People</div>
+  </div>
+
+  <h3>2.3 Extreme Programming (XP)</h3>
+  <div class="dboard">
+    <p>Named by <b>Kent Beck, 1998</b>: it pushes good practice to "extreme" levels. It has 12 practices, including test-first development, refactoring, pair programming, simple design, on-site customer, sustainable pace, continuous integration, small releases, incremental planning and collective ownership.</p>
+    <div class="box fy"><span class="t">5 most widely adopted XP practices</span>
+      <ul><li><b>Incremental planning / user stories</b>: no grand plan; requirements are written as user stories</li><li><b>Small releases</b>: the minimal useful set first, then frequent releases</li><li><b>Test-driven development</b>: write the tests <i>before</i> the code; automated unit tests</li><li><b>Continuous integration</b>: integrate as soon as a task is done; all tests must pass</li><li><b>Refactoring</b>: improve structure, readability, efficiency and security as you go</li></ul></div>
+  </div>
+
+  <h3>2.4 Scrum</h3>
+  <div class="dboard">
+    <p>An agile method for <b>project organisation and planning</b>. Unlike XP, it <span class="warn">does not mandate technical practices</span>.</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Product owner</span>Identifies features; keeps the team focused on the product. Usually the product manager. Decides if the sprint goal was met.</div>
+      <div class="box fb"><span class="t">ScrumMaster</span>A <b>coach</b> on using Scrum, not a conventional project manager (though often does PM work in practice).</div>
+      <div class="box fb"><span class="t">Development team</span>A small, <b>self-organising</b> team of <b>5–8</b> people.</div>
+    </div>
+    <div class="box"><span class="t">Key terms</span>
+      <b>Product backlog</b>: to-do list (bugs, features, improvements) · <b>Sprint</b>: 2–4 week period that builds an increment · <b>Scrum</b>: the daily team meeting · <b>Potentially shippable increment</b>: sprint output good enough to deploy · <b>Velocity</b>: how much work a team can do in one sprint</div>
+    <div class="flow"><div class="box">Review product backlog</div><span class="arrow">→</span><div class="box">Select items</div><span class="arrow">→</span><div class="box">Plan sprint → sprint backlog</div><span class="arrow">→</span><div class="box">Develop + test (daily scrums)</div><span class="arrow">→</span><div class="box">Review sprint</div><span class="arrow">→</span><div class="box fg">Shippable increment</div></div>
+    <div class="row">
+      <div class="box fy"><span class="t">3 key Scrum practices</span><ul><li>Product backlog</li><li>Timeboxed sprints</li><li>Self-organising teams</li></ul></div>
+      <div class="box fg"><span class="t">Top-5 benefits</span><ul><li>Product broken into understandable chunks</li><li>Unstable requirements don't hold up progress</li><li>Better team communication: everyone sees everything</li><li>On-time increments and customer feedback</li><li>Trust between customers and developers</li></ul></div>
+    </div>
+  </div>
+
+  <h3>2.5 Product backlog</h3>
+  <div class="dboard">
+    <p>Items are called <b>PBIs</b> (product backlog items): features, user requests, development activities, engineering improvements. The list is always <b>prioritised</b>.</p>
+    <div class="flow"><div class="box fp"><span class="t">Ready for consideration</span>tentative idea</div><span class="arrow">→</span><div class="box fy"><span class="t">Ready for refinement</span>agreed, but needs detail</div><span class="arrow">→</span><div class="box fg"><span class="t">Ready for implementation</span>can be estimated and built</div></div>
+    <div class="row">
+      <div class="box"><span class="t">4 backlog activities</span><ul><li><b>Refinement</b>: break PBIs into more detail</li><li><b>Estimation</b>: of the work required</li><li><b>Creation</b>: add new items</li><li><b>Prioritisation</b>: reorder</li></ul></div>
+      <div class="box"><span class="t">2 estimation metrics</span><ul><li><b>Effort required</b>: person-hours or person-days (not calendar time)</li><li><b>Story points</b>: relative, arbitrary units compared against a baseline task</li></ul></div>
+    </div>
+  </div>
+
+  <h3>2.6 Sprints</h3>
+  <div class="dboard">
+    <p><b>Timeboxed</b>: development stops at the end date whether the work is finished or not. Unfinished items go back to the product backlog.</p>
+    <div class="row">
+      <div class="box fg"><span class="t">3 timeboxing benefits</span><ul><li><b>Demonstrable progress</b>: a tangible output every sprint</li><li><b>Problem discovery</b>: rework is limited to one sprint</li><li><b>Work planning</b>: the team learns how much it can do</li></ul></div>
+      <div class="box fy"><span class="t">3 sprint activities</span><ul><li><b>Planning</b>: agree a goal, pick items, create the sprint backlog (≤ 1 day)</li><li><b>Execution</b>: build, with daily scrums</li><li><b>Reviewing</b>: was the goal met? plus a process review</li></ul></div>
+      <div class="box fb"><span class="t">3 types of sprint goal</span><ul><li><b>Functional</b>: e.g. implement user roles</li><li><b>Support</b>: e.g. usage analytics</li><li><b>Performance and reliability</b>: e.g. login &lt; 10 s with 2,000 users</li></ul></div>
+    </div>
+    <div class="box"><span class="t">Daily scrum</span>A short, often <b>stand-up</b> meeting at the start of the day: progress since yesterday, problems, plans for today. The sprint backlog is reviewed.</div>
+    <div class="box"><span class="t">2 practices to always use in a sprint</span><b>Test automation</b> and <b>continuous integration</b>.</div>
+    <div class="box fp"><span class="t">Code completeness checklist ("done")</span>Reviewed → Unit tested → Integrated → Integration tested → Accepted</div>
+  </div>
+
+  <h3>2.7 Teams</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fg"><span class="t">A self-organising team…</span><ul><li>coordinates work by discussion and consensus</li><li>makes its own decisions on schedule and deliverables</li><li>limits engineers' external interactions</li></ul></div>
+      <div class="box fy"><span class="t">Why 5–8 people?</span>Large enough to be diverse, small enough to communicate informally and agree priorities.</div>
+    </div>
+    <div class="box"><span class="t">Two wrong assumptions behind daily scrums</span><ul><li>That everyone is <b>full-time in a shared workspace</b></li><li>That everyone can <b>attend a morning meeting</b></li></ul></div>
+    <div class="box"><span class="t">External interactions</span>Only the <b>ScrumMaster</b> (team-focused) and the <b>Product Owner</b> (product-focused) deal with outsiders, so developers can work without distraction.</div>
+  </div>
+
+  <!-- ============ L3 ============ -->
+  <span class="tag">LECTURE 3 · FEATURES, SCENARIOS AND STORIES</span>
+  <h2 id="s3">3 · Features, scenarios and stories</h2>
+
+  <h3>3.1 The big chain</h3>
+  <div class="dboard">
+    <p class="sub">3 factors that drive product design: <b>unmet needs</b>, <b>dissatisfaction with existing products</b>, <b>new technology</b>.</p>
+    <div class="flow">
+      <div class="box fp center"><span class="t">Personas</span>imagined users</div><span class="arrow">→ inspire</span>
+      <div class="box fy center"><span class="t">Scenarios</span>stories of use</div><span class="arrow">→ inspire</span>
+      <div class="box fb center"><span class="t">User stories</span>one want or need</div><span class="arrow">→ define</span>
+      <div class="box fg center"><span class="t">Features</span>fragments of functionality</div>
+    </div>
+    <p class="sub">User understanding methods: interviews, surveys, ethnography, task analysis. <b>Informal user analysis</b> is cheap and very valuable.</p>
+  </div>
+
+  <h3>3.2 Feature</h3>
+  <div class="dboard">
+    <p>A <b>fragment of functionality</b> (print, new document…). The <b>feature list</b> is the starting point for design.</p>
+    <div class="flow"><div class="box fb"><span class="t">Feature name</span></div><div class="box"><span class="t">Input</span>from the user and other sources</div><div class="box"><span class="t">Activation</span>how the user triggers it</div><div class="box"><span class="t">Action</span>how the input is processed</div><div class="box"><span class="t">Output</span>to the user and the system</div></div>
+    <p class="sub"><i>e.g. "New Group": input = group name; activation = menu or shortcut; action = create a container; output = empty container plus an updated list.</i></p>
+    <div class="box fy"><span class="t">Good features are…</span>
+      <ul><li><b>Independent</b>: they don't depend on other features or the order of activation</li><li><b>Coherent</b>: one item of functionality, no side-effects</li><li><b>Relevant</b>: they reflect how users really work, nothing obscure</li></ul></div>
+    <div class="sticky">Good features are <b>I.C.R.</b>: "I Can Relate"</div>
+  </div>
+
+  <h3>3.3 Personas</h3>
+  <div class="dboard">
+    <p><b>"Imagined users"</b>: a short character portrait of a type of user (e.g. Jack the primary teacher, Emma the history teacher, Elena the IT technician).</p>
+    <div class="row">
+      <div class="box fy"><span class="t">4 aspects</span><ul><li><b>Personalisation</b>: name and personal circumstances (an individual, not a role)</li><li><b>Job-related</b>: what the job involves</li><li><b>Education</b>: background and technical skill</li><li><b>Relevance</b>: why they would use the product</li></ul></div>
+      <div class="box fg"><span class="t">Benefits</span><ul><li>Help the team <b>empathise</b> and "step into the user's shoes"</li><li>Check you aren't adding <b>unneeded features</b></li><li>Avoid unwarranted assumptions and <b>over-complicated products</b></li></ul></div>
+    </div>
+    <p><b>Proto-personas</b>: built from <b>limited user information</b>, often as a team exercise. Less accurate, but better than nothing.</p>
+  </div>
+
+  <h3>3.4 Scenarios</h3>
+  <div class="dboard">
+    <p>A <b>narrative</b> of how a user (or group) might use the system. Two paragraphs to a page. <span class="warn">Not a specification</span>: scenarios lack detail and may be incomplete.</p>
+    <div class="box fy"><span class="t">5 elements</span>
+      <ol><li>Brief statement of the <b>overall objective</b></li><li>The <b>personas</b> involved</li><li><b>What is involved</b> in doing the activity</li><li><b>Problems</b> the existing system can't address</li><li>One <b>possible way</b> to tackle the problem</li></ol></div>
+    <ul><li>Write them from the <b>user's perspective</b>, based on personas</li><li>Keep them general, without implementation detail</li><li>Cover <b>all user roles</b></li><li><b>Users are bad at writing scenarios</b>: theirs are too detailed and based on current work. Write one yourself and ask users what's wrong.</li></ul>
+  </div>
+
+  <h3>3.5 User stories</h3>
+  <div class="dboard">
+    <p>Finer-grained than scenarios: <b>one thing</b> a user wants.</p>
+    <div class="box fb big center">As a &lt;role&gt;, I &lt;want | need&gt; to &lt;do something&gt; so that &lt;reason&gt;</div>
+    <p class="sub"><i>As a teacher, I want to log in from home using my Google credentials so that I don't have to remember another password.</i></p>
+    <ul><li>Used for <b>planning</b>: the Scrum product backlog is often a set of stories</li><li>A story should fit in <b>one sprint</b></li><li><b>Epic</b>: a story too big for one sprint; break it down (e.g. the "backup and restore everything" story)</li></ul>
+    <div class="box fg"><span class="t">Why still use scenarios?</span><ul><li>They <b>read more naturally</b></li><li>Real users don't talk in the stylised story format</li><li>They give <b>more context</b></li></ul></div>
+  </div>
+
+  <h3>3.6 Designing the feature set</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">4 kinds of knowledge</span><ul><li><b>User</b> (from scenarios and stories)</li><li><b>Product</b> (existing products)</li><li><b>Domain</b> (the work area)</li><li><b>Technology</b> (new tech)</li></ul></div>
+      <div class="box fb"><span class="t">3 trade-offs</span><ul><li><b>Simplicity ⇄ functionality</b></li><li><b>Familiarity ⇄ novelty</b></li><li><b>Automation ⇄ control</b></li></ul></div>
+    </div>
+    <div class="box fp"><span class="t">Feature creep</span>New features added on request without checking whether they're useful, which makes the product hard to use. <b>3 causes:</b>
+      <ol><li>PMs are reluctant to say "no"</li><li>Developers try to match competitors</li><li>Supporting both novice and expert users</li></ol>
+      <b>4 questions to avoid it:</b> Can an existing feature be extended? Is it general or very specific? Does it add anything new? Will most users use it?</div>
+    <p><b>Feature derivation</b>: highlight phrases in the vision or scenarios, especially <b>active verbs</b> (use, choose, share).</p>
+    <p class="sub">User research alone rarely brings <b>innovation</b>. Think creatively beyond what users do now.</p>
+  </div>
+
+  <!-- ============ L4 ============ -->
+  <span class="tag">LECTURE 4 · SOFTWARE ARCHITECTURE</span>
+  <h2 id="s4">4 · Software architecture</h2>
+
+  <h3>4.1 Definition + why it matters</h3>
+  <div class="dboard">
+    <div class="box fy"><span class="t">IEEE definition</span>"The <b>fundamental organization</b> of a software system embodied in its <b>components</b>, their <b>relationships</b> to each other and to the <b>environment</b>, and the <b>principles</b> guiding its design and evolution."</div>
+    <p><b>Component</b>: an element that implements a coherent set of functionality; a collection of services accessed through an <b>API</b>. Design the <b>interface</b> first and leave the implementation for later.</p>
+    <p>Architecture influences the <b>non-functional</b> qualities. Minimising <b>complexity</b> is a key goal.</p>
+    <div class="box fb"><span class="t">7 non-functional quality attributes</span>
+      <b>R</b>esponsiveness · <b>R</b>eliability · <b>A</b>vailability · <b>S</b>ecurity · <b>U</b>sability · <b>M</b>aintainability · <b>R</b>esilience</div>
+    <div class="sticky">"<b>RRASUMR</b>": "<b>R</b>eal <b>R</b>ats <b>A</b>te <b>S</b>ome <b>U</b>nder<b>M</b>y <b>R</b>oof"</div>
+  </div>
+
+  <h3>4.2 Examples from the slides</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fp"><span class="t">Centralised security (Rogue One)</span>The Empire kept all its plans in one place. It is easier to protect and faster to access, but <b>one breach loses everything</b>. Distributed security is slower and costs more, but a breach loses only part.</div>
+      <div class="box fb"><span class="t">Shared DB vs multiple DBs</span><b>Shared DB</b>: changing it for C1 forces changes to C2. <b>Multiple DBs</b>: components are independent, but slower and costlier, and they need a <b>reconciliation component (C3)</b> to keep the data consistent.</div>
+    </div>
+  </div>
+
+  <h3>4.3 What influences architecture + trade-offs</h3>
+  <div class="dboard">
+    <div class="box fy"><span class="t">5 issues that influence architectural decisions</span>
+      <ul><li><b>Non-functional characteristics</b>: some conflict, so optimise the most important</li><li><b>Product lifetime</b>: a long life needs an <b>evolvable</b> architecture</li><li><b>Software reuse</b>: saves time, but constrains your design</li><li><b>Number of users</b>: must scale up and down quickly</li><li><b>Software compatibility</b>: may limit choices such as the database</li></ul></div>
+    <div class="row">
+      <div class="box"><span class="t">Maintainability ⇄ performance</span>Fine-grained components are easy to change, but communication between them makes the system slower.</div>
+      <div class="box"><span class="t">Security ⇄ usability</span>Layers (IP auth → app auth → feature auth → encryption) protect the asset, but users get irritated and look for work-arounds. So: not too many layers, no unnecessary security, add helper components.</div>
+      <div class="box"><span class="t">Availability ⇄ time-to-market</span>Uptime comes from <b>redundant components</b> plus <b>sensors</b> (detect failure) and <b>switches</b> (switch over), which add time, cost and complexity.</div>
+    </div>
+    <div class="box fb"><span class="t">3 architectural design questions</span><ol><li>How should the system be <b>organised into components</b>?</li><li>How should components be <b>distributed and communicate</b>?</li><li>What <b>technologies</b> should be used, and what should be <b>reused</b>?</li></ol></div>
+  </div>
+
+  <h3>4.4 Organising components</h3>
+  <div class="dboard">
+    <p><b>Abstraction</b>: focus on the essentials. <b>Decomposition</b>: split large components into finer-grained ones. Layered models are used to show this.</p>
+    <div class="row">
+      <div class="box fp"><span class="t">Avoid complexity</span><ul><li><b>Localise relationships</b>: keep related components in the same module</li><li><b>Reduce shared dependencies</b>: prefer local data</li></ul>Component relationships: is-part-of · uses · is-located-with · shares-data-with</div>
+      <div class="box fg"><span class="t">3 design guidelines</span><ul><li><b>Separation of concerns</b>: each component focuses on one concern</li><li><b>Implement once</b>: avoid duplicated functionality</li><li><b>Stable interfaces</b>: coherent and slow to change</li></ul></div>
+    </div>
+    <p>In a layered architecture, layer X should only call the APIs of layer X−1.</p>
+    <div class="box fy"><span class="t">Cross-cutting concerns</span>Systemic concerns that affect <b>every layer</b>: <b>security, performance, reliability</b>. This is why adding security after design is hard. Security should be <b>distributed across layers</b>, not a single component.</div>
+  </div>
+
+  <h3>4.5 Generic layered web architecture</h3>
+  <div class="dboard">
+    <div class="layers">
+      <div class="box fb">Browser-based or mobile UI <span class="sub">(HTML forms, JS validation)</span></div>
+      <div class="box fy">Authentication + UI management <span class="sub">(login, page generation)</span></div>
+      <div class="box fg">Application-specific functionality</div>
+      <div class="box fp">Basic shared services</div>
+      <div class="box">Transaction + database management</div>
+    </div>
+    <div class="box"><span class="t">iLearn: 5 design principles → service-oriented</span>Replaceability · Extensibility · Age-appropriate · Programmability · Minimum work.
+      <br><b>Service integration levels:</b> <b>Full</b> (services talk through APIs) · <b>Partial</b> (share components and DBs, but don't talk to each other) · <b>Independent</b> (share nothing; replaceable).</div>
+  </div>
+
+  <h3>4.6 Distribution architecture</h3>
+  <div class="dboard">
+    <p>Defines the <b>servers</b> and which components run on each.</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Client-server</span>The UI is on the user's device; functionality is split between client and server(s). Clients send <b>requests</b>, a <b>load balancer</b> shares them out, servers send <b>responses</b>.</div>
+      <div class="box fy"><span class="t">MVC pattern</span><b>Model</b> (data, on the server) · <b>View</b> (display) · <b>Controller</b> (handles user input)</div>
+    </div>
+    <p>Communication uses <b>HTTP</b> (GET, POST + URL). It's text-only, so data is sent as <b>XML</b> (tagged markup) or <b>JSON</b> (simpler, based on JavaScript objects).</p>
+    <div class="row">
+      <div class="box"><span class="t">Multi-tier</span>Clients → <b>web server</b> → <b>application server</b> → <b>database server</b>. Suits business systems on local servers.</div>
+      <div class="box fg"><span class="t">Service-oriented (SOA)</span><b>Stateless</b> services, so they can be replicated and moved between servers. Easier to <b>scale</b> and <b>resilient</b>. Best for the cloud.</div>
+    </div>
+    <div class="box"><span class="t">3 issues in choosing</span><b>Data type and updates</b> (structured, shared → one DB) · <b>Change frequency</b> (frequently changed → separate services) · <b>Execution platform</b> (cloud → SOA; local → multi-tier)</div>
+  </div>
+
+  <h3>4.7 Technology choices</h3>
+  <div class="dboard">
+    <div class="box fy"><span class="t">5 choices</span><b>Database</b> · <b>Platform</b> · <b>Server</b> · <b>Open source</b> · <b>Development tools</b></div>
+    <div class="row">
+      <div class="box"><span class="t">Database</span><b>Relational / SQL</b> (MySQL): structured tables, transactions, predictable data. <b>NoSQL</b> (MongoDB): flexible and hierarchical, better for big-data analysis.</div>
+      <div class="box"><span class="t">Mobile platform issues</span><ul><li>Intermittent connectivity</li><li>Processor power</li><li>Power management (battery)</li><li>On-screen keyboard</li></ul></div>
+      <div class="box"><span class="t">Server</span>Cloud for consumer products. For business, it depends: some firms prefer in-house for security.</div>
+      <div class="box"><span class="t">Open source</span><b>+</b> cheaper, faster to market · <b>−</b> constrained by it, no control over its evolution, licence issues</div>
+    </div>
+  </div>
+
+  <!-- ============ L5 ============ -->
+  <span class="tag">LECTURE 5 · CLOUD-BASED SOFTWARE</span>
+  <h2 id="s5">5 · Cloud-based software</h2>
+
+  <h3>5.1 The cloud</h3>
+  <div class="dboard">
+    <p>A very large number of <b>remote servers rented</b> from their owners. They are <b>virtual</b> (implemented in software) and can be started or stopped as demand changes.</p>
+    <div class="row">
+      <div class="box fy"><span class="t">Scaleability</span>Maintain performance <b>as load increases</b></div>
+      <div class="box fg"><span class="t">Elasticity</span>Scale <b>up and down</b> with demand</div>
+      <div class="box fb"><span class="t">Resilience</span>Keep service going <b>when a server fails</b></div>
+    </div>
+    <div class="box"><span class="t">4 benefits for development</span><b>Cost</b> (no hardware capital) · <b>Startup time</b> (servers in minutes) · <b>Server choice</b> (upgrade or add for testing) · <b>Distributed development</b> (same environment everywhere)</div>
+  </div>
+
+  <h3>5.2 VMs vs containers</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fb"><span class="t">Virtual machine</span>
+        <div class="layers"><div class="box">Server software + Guest OS (per VM)</div><div class="box fy">Hypervisor</div><div class="box">Host OS</div><div class="box">Server hardware</div></div>
+        The <b>hypervisor</b> emulates hardware. Each VM has <b>its own OS</b>. Size in <b>GB</b>; starts in <b>minutes</b>.</div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Container</span>
+        <div class="layers"><div class="box">App software (per container)</div><div class="box fy">Container manager</div><div class="box">Host OS (shared)</div><div class="box">Server hardware</div></div>
+        <b>OS-level virtualisation</b>: all containers <b>share one OS</b>. Size in <b>MB</b>; starts in <b>seconds</b>. Good for isolated per-user services.</div>
+    </div>
+  </div>
+
+  <h3>5.3 Docker</h3>
+  <div class="dboard">
+    <p>Containers came from Google (~2007) and went mainstream ~2015. <b>Docker</b> is the open-source standard for container management.</p>
+    <div class="box"><span class="t">6 elements</span>
+      <ul><li><b>Docker daemon</b>: process on the host that sets up, starts, stops and monitors containers</li><li><b>Docker client</b>: used by developers to define and control containers</li><li><b>Dockerfile</b>: setup commands that define an image</li><li><b>Image</b>: directories with the software and data installed; runnable</li><li><b>Docker hub</b>: registry of images</li><li><b>Container</b>: an executing image</li></ul></div>
+    <p>Images are <b>layered</b> (a base layer plus your changes), so an update only ships the changed layer.</p>
+    <div class="box fg"><span class="t">5 benefits of containers</span>
+      <ul><li>Solve <b>software dependency</b> problems</li><li><b>Portability</b> across clouds</li><li>Efficient way to implement <b>services</b> (SOA)</li><li>Simplify <b>DevOps</b></li><li>Fast to deploy and replicate</li></ul></div>
+  </div>
+
+  <h3>5.4 Everything as a service</h3>
+  <div class="dboard">
+    <div class="pyr">
+      <div class="box fg" style="width:60%"><span class="t">SaaS</span>Your product runs on the cloud; users access it through a browser or app <i>(photo editing, logistics)</i></div>
+      <div class="box fy" style="width:80%"><span class="t">PaaS</span>Use the provider's libraries, frameworks and databases to build your software</div>
+      <div class="box fb" style="width:100%"><span class="t">IaaS</span>Compute, network and storage services for building virtual servers</div>
+    </div>
+    <p class="sub">Going up the stack, the cloud vendor manages more and the software provider manages less.</p>
+  </div>
+
+  <h3>5.5 SaaS</h3>
+  <div class="dboard">
+    <p>Software runs on <b>your</b> servers; customers pay a <b>subscription</b>.</p>
+    <div class="row">
+      <div class="box fg"><span class="t">6 benefits for the provider</span><ul><li>Cash flow</li><li>Update management (one version)</li><li>Continuous deployment</li><li>Payment flexibility</li><li>Try before you buy</li><li>Data collection</li></ul></div>
+      <div class="box fy"><span class="t">For customers: advantages</span><ul><li>No upfront costs</li><li>Reduced management costs</li><li>Immediate updates</li><li>Access from mobile, laptop and desktop</li></ul></div>
+      <div class="box fp"><span class="t">For customers: disadvantages</span><ul><li>Privacy regulation conformance</li><li>Network constraints</li><li>Security concerns</li><li>Loss of control over updates</li><li>Service lock-in</li><li>Data exchange</li></ul></div>
+    </div>
+    <div class="box"><span class="t">4 data issues</span><b>Regulation</b> (e.g. EU laws) · <b>Data transfer</b> (network speed) · <b>Data security</b> · <b>Data exchange</b> (needs an API)</div>
+    <div class="box fb"><span class="t">4 SaaS design issues</span>
+      <ul><li><b>Local vs remote processing</b>: local is faster on slow networks, but uses more power</li><li><b>Authentication</b>: own system, or Google/Facebook login; <b>federated</b> for businesses</li><li><b>Information leakage</b> between organisations</li><li><b>Multi-tenant vs multi-instance</b> database</li></ul></div>
+  </div>
+
+  <h3>5.6 Multi-tenant vs multi-instance</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">Multi-tenant</span>One instance and <b>one shared database</b>, with a single schema. Rows are tagged with a <b>tenant ID</b>, which gives "logical isolation".
+        <p><b>+</b> resource utilisation · security (built for it; one copy to patch) · easy updates</p>
+        <p><b>−</b> inflexible (one schema) · one breach hits everyone · complex</p></div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Multi-instance</span>A <b>separate copy</b> of the system and DB per customer. Types: <b>VM-based</b> (per customer) and <b>container-based</b> (per user).
+        <p><b>+</b> flexibility · security (no leakage) · scaleability per customer · resilience (failure hits one customer)</p>
+        <p><b>−</b> cost (many VMs) · complex update management</p></div>
+    </div>
+    <div class="box"><span class="t">5 possible customisations</span>Authentication · Branding · Business rules · Data schemas · Access control</div>
+    <div class="box"><span class="t">Extending a multi-tenant DB</span><b>Extra columns</b> (how many? wasted space; mixed types → store as strings) or <b>extra tables</b> (field-name and value tables keyed by tenant: flexible but more complex).</div>
+    <div class="box fp"><span class="t">DB security</span><b>Multilevel access control</b> (organisation level and individual level) plus <b>encryption</b>.</div>
+    <div class="box"><span class="t">Choosing a DB organisation: 5 questions</span>Target customers · Transaction requirements (ACID → multi-tenant or VM-based) · Database size and connectivity (very large → multi-tenant) · Database interoperability (many schemas → multi-instance) · System structure (SOA → containerised multi-instance)</div>
+  </div>
+
+  <h3>5.7 Architectural decisions for the cloud</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy center"><span class="t">Database organisation</span>multi-tenant or multi-instance?</div>
+      <div class="box fg center"><span class="t">Scaleability + resilience</span>requirements?</div>
+      <div class="box fb center"><span class="t">Software structure</span>monolithic or service-oriented?</div>
+      <div class="box fp center"><span class="t">Cloud platform</span>which one?</div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="t">Scaling</span><b>Scale-out</b> (add servers, the normal cloud approach) vs <b>scale-up</b> (a more powerful server).</div>
+      <div class="box"><span class="t">Resilience = redundancy</span><b>Active system + standby system</b> in different locations, a <b>mirrored database</b>, and a <b>system monitor</b> that switches over automatically.</div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="t">Platform: technical issues</span>Expected load · Resilience · Supported cloud services · Privacy and data protection</div>
+      <div class="box"><span class="t">Platform: business issues</span>Target customers · Cost · Portability and migration · Service-level agreements · Developer experience</div>
+    </div>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2 id="s6">6 · Practice (answers hidden)</h2>
+  <p class="ann">45 minutes means short answers. Say it out loud or write it, then open the answer. Mark misses in red.</p>
+  <div class="pq-btns">
+    <button type="button" onclick="document.querySelectorAll('#pqset details').forEach(d=>d.open=false)">Hide all answers</button>
+    <button type="button" onclick="document.querySelectorAll('#pqset details').forEach(d=>d.open=true)">Show all answers</button>
+  </div>
+  <div id="pqset">
+  <div class="tier">Lecture 1 · Software products</div>
+  <div class="pq"><div class="q">1. Differentiate between project-based and product-based software engineering.</div><details><summary></summary><div class="a">Project-based: starts from requirements owned by an external client; a contractor builds it; the client changes requirements; long lifetime (10+ years). Product-based: starts from a business opportunity; the same company decides the features and builds them; it controls the timescale; rapid delivery is key.</div></details></div>
+  <div class="pq"><div class="q">2. State the three software execution models.</div><details><summary></summary><div class="a">Stand-alone (all on the customer's computer) · Hybrid (part local, part on the vendor's servers) · Software as a service (all on the vendor's servers, accessed by browser or app).</div></details></div>
+  <div class="pq"><div class="q">3. What three questions should a product vision answer? Give Moore's template.</div><details><summary></summary><div class="a">What is the product? Who are the target customers? Why should they buy it? Template: FOR (customer) WHO (need) THE (product) IS A (category) THAT (key benefit) UNLIKE (competitor) OUR PRODUCT (difference).</div></details></div>
+  <div class="pq"><div class="q">4. State four sources of information for developing a product vision.</div><details><summary></summary><div class="a">Domain experience · Product experience · Customer experience · Prototyping and playing around.</div></details></div>
+  <div class="pq"><div class="q">5. List the technical interactions of a product manager.</div><details><summary></summary><div class="a">Product vision management · Product roadmap development · User stories and scenarios · Product backlog management · Acceptance testing · Customer testing · User interface design. (The 3 concerns are business needs, technology constraints and customer experience.)</div></details></div>
+  <div class="pq"><div class="q">6. What is product prototyping? Explain two-stage prototyping.</div><details><summary></summary><div class="a">Building an early version to test ideas and convince funders; it should be done first, then thrown away. Stage 1, feasibility demonstration: show the new ideas work. Stage 2, customer demonstration: extend it with customer-specific features after user studies.</div></details></div>
+
+  <div class="tier">Lecture 2 · Agile</div>
+  <div class="pq"><div class="q">7. State the four values of the agile manifesto.</div><details><summary></summary><div class="a">Individuals and interactions over processes and tools · Working software over comprehensive documentation · Customer collaboration over contract negotiation · Responding to change over following a plan.</div></details></div>
+  <div class="pq"><div class="q">8. State the five agile development principles.</div><details><summary></summary><div class="a">Involve the customer · Embrace change · Develop and deliver incrementally · Maintain simplicity · Focus on people, not things.</div></details></div>
+  <div class="pq"><div class="q">9. Explain any four widely adopted XP practices.</div><details><summary></summary><div class="a">Incremental planning / user stories · Small releases · Test-driven development (tests before code) · Continuous integration (integrate when done; all tests must pass) · Refactoring (improve structure and readability).</div></details></div>
+  <div class="pq"><div class="q">10. Define product owner, ScrumMaster, sprint, velocity and potentially shippable increment.</div><details><summary></summary><div class="a">Product owner: identifies features and keeps the team product-focused. ScrumMaster: coaches the team on using Scrum. Sprint: a 2–4 week timeboxed period that builds an increment. Velocity: how much work a team can do per sprint. Shippable increment: sprint output good enough to deploy.</div></details></div>
+  <div class="pq"><div class="q">11. State the three states of a product backlog item, and the four backlog activities.</div><details><summary></summary><div class="a">States: ready for consideration → ready for refinement → ready for implementation. Activities: refinement, estimation, creation, prioritisation.</div></details></div>
+  <div class="pq"><div class="q">12. What are story points?</div><details><summary></summary><div class="a">An arbitrary, relative estimate of the effort for a PBI (size, complexity, technology, unknowns), estimated by comparison with an agreed baseline task. The other metric is effort in person-hours or person-days.</div></details></div>
+  <div class="pq"><div class="q">13. State three benefits of timeboxed sprints.</div><details><summary></summary><div class="a">Demonstrable progress · Problem discovery (rework limited to one sprint) · Work planning (the team learns its capacity).</div></details></div>
+  <div class="pq"><div class="q">14. What is a self-organising team, and why 5–8 people?</div><details><summary></summary><div class="a">A team that coordinates by discussion and consensus, makes its own schedule decisions, and limits external interactions. 5–8 is diverse enough, yet small enough to communicate informally and agree priorities.</div></details></div>
+
+  <div class="tier">Lecture 3 · Features, scenarios, stories</div>
+  <div class="pq"><div class="q">15. Define persona, scenario, user story and feature, and show how they relate.</div><details><summary></summary><div class="a">Persona: an imagined user. Scenario: a narrative of a user using the product. User story: one structured want or need. Feature: a fragment of functionality. Personas → inspire scenarios → inspire stories → define features.</div></details></div>
+  <div class="pq"><div class="q">16. State the four aspects of a persona description, and two benefits of personas.</div><details><summary></summary><div class="a">Personalisation, job-related, education, relevance. Benefits: empathy ("step into the user's shoes"), avoiding unneeded features and false assumptions.</div></details></div>
+  <div class="pq"><div class="q">17. State the elements of a scenario description.</div><details><summary></summary><div class="a">Overall objective · Personas involved · What's involved in the activity · Problems the existing system can't address · A possible way to tackle the problem.</div></details></div>
+  <div class="pq"><div class="q">18. Write a user story in standard format. What is an epic?</div><details><summary></summary><div class="a">As a &lt;role&gt;, I want to &lt;do something&gt; so that &lt;reason&gt;. An epic is a story too big for one sprint, which must be broken into smaller stories.</div></details></div>
+  <div class="pq"><div class="q">19. Features should be independent, coherent and relevant. Explain each.</div><details><summary></summary><div class="a">Independent: not dependent on other features or their order. Coherent: one item of functionality, no side-effects. Relevant: reflects how users normally work.</div></details></div>
+  <div class="pq"><div class="q">20. What is feature creep? Give its three causes.</div><details><summary></summary><div class="a">Adding features on request without checking whether they're useful, which makes the product hard to use. Causes: PMs won't say no · copying competitors · supporting both novice and expert users.</div></details></div>
+  <div class="pq"><div class="q">21. State the three feature trade-offs and the four kinds of knowledge for feature design.</div><details><summary></summary><div class="a">Trade-offs: simplicity ⇄ functionality, familiarity ⇄ novelty, automation ⇄ control. Knowledge: user, product, domain, technology.</div></details></div>
+
+  <div class="tier">Lecture 4 · Architecture</div>
+  <div class="pq"><div class="q">22. Give the IEEE definition of software architecture.</div><details><summary></summary><div class="a">The fundamental organisation of a software system embodied in its components, their relationships to each other and to the environment, and the principles guiding its design and evolution.</div></details></div>
+  <div class="pq"><div class="q">23. List the non-functional quality attributes affected by architecture.</div><details><summary></summary><div class="a">Responsiveness · Reliability · Availability · Security · Usability · Maintainability · Resilience.</div></details></div>
+  <div class="pq"><div class="q">24. Explain three architectural trade-offs.</div><details><summary></summary><div class="a">Maintainability vs performance (fine-grained components communicate slowly) · Security vs usability (more layers irritate users) · Availability vs time-to-market (redundancy adds time and cost).</div></details></div>
+  <div class="pq"><div class="q">25. State five issues that influence architectural decisions.</div><details><summary></summary><div class="a">Non-functional product characteristics · Product lifetime · Software reuse · Number of users · Software compatibility.</div></details></div>
+  <div class="pq"><div class="q">26. State the three architectural design guidelines. What is a cross-cutting concern?</div><details><summary></summary><div class="a">Separation of concerns, implement once, stable interfaces. A cross-cutting concern is a systemic concern that affects every layer: security, performance, reliability.</div></details></div>
+  <div class="pq"><div class="q">27. Draw the generic layered architecture for a web application.</div><details><summary></summary><div class="a">From top to bottom: browser/mobile UI → authentication and UI management → application-specific functionality → basic shared services → transaction and database management.</div></details></div>
+  <div class="pq"><div class="q">28. Differentiate multi-tier client-server from service-oriented architecture.</div><details><summary></summary><div class="a">Multi-tier: clients → web server → application server → database server; suits local business systems. SOA: stateless services behind a gateway; easy to replicate, scale and recover; best for the cloud.</div></details></div>
+  <div class="pq"><div class="q">29. Compare relational and NoSQL databases. State four mobile platform issues.</div><details><summary></summary><div class="a">Relational (MySQL): structured tables, transactions, predictable data. NoSQL (MongoDB): flexible and hierarchical, efficient for big data. Mobile issues: intermittent connectivity, processor power, power management, on-screen keyboard.</div></details></div>
+
+  <div class="tier">Lecture 5 · Cloud</div>
+  <div class="pq"><div class="q">30. Differentiate scaleability, elasticity and resilience.</div><details><summary></summary><div class="a">Scaleability: maintain performance as load rises. Elasticity: scale up and down with demand. Resilience: keep the service running when servers fail.</div></details></div>
+  <div class="pq"><div class="q">31. Differentiate virtual machines and containers.</div><details><summary></summary><div class="a">VM: a hypervisor emulates hardware and each VM has its own OS; GB in size, starts in minutes. Container: OS-level virtualisation where containers share the host OS; MB in size, starts in seconds.</div></details></div>
+  <div class="pq"><div class="q">32. Explain the elements of the Docker container system.</div><details><summary></summary><div class="a">Daemon (manages containers on the host) · Client (defines and controls containers) · Dockerfile (setup commands defining an image) · Image (runnable directories of software and data) · Docker hub (registry of images) · Container (an executing image).</div></details></div>
+  <div class="pq"><div class="q">33. Explain IaaS, PaaS and SaaS.</div><details><summary></summary><div class="a">IaaS: rented compute, network and storage. PaaS: the provider's libraries, frameworks and databases to build on. SaaS: an application delivered over the web on subscription.</div></details></div>
+  <div class="pq"><div class="q">34. State the benefits of SaaS for providers, and two disadvantages for customers.</div><details><summary></summary><div class="a">Provider: cash flow, update management, continuous deployment, payment flexibility, try before you buy, data collection. Customer disadvantages: privacy regulation, network constraints, security concerns, loss of control over updates, lock-in, data exchange.</div></details></div>
+  <div class="pq"><div class="q">35. Differentiate multi-tenant and multi-instance systems, with one advantage of each.</div><details><summary></summary><div class="a">Multi-tenant: one instance and a shared DB tagged by tenant ID; easier updates and resource use. Multi-instance: a separate system and DB per customer; flexible, with no data leakage.</div></details></div>
+  <div class="pq"><div class="q">36. State the four architectural decisions for cloud software. How is resilience achieved?</div><details><summary></summary><div class="a">Database organisation · Scaleability and resilience · Software structure (monolithic vs service-oriented) · Cloud platform. Resilience comes from redundancy: an active and a standby system in different locations, a mirrored DB, and a system monitor that switches over.</div></details></div>
+  </div>
+
+  <p class="skip">the entrepreneurship blueprints (Startup Architecture, Enterprise, Field Notebook, Innovation, Opportunity), the Lean Startup readings, and the long iLearn persona and scenario texts (know who Jack, Emma and Elena are; don't memorise their stories).</p>
+</main>
+
+<script>
+/* ---------- engine ---------- */
+const W=1500, NS="http://www.w3.org/2000/svg";
+const BOARDS=[];
+const N=(k,x,y,w,s,h)=>({k,x,y,w,s,h});
+const E=(a,b,l,o)=>({a,b,l:l||"",o:o||{}});
+const B=(id,nodes,edges,draw,minH)=>BOARDS.push({id,nodes,edges:edges||[],draw,minH:minH||0});
+const FILL={y:"var(--y)",g:"var(--g)",p:"var(--p)",b:"var(--b)",w:"var(--card)",r:"var(--card)"};
+
+function fallbackRC(svg){
+  const mk=(d,o)=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("stroke",o.stroke||"var(--ink)");p.setAttribute("stroke-width",o.strokeWidth||2);p.setAttribute("fill",o.fill||"none");if(o.strokeLineDash)p.setAttribute("stroke-dasharray",o.strokeLineDash.join(" "));const g=document.createElementNS(NS,"g");g.appendChild(p);return g};
+  const pts=a=>a.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
+  return{rectangle:(x,y,w,h,o={})=>mk(`M${x} ${y} h${w} v${h} h${-w} Z`,o),
+    ellipse:(cx,cy,w,h,o={})=>mk(`M${cx-w/2} ${cy} a${w/2} ${h/2} 0 1 0 ${w} 0 a${w/2} ${h/2} 0 1 0 ${-w} 0`,o),
+    circle:(cx,cy,d,o={})=>mk(`M${cx-d/2} ${cy} a${d/2} ${d/2} 0 1 0 ${d} 0 a${d/2} ${d/2} 0 1 0 ${-d} 0`,o),
+    line:(x1,y1,x2,y2,o={})=>mk(`M${x1} ${y1} L${x2} ${y2}`,o),
+    linearPath:(a,o={})=>mk(pts(a),o), polygon:(a,o={})=>mk(pts(a)+" Z",o),
+    curve:(a,o={})=>mk(a.length===3?`M${a[0][0]} ${a[0][1]} Q${2*a[1][0]-(a[0][0]+a[2][0])/2} ${2*a[1][1]-(a[0][1]+a[2][1])/2} ${a[2][0]} ${a[2][1]}`:pts(a),o),
+    arc:(x,y,w,h,s,e,closed,o={})=>{const p=t=>[x+w/2*Math.cos(t),y+h/2*Math.sin(t)];const a=p(s),b=p(e);return mk(`M${closed?x+" "+y+" L":""}${a[0]} ${a[1]} A${w/2} ${h/2} 0 ${e-s>Math.PI?1:0} 1 ${b[0]} ${b[1]}${closed?" Z":""}`,o)},
+    path:(d,o={})=>mk(d,o)};
+}
+function add(svg,node){svg.appendChild(node);node.querySelectorAll("path").forEach(p=>{["stroke","fill"].forEach(a=>{const v=p.getAttribute(a);if(v&&v.indexOf("var(")===0){p.style[a]=v;p.removeAttribute(a)}})});return node}
+function T(svg,x,y,str,o={}){const t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",y);t.setAttribute("text-anchor",o.anchor||"middle");t.style.fill=o.color||"var(--ink)";t.style.fontFamily=o.mark?"var(--f-mark)":"var(--f-hand)";t.style.fontSize=(o.size||18)+"px";t.style.fontWeight=o.weight||400;if(o.rotate)t.setAttribute("transform",`rotate(${o.rotate} ${x} ${y})`);t.textContent=str;svg.appendChild(t);return t}
+
+function parseRef(v){const [type,keys,g]=v.split(":");return{type,keys:(keys||"").split(","),g:+(g||0)}}
+function rx(v,R,w){if(typeof v==="number")return v;const p=parseRef(v),r=R[p.keys[0]];
+  if(p.type==="r")return r.x+r.w+p.g; if(p.type==="l")return r.x+p.g; if(p.type==="c")return r.x+r.w/2-w/2+p.g; if(p.type==="lw")return r.x-w-p.g; return 0}
+function ry(v,R,h){if(typeof v==="number")return v;const p=parseRef(v),rs=p.keys.map(k=>R[k]);
+  if(p.type==="b")return Math.max(...rs.map(r=>r.y+r.h))+p.g; if(p.type==="t")return rs[0].y+p.g;
+  if(p.type==="m")return rs[0].y+rs[0].h/2-h/2+p.g; if(p.type==="o")return rs[0].y+p.g;
+  if(p.type==="mo"){const a=rs[0],b=rs[rs.length-1];return (a.y+b.y+b.h)/2-h/2+p.g} if(p.type==="a")return rs[0].y-h-p.g; return 0}
+
+function boundary(r,tx,ty,pad){const cx=r.x+r.w/2,cy=r.y+r.h/2;let dx=tx-cx,dy=ty-cy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;let t;
+  if(/oval/.test(r.s)){const a=r.w*0.55,b=r.h*0.67;t=1/Math.sqrt((dx/a)**2+(dy/b)**2);pad=Math.min(pad,4)}
+  else{const hw=r.w/2,hh=r.h/2;t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9)}
+  return[cx+dx*(t+pad),cy+dy*(t+pad)]}
+/* drawn extent of a node: ovals are drawn 1.1w x 1.34h around their text */
+function ext(r){return /oval/.test(r.s)?{x:r.x-r.w*0.05,y:r.y-r.h*0.17,w:r.w*1.1,h:r.h*1.34}:r}
+/* a point on the bottom (dir=1) or top (dir=-1) edge of a node, as close as possible to x=tx */
+function edgeAt(r0,tx,dir,pad){const e=ext(r0),x=Math.max(e.x+0.18*e.w,Math.min(e.x+0.82*e.w,tx));
+  if(/oval/.test(r0.s)){const a=e.w/2,b=e.h/2,cx=e.x+a,cy=e.y+b;return[x,cy+dir*(b*Math.sqrt(Math.max(0,1-((x-cx)/a)**2))+pad)]}
+  return[x,dir>0?e.y+e.h+pad:e.y-pad]}
+/* a port on side s (l/r/t/b) of a node, slid along that side toward v (a y for l/r, an x for t/b); hugs ovals */
+function port(r0,s,v,pad){const e=ext(r0),oval=/oval/.test(r0.s);if(oval)pad=Math.min(pad,4);
+  if(s==="l"||s==="r"){const y=Math.max(e.y+e.h*0.25,Math.min(e.y+e.h*0.75,v)),dir=s==="r"?1:-1;
+    if(oval){const a=e.w/2,b=e.h/2,cy=e.y+b;return[e.x+a+dir*(a*Math.sqrt(Math.max(0,1-((y-cy)/b)**2))+pad),y]}
+    return[s==="r"?e.x+e.w+pad:e.x-pad,y]}
+  const x=Math.max(e.x+e.w*0.2,Math.min(e.x+e.w*0.8,v));return edgeAt(r0,x,s==="b"?1:-1,pad)}
+function side(r0,s,pad){const r=ext(r0),cx=r.x+r.w/2,cy=r.y+r.h/2;return s==="t"?[cx,r.y-pad]:s==="b"?[cx,r.y+r.h+pad]:s==="l"?[r.x-pad,cy]:[r.x+r.w+pad,cy]}
+function head(rc,svg,x,y,fx,fy,col){const a=Math.atan2(y-fy,x-fx),L=15;[0.45,-0.45].forEach(d=>add(svg,rc.line(x,y,x-L*Math.cos(a+d),y-L*Math.sin(a+d),{stroke:col,strokeWidth:2.4,roughness:0.8})))}
+function arrow(rc,svg,p1,p2,o={}){const col=o.color==="blue"?"var(--blue)":o.color==="ink"?"var(--ink)":o.color==="green"?"var(--green)":"var(--red)";
+  const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy)||1,bend=o.bend==null?0.12:o.bend;
+  const c=[(p1[0]+p2[0])/2+(-dy/L)*bend*L,(p1[1]+p2[1])/2+(dx/L)*bend*L];
+  const opt={stroke:col,strokeWidth:2.4,roughness:1.1,bowing:1};if(o.dash)opt.strokeLineDash=[9,7];
+  add(svg,rc.curve([p1,c,p2],opt));
+  if(!o.nohead)head(rc,svg,p2[0],p2[1],c[0],c[1],col);
+  if(o.both)head(rc,svg,p1[0],p1[1],c[0],c[1],col);
+  return c}
+
+function render(cfg,rough_){
+  const host=document.getElementById(cfg.id);if(!host)return;host.innerHTML="";
+  const sizer=document.createElement("div");sizer.className="sizer";const inner=document.createElement("div");inner.className="inner";inner.style.width=W+"px";
+  const svg=document.createElementNS(NS,"svg");inner.appendChild(svg);sizer.appendChild(inner);host.appendChild(sizer);
+  const R={};
+  const ready=n=>[n.x,n.y].every(v=>typeof v==="number"||parseRef(v).keys.every(k=>R[k]));
+  const queue=[...cfg.nodes];let guard=0;
+  while(queue.length&&guard<2000){const n=queue.shift();if(!ready(n)){queue.push(n);guard++;continue}
+    const d=document.createElement("div");d.className="nd "+n.s.split(" ").map(t=>"s-"+t).join(" ");d.style.width=n.w+"px";d.innerHTML=n.h;
+    if((ICONS[cfg.id]||{})[n.k]&&/\bbox\b/.test(n.s))d.classList.add("has-ic");inner.appendChild(d);
+    const h=d.offsetHeight,x=rx(n.x,R,n.w),y=ry(n.y,R,h);d.style.left=x+"px";d.style.top=y+"px";R[n.k]={x,y,w:n.w,h,s:n.s}}
+  if(queue.length)console.error(cfg.id,"unresolved",queue.map(n=>n.k));
+  /* edge geometry first, so curves + labels count toward the board height */
+  const geo=cfg.edges.map(e=>{const A=R[e.a],Bn=R[e.b];if(!A||!Bn)return null;const o=e.o,bend=o.bend==null?0.12:o.bend;
+    const mid=(p1,p2)=>{const ex=p2[0]-p1[0],ey=p2[1]-p1[1],EL=Math.hypot(ex,ey)||1;return[(p1[0]+p2[0])/2+(-ey/EL)*bend*EL,(p1[1]+p2[1])/2+(ex/EL)*bend*EL]};
+    /* the old way: aim at the other box's centre, clip at the outline */
+    const centre=()=>{const ca=[A.x+A.w/2,A.y+A.h/2],cb=[Bn.x+Bn.w/2,Bn.y+Bn.h/2];
+      let p1=o.from?side(A,o.from,8):null,p2=o.to?side(Bn,o.to,8):null;
+      const s1=p1||ca,s2=p2||cb,dx=s2[0]-s1[0],dy=s2[1]-s1[1],L=Math.hypot(dx,dy)||1;
+      const c0=[(s1[0]+s2[0])/2+(-dy/L)*bend*L,(s1[1]+s2[1])/2+(dx/L)*bend*L];
+      if(!p1)p1=boundary(A,c0[0],c0[1],8);if(!p2)p2=boundary(Bn,c0[0],c0[1],10);return[p1,p2]};
+    let cands=[];
+    const tow=(r,sd)=>{const e=ext(r);return sd==="l"||sd==="r"?e.y+e.h/2:e.x+e.w/2};
+    if(o.free||(!!o.from!==!!o.to))cands=[{p:centre(),s:null}];
+    else if(o.from&&o.to)cands=[{p:[port(A,o.from,tow(Bn,o.from),4),port(Bn,o.to,tow(A,o.to),6)],s:[o.from,o.to]}];
+    else{/* port anchoring: candidate routes between the sides that face each other.
+        Rows of boxes share one y (straight arrows); otherwise each end leans toward the other box. */
+      const ea=ext(A),eb=ext(Bn),ov=(a0,a1,b0,b1)=>{const lo=Math.max(a0,b0),hi=Math.min(a1,b1);return hi-lo>12?(lo+hi)/2:null};
+      const yAl=ov(ea.y,ea.y+ea.h,eb.y,eb.y+eb.h),xAl=ov(ea.x,ea.x+ea.w,eb.x,eb.x+eb.w);
+      const ca=[ea.x+ea.w/2,ea.y+ea.h/2],cb=[eb.x+eb.w/2,eb.y+eb.h/2];
+      if(eb.x-(ea.x+ea.w)>16)cands.push({p:[port(A,"r",yAl??cb[1],4),port(Bn,"l",yAl??ca[1],6)],s:["r","l"]});
+      if(ea.x-(eb.x+eb.w)>16)cands.push({p:[port(A,"l",yAl??cb[1],4),port(Bn,"r",yAl??ca[1],6)],s:["l","r"]});
+      if(eb.y-(ea.y+ea.h)>10)cands.push({p:[port(A,"b",xAl??cb[0],4),port(Bn,"t",xAl??ca[0],6)],s:["b","t"]});
+      if(ea.y-(eb.y+eb.h)>10)cands.push({p:[port(A,"t",xAl??cb[0],4),port(Bn,"b",xAl??ca[0],6)],s:["t","b"]});
+      cands.push({p:centre(),s:null})}
+    /* score each route: boxes it cuts (worst) · tips landing next to some other box · arriving almost parallel to the edge it enters */
+    const score=({p:[p1,p2],s})=>{const c=mid(p1,p2),q=[2*c[0]-(p1[0]+p2[0])/2,2*c[1]-(p1[1]+p2[1])/2];let n=0,near=0;
+      Object.entries(R).forEach(([k,r])=>{const own=k===e.a||k===e.b,x0=ext(r),pd=/oval/.test(r.s)?0:(own?6:1);
+        for(let t=own?0.2:0.04;t<=(own?0.8:0.96);t+=0.04){const u=1-t,x=u*u*p1[0]+2*u*t*q[0]+t*t*p2[0],y=u*u*p1[1]+2*u*t*q[1]+t*t*p2[1];
+          const inn=/oval/.test(r.s)?(((x-(x0.x+x0.w/2))/(x0.w/2))**2+((y-(x0.y+x0.h/2))/(x0.h/2))**2<1):(x>x0.x+pd&&x<x0.x+x0.w-pd&&y>x0.y+pd&&y<x0.y+x0.h-pd);if(inn)n++}
+        if(!own)[p1,p2].forEach(p=>{if(p[0]>x0.x-14&&p[0]<x0.x+x0.w+14&&p[1]>x0.y-14&&p[1]<x0.y+x0.h+14)near++})});
+      let ang=s?0:0.6;if(s){const d1=[q[0]-p1[0],q[1]-p1[1]],d2=[p2[0]-q[0],p2[1]-q[1]];
+        [[d1,s[0]],[d2,s[1]]].forEach(([d,sd])=>{const L=Math.hypot(...d)||1,along=(sd==="l"||sd==="r")?Math.abs(d[1])/L:Math.abs(d[0])/L;if(along>0.72)ang+=1})}
+      return n*100+near*40+ang*25};
+    let best=cands[0],bs=score(best);for(let i=1;i<cands.length;i++){const sc=score(cands[i]);if(sc<bs-0.01){best=cands[i];bs=sc}}
+    const [p1,p2]=best.p,c=mid(p1,p2);
+    return{e,p1,p2,c,s:best.s,mid,lab:e.l?[c[0]+(o.lx||0),c[1]+(o.ly||0)]:null}});
+  /* endpoints sharing one side of one box: if any two are crowded, re-space the whole group evenly along that side
+     (in the order of the boxes they lead to) and snap them back onto the outline, so arrowheads never merge */
+  {const grp={};geo.forEach(g=>{if(!g||!g.s)return;[[0,g.e.a,g.s[0],g.e.b],[1,g.e.b,g.s[1],g.e.a]].forEach(([i,k,sd,other])=>{(grp[k+"|"+sd]=grp[k+"|"+sd]||[]).push({g,i,k,sd,other})})});
+    Object.values(grp).forEach(list=>{if(list.length<2)return;const h=list[0].sd==="l"||list[0].sd==="r",cv=a=>(a.i?a.g.p2:a.g.p1)[h?1:0];
+      const vals=list.map(cv).sort((a,b)=>a-b);if(!vals.some((v,j)=>j&&v-vals[j-1]<30))return;
+      const ok=list.map(a=>{const r=ext(R[a.other]);return h?r.y+r.h/2:r.x+r.w/2});list.sort((a,b)=>ok[list.indexOf(a)]-ok[list.indexOf(b)]);
+      const r=ext(R[list[0].k]),lo=h?r.y+r.h*0.15:r.x+r.w*0.15,hi=h?r.y+r.h*0.85:r.x+r.w*0.85;
+      list.forEach((a,j)=>{const v=list.length===1?(lo+hi)/2:lo+(hi-lo)*j/(list.length-1),p=port(R[a.k],a.sd,v,a.i?6:4);
+        if(a.i)a.g.p2=p;else a.g.p1=p;a.g.c=a.g.mid(a.g.p1,a.g.p2);if(a.g.lab)a.g.lab=[a.g.c[0]+(a.g.e.o.lx||0),a.g.c[1]+(a.g.e.o.ly||0)]})})}
+  geo.forEach(g=>{if(g&&Math.hypot(g.p2[0]-g.p1[0],g.p2[1]-g.p1[1])<24)console.warn(cfg.id,"stub arrow",g.e.a,"→",g.e.b)});
+  let H=Math.max(cfg.minH,...Object.values(R).map(r=>r.y+r.h),...geo.filter(Boolean).map(g=>Math.max(g.c[1],g.p1[1],g.p2[1])+(g.lab?Math.max(0,g.lab[1]-g.c[1])+14:0)))+40;
+  inner.style.height=H+"px";svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const rc=rough_?rough_.svg(svg):fallbackRC(svg);
+  const n0=svg.childNodes.length;if(cfg.draw)cfg.draw(rc,svg,R,H);cfg._drawN=[n0,svg.childNodes.length];
+  let seed=7;
+  cfg.nodes.forEach(n=>{const r=R[n.k],toks=n.s.split(" "),f=FILL[toks.find(t=>FILL[t])]||"var(--card)";seed+=3;
+    const o={stroke:toks.includes("r")?"var(--red)":"var(--ink)",strokeWidth:2.2,roughness:1.3,fill:f,fillStyle:"solid",seed};if(toks.includes("dash"))o.strokeLineDash=[10,7];
+    if(toks.includes("oval"))add(svg,rc.ellipse(r.x+r.w/2,r.y+r.h/2,r.w*1.1,r.h*1.34,o));
+    else if(toks.includes("box"))add(svg,rc.rectangle(r.x,r.y,r.w,r.h,o));});
+  const icm=ICONS[cfg.id]||{};
+  Object.keys(icm).forEach(k=>{const r=R[k],f=I[icm[k]];if(!r||!f||!/\bbox\b/.test(r.s))return;try{f(rc,svg,r.x+r.w-36,r.y+34)}catch(e){console.error(cfg.id,k,e)}});
+  const labels=[];
+  geo.forEach(g=>{if(!g)return;const e=g.e,o=e.o;arrow(rc,svg,g.p1,g.p2,o);
+    if(e.l){const d=document.createElement("div");d.className="el"+(o.color==="blue"?" blue":"");d.textContent=e.l;d.style.left=g.lab[0]+"px";d.style.top=g.lab[1]+"px";labels.push(d);g.el=d}});
+  labels.forEach(d=>inner.appendChild(d));
+  /* a label longer than about half its arrow would hide it → move it beside the line instead of on it */
+  geo.forEach(g=>{if(!g||!g.el||g.e.o.lx!=null||g.e.o.ly!=null)return;const dx=g.p2[0]-g.p1[0],dy=g.p2[1]-g.p1[1],L=Math.hypot(dx,dy),w=g.el.offsetWidth,h=g.el.offsetHeight;
+    if(w>0.4*L||(Math.abs(dy)>Math.abs(dx)&&h>0.4*L)){if(Math.abs(dx)>=Math.abs(dy))g.el.style.top=(g.c[1]-h/2-12)+"px";else g.el.style.left=(g.c[0]+w/2+14)+"px"}});
+  cfg._H=H;cfg._host=host;cfg._inner=inner;cfg._sizer=sizer;cfg._R=R;cfg._geo=geo.filter(Boolean);cfg._svg=svg;fit(cfg);
+}
+function fit(cfg){if(!cfg._host)return;const avail=cfg._host.clientWidth||W;let s=Math.min(1,avail/W);if(s<0.6)s=0.6;
+  cfg._inner.style.transform=`scale(${s})`;cfg._sizer.style.width=(W*s)+"px";cfg._sizer.style.height=(cfg._H*s)+"px"}
+window.addEventListener("resize",()=>BOARDS.forEach(fit));
+
+
+const ICONS={};
+/* ---------- shared board helpers (loaded before a course's boards.js) ---------- */
+const gap=h=>`<div style="height:${h}px"></div>`;
+const sticky=(p,s)=>`<span class="bigp">${p}</span>${s?`<br><small>${s}</small>`:""}`;
+const ex=s=>`<span class="ex">📝 asked before: ${s}</span>`;
+const X=s=>`<pre>${s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\[\[/g,"<b>").replace(/\]\]/g,"</b>")}</pre>`;
+const uml=(n,a,o)=>`<div class="uml"><div>${n}</div>${a?`<div>${a.join("<br>")||"&nbsp;"}</div>`:""}${o?`<div>${o.join("<br>")||"&nbsp;"}</div>`:""}</div>`;
+const crc=(n,r,c)=>`<div class="crc"><div class="h">${n}</div><div class="l"><small>Responsibilities</small>${r.join("<br>")}</div><div class="r"><small>Collaborators</small>${c.join("<br>")||"–"}</div></div>`;
+const box=(rc,svg,x,y,w,h,f,seed,o={})=>add(svg,rc.rectangle(x,y,w,h,Object.assign({stroke:"var(--ink)",strokeWidth:2,roughness:0.9,fill:f||"var(--card)",fillStyle:"solid",seed:seed||3},o)));
+/* a side point of a node rect: r/l/t/b, slid by d along that side */
+const P=(r,s,d=0)=>s==="r"?[r.x+r.w,r.y+r.h/2+d]:s==="l"?[r.x,r.y+r.h/2+d]:s==="t"?[r.x+r.w/2+d,r.y]:[r.x+r.w/2+d,r.y+r.h];
+/* a UML relationship line p1 → p2. kind: assoc | agg (hollow ◇ at p1) | comp (filled ◆ at p1) | gen (hollow ▷ at p2). o: {ma, mb, lab, dash} */
+function rel(rc,svg,p1,p2,kind,o={}){const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux;
+  const q=(b,a,s)=>[b[0]+ux*a+px*s,b[1]+uy*a+py*s];let s=p1,e=p2;const st={stroke:"var(--ink)",strokeWidth:2.3,roughness:0.6};
+  if(kind==="agg"||kind==="comp"){add(svg,rc.polygon([q(p1,0,0),q(p1,16,-9),q(p1,32,0),q(p1,16,9)],Object.assign({},st,{fill:kind==="comp"?"var(--ink)":"var(--card)",fillStyle:"solid"})));s=q(p1,32,0)}
+  if(kind==="gen"){add(svg,rc.polygon([q(p2,0,0),q(p2,-22,-12),q(p2,-22,12)],Object.assign({},st,{fill:"var(--card)",fillStyle:"solid"})));e=q(p2,-22,0)}
+  add(svg,rc.line(s[0],s[1],e[0],e[1],o.dash?Object.assign({},st,{strokeLineDash:[9,7]}):st));
+  const side=Math.abs(ux)>Math.abs(uy)?-14:16;
+  if(o.ma){const m=q(p1,(kind==="agg"||kind==="comp")?54:24,side);T(svg,m[0],m[1]+5,o.ma,{size:16,color:"var(--red)",mark:true})}
+  if(o.mb){const m=q(p2,-26,side);T(svg,m[0],m[1]+5,o.mb,{size:16,color:"var(--red)",mark:true})}
+  if(o.lab){const m=[(s[0]+e[0])/2+px*(side<0?-16:30),(s[1]+e[1])/2+py*(side<0?-16:30)];T(svg,m[0],m[1]+(side<0?0:5),o.lab,{size:15,color:"var(--blue)",weight:700,anchor:Math.abs(ux)>Math.abs(uy)?"middle":"start"})}}
+/* a stick figure, feet at (x,y) */
+function stick(rc,svg,x,y,lab){const st={stroke:"var(--ink)",strokeWidth:2.2,roughness:0.8};add(svg,rc.circle(x,y-78,24,st));
+  add(svg,rc.line(x,y-66,x,y-30,st));add(svg,rc.line(x-18,y-54,x+18,y-54,st));add(svg,rc.line(x,y-30,x-14,y,st));add(svg,rc.line(x,y-30,x+14,y,st));
+  if(lab)T(svg,x,y+22,lab,{size:16,weight:700})}
+/* small pictures */
+function seesaw(rc,svg,cx,y,w,a,b,tilt){const st={stroke:"var(--ink)",strokeWidth:2.4,roughness:0.9},t=tilt||0;
+  add(svg,rc.polygon([[cx,y],[cx-18,y+30],[cx+18,y+30]],Object.assign({fill:"var(--soft)",fillStyle:"solid"},st)));add(svg,rc.line(cx-w/2,y+t,cx+w/2,y-t,st));
+  T(svg,cx-w/2+4,y+t-12,a,{size:16,weight:700,anchor:"start"});T(svg,cx+w/2-4,y-t-12,b,{size:16,weight:700,anchor:"end"})}
+function laptop(rc,svg,x,y,f,lab,seed){box(rc,svg,x,y,120,76,f||"var(--card)",seed||71);add(svg,rc.polygon([[x-12,y+80],[x+132,y+80],[x+144,y+94],[x-24,y+94]],{stroke:"var(--ink)",strokeWidth:2,fill:"var(--card)",fillStyle:"solid",roughness:0.8}));if(lab)T(svg,x+60,y+44,lab,{size:14,weight:700})}
+function server(rc,svg,x,y,f,lab,seed){[0,1,2].forEach(i=>{box(rc,svg,x,y+i*30,100,26,f||"var(--card)",(seed||80)+i);add(svg,rc.circle(x+86,y+i*30+13,6,{fill:"var(--green)",fillStyle:"solid",stroke:"var(--ink)",roughness:0.3}))});if(lab)T(svg,x+50,y+112,lab,{size:14,color:"var(--soft)"})}
+function cloud(rc,svg,cx,cy,w,h,f){add(svg,rc.path(`M${cx-w*0.4} ${cy+h*0.35} C${cx-w*0.62} ${cy+h*0.35} ${cx-w*0.62} ${cy-h*0.12} ${cx-w*0.36} ${cy-h*0.1} C${cx-w*0.36} ${cy-h*0.52} ${cx} ${cy-h*0.58} ${cx+w*0.05} ${cy-h*0.26} C${cx+w*0.2} ${cy-h*0.52} ${cx+w*0.52} ${cy-h*0.36} ${cx+w*0.4} ${cy} C${cx+w*0.62} ${cy} ${cx+w*0.62} ${cy+h*0.35} ${cx+w*0.4} ${cy+h*0.35} Z`,{stroke:"var(--ink)",strokeWidth:2.4,fill:f||"var(--b)",fillStyle:"solid",roughness:1}))}
+function db(rc,svg,x,y,w,h,f,lab,seed){const st={stroke:"var(--ink)",strokeWidth:2.2,roughness:0.7,fill:f||"var(--y)",fillStyle:"solid",seed:seed||90};
+  add(svg,rc.rectangle(x,y+10,w,h-20,st));add(svg,rc.ellipse(x+w/2,y+h-10,w,20,st));add(svg,rc.ellipse(x+w/2,y+10,w,20,Object.assign({},st,{seed:(seed||90)+1})));if(lab)T(svg,x+w/2,y+h/2+(h<70?8:12),lab,{size:14,weight:700})}
+/* a point on an ellipse ring for node i of n (top-left of a w-wide node, ~h tall) */
+const ring=(cx,cy,rx,ry,n,i,w,h)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[Math.round(cx+rx*Math.cos(a)-w/2),Math.round(cy+ry*Math.sin(a)-(h||50)/2)]};
+
+/* SEN 322 sketch boards: every point of the detailed notes, drawn (rough.js engine) */
+const hd=s=>`<span class="bigp">${s}</span>`;
+
+/* ===== Lecture 1 · Software products ===== */
+B("p11",[
+  N("df",40,20,1380,"plain",`<b>Software product</b> = generic software useful to a <span class="hy">range of customers</span> (MS Excel, Evernote, a Sudoku app)`),
+  N("pt",40,"b:df:24",660,"box b center",`<span class="t">PROJECT-based (custom)</span>`),
+  N("p1",40,"b:pt:34",150,"box w center","Problem"),
+  N("p2","r:p1:55","t:p1",200,"box w center",`Requirements<br><small>owned by an <b>external client</b></small>`),
+  N("p3","r:p2:55","t:p1",150,"box w center","Software"),
+  N("pl",40,"b:p1,p2,p3:16",660,"plain",`<ul><li>a <b>contractor</b> builds it</li><li>the customer can change requirements <b>any time</b></li><li>long lifetime: <b>10+ years</b></li></ul>`),
+  N("vs",712,"t:pt:4",56,"plain center",`<span class="ex" style="font-size:26px">vs</span>`),
+  N("qt",780,"t:pt",660,"box g center",`<span class="t">PRODUCT-based</span>`),
+  N("q1",780,"b:qt:34",150,"box w center",`Opportunity<br><small>a business gap</small>`),
+  N("q2","r:q1:55","t:q1",200,"box w center",`Features<br><small>picked by the <b>same company</b></small>`),
+  N("q3","r:q2:55","t:q1",150,"box w center","Software"),
+  N("ql",780,"t:pl",660,"plain",`<ul><li>the <b>same company</b> decides the features + builds them</li><li>the developer controls timescale + changes</li><li><b>rapid delivery</b> is essential to capture the market</li></ul>`),
+  N("pl2",40,"b:pl,ql:24",440,"box y",`<span class="t">Software product line</span>products sharing a <b>common core</b>, each with customer-specific adaptations`),
+  N("pf","r:pl2:30","t:pl2",440,"box y",`<span class="t">Platform</span>a product others <b>build new apps on</b> (e.g. Facebook apps)`),
+  N("no","r:pf:30","t:pl2",440,"box w",`<span class="t">Also no external customer</span>student projects · research software · internal tools`)
+],[E("p1","p2","",{bend:0}),E("p2","p3","",{bend:0}),E("q1","q2","",{bend:0}),E("q2","q3","",{bend:0})]);
+
+B("p12",[
+  N("a",40,20,440,"plain",gap(150)),N("b","r:a:30","t:a",440,"plain",gap(150)),N("c","r:b:30","t:a",440,"plain",gap(150)),
+  N("at","l:a","b:a:6",440,"box y",`<span class="t">Stand-alone</span>runs <b>entirely on the customer's computer</b>`),
+  N("bt","l:b","t:at",440,"box b",`<span class="t">Hybrid</span><b>part</b> on the customer's computer, <b>part</b> on the developer's servers`),
+  N("ct","l:c","t:at",440,"box g",`<span class="t">Software service (SaaS)</span><b>all features on the developer's servers</b> · used through a browser or app`)
+],[],(rc,svg,R)=>{const pic=(r,lo,re,lab)=>{laptop(rc,svg,r.x+50,r.y+20,lo?"var(--y)":"var(--card)",lab,r.x|0);server(rc,svg,r.x+290,r.y+14,re?"var(--g)":"var(--card)","",(r.x|0)+5);
+    T(svg,r.x+110,r.y+138,"customer's computer",{size:14,color:"var(--soft)"});T(svg,r.x+340,r.y+138,"developer's servers",{size:14,color:"var(--soft)"});
+    add(svg,rc.line(r.x+200,r.y+60,r.x+282,r.y+60,{stroke:"var(--soft)",strokeWidth:1.6,strokeLineDash:[6,5]}))};
+  pic(R.a,1,0,"all here");pic(R.b,1,1,"part");pic(R.c,0,1,"browser")});
+
+B("p13",[
+  N("pv",560,20,300,"oval y big",`PRODUCT VISION<br><small>the starting point · the product's essence</small>`),
+  N("w1",160,"b:pv:70",320,"box y center big","WHAT is the product?"),
+  N("w2","r:w1:70","t:w1",320,"box y center big","WHO are the target customers?"),
+  N("w3","r:w2:70","t:w1",320,"box y center big","WHY should they buy it?"),
+  N("mh",40,"b:w1,w2,w3:40",1380,"plain",hd("Moore's vision template")+` <span class="ann">fill the blanks left → right</span>`),
+  ...[["FOR","target customer"],["WHO","need / opportunity"],["THE","product name"],["IS A","category"],["THAT","key benefit"],["UNLIKE","main competitor"],["OUR PRODUCT","main difference"]].map(([k,v],i)=>N("m"+i,i?`r:m${i-1}:22`:40,i?"t:m0":"b:mh:12",178,"box b center",`<b>${k}</b><br><small>${v}</small>`)),
+  N("eg",40,"b:m0,m6:14",1380,"plain",`<i>e.g. FOR teachers WHO need to help students use web resources, THE iLearn system is an open learning environment THAT teachers can configure themselves. UNLIKE Moodle, it focuses on learning, not administration…</i>`),
+  N("sk",40,"b:eg:24",470,"sticky",sticky(`"Few Wise Teachers Think Unlike Others"`,"FOR · WHO · THE · THAT · UNLIKE · OUR")),
+  N("sh","r:sk:40","t:sk",880,"plain",hd("4 information sources for a vision")),
+  N("s1","l:sh","b:sh:10",205,"box w",`<b>Domain</b> experience<br><small>you work there, see what's missing</small>`),
+  N("s2","r:s1:20","t:s1",205,"box w",`<b>Product</b> experience<br><small>you use existing software, see a simpler way</small>`),
+  N("s3","r:s2:20","t:s1",205,"box w",`<b>Customer</b> experience<br><small>you talk with customers about their problems</small>`),
+  N("s4","r:s3:20","t:s1",205,"box w",`<b>Prototyping</b> + playing around<br><small>build an experiment</small>`)
+],[E("pv","w1"),E("pv","w2","answers 3 questions",{bend:0}),E("pv","w3"),...[0,1,2,3,4,5].map(i=>E("m"+i,"m"+(i+1),"",{bend:0}))]);
+
+B("p14",[
+  N("c1",120,20,320,"box p center",`💼 <b>Business</b> needs`),
+  N("c2","r:c1:140","t:c1",320,"box p center",`⚙ <b>Technology</b> constraints`),
+  N("c3","r:c2:140","t:c1",320,"box p center",`🙂 <b>Customer</b> experience`),
+  N("pm",500,"b:c1:90",440,"oval y",`<b>PRODUCT MANAGER</b><br><small>overall responsibility for the product · <b>interface</b> between business, customers + dev team · conception → withdrawal · looks <b>outward</b> to customers</small>`),
+  N("ih",40,"b:pm:50",1380,"plain",hd("7 technical interactions")),
+  N("i1",40,"b:ih:10",330,"box b",`① <b>Product vision management</b>: no "vision drift"`),
+  N("i2","r:i1:20","t:i1",330,"box b",`② <b>Product roadmap</b>: plan for development, release + marketing`),
+  N("i3","r:i2:20","t:i1",330,"box b",`③ <b>User stories + scenarios</b>`),
+  N("i4","r:i3:20","t:i1",330,"box b",`④ <b>Product backlog</b>: the prioritised to-do list`),
+  N("i5",40,"b:i1,i2,i3,i4:16",450,"box g",`⑤ <b>Acceptance testing</b>: does the release meet the roadmap goals?`),
+  N("i6","r:i5:20","t:i5",450,"box g",`⑥ <b>Customer testing</b>: real customers give feedback`),
+  N("i7","r:i6:20","t:i5",440,"box g",`⑦ <b>User interface design</b>: act as a surrogate user`)
+],[E("pm","c1","3 concerns",{to:"b",from:"t"}),E("pm","c2","",{bend:0}),E("pm","c3","",{to:"b",from:"t"})]);
+
+B("p15",[
+  N("df",40,20,1380,"plain",`Build an early version to <b>test ideas</b> + <b>convince funders</b>. It should be <b>the first thing you do</b> — and plan to <span class="warn">throw it away</span>.`),
+  N("id",40,"b:df:30",170,"oval w center",`💡 idea`),
+  N("f1","r:id:70","m:id",300,"box y",`<span class="t">① Feasibility demo</span>do the ideas work? show funders`),
+  N("f2","r:f1:70","t:f1",320,"box g",`<span class="t">② Customer demo</span>extend with customer-specific features (after user studies)`),
+  N("bin","r:f2:55","t:f1",140,"box p center",`🗑 throw it away`),
+  N("re","r:bin:50","t:f1",200,"box b",`re-implement with <b>security + reliability</b>`)
+],[E("id","f1","",{bend:0}),E("f1","f2","",{bend:0}),E("f2","bin","",{bend:0}),E("bin","re","",{bend:0})]);
+
+/* ===== Lecture 2 · Agile ===== */
+B("p21",[
+  N("pd",40,20,600,"box p",`<span class="t">Plan-driven</span>for large, long-life systems (aircraft control) · detailed plans, specs + models · <b>heavy overheads + documentation</b> → slow delivery`),
+  N("vs","r:pd:20","m:pd",60,"plain center",`<span class="ex" style="font-size:26px">vs</span>`),
+  N("ag","r:vs:20","t:pd",700,"box g",`<span class="t">Agile (1990s)</span><b>software, not documentation</b> · develop in <b>increments</b> · cut bureaucracy · there is <b>no "best" agile method</b>`),
+  N("mh",40,"b:pd,ag:40",1380,"plain",hd("Agile manifesto: we value the LEFT over the right")+` <small>(the right still has value)</small>`),
+  ...[["individuals + interactions","processes + tools"],["working software","comprehensive documentation"],["customer collaboration","contract negotiation"],["responding to change","following a plan"]].flatMap(([l,r],i)=>[
+    N("l"+i,40,i?`b:l${i-1}:14`:"b:mh:10",520,"box g big",`✔ ${l}`),N("r"+i,"r:l"+i+":140","t:l"+i+":8",420,"box w",`<s>${r}</s>`)])
+],[0,1,2,3].map(i=>E("l"+i,"r"+i,"over",{bend:0,color:"ink"})));
+
+B("p22",[
+  N("a1",40,30,230,"box w center","Choose features for the increment"),
+  N("a2","r:a1:50","t:a1",230,"box w center","Refine feature descriptions"),
+  N("a3","r:a2:50","t:a1",230,"box w center","Implement + test"),
+  N("a4","r:a3:50","t:a1",230,"box w center","Integrate + test"),
+  N("a5","r:a4:50","t:a1",230,"box g center","Deliver the increment"),
+  N("ph",40,"b:a1:200",1380,"plain",hd("5 agile principles")),
+  N("q1",40,"b:ph:10",260,"box y center",`<b>I</b>nvolve the customer`),
+  N("q2","r:q1:20","t:q1",260,"box y center",`<b>E</b>mbrace change`),
+  N("q3","r:q2:20","t:q1",260,"box y center",`<b>D</b>evelop + deliver incrementally`),
+  N("q4","r:q3:20","t:q1",260,"box y center",`maintain <b>S</b>implicity`),
+  N("q5","r:q4:20","t:q1",260,"box y center",`focus on <b>P</b>eople, not things`),
+  N("sk",40,"b:q1,q2,q3,q4,q5:24",520,"sticky",sticky(`"I Eat Delicious Simple Pies"`,"Involve · Embrace · Deliver · Simplicity · People"))
+],[E("a1","a2","",{bend:0}),E("a2","a3","",{bend:0}),E("a3","a4","",{bend:0}),E("a4","a5","",{bend:0}),E("a5","a1","↺ next increment",{from:"b",to:"b",bend:-0.1,dash:true})]);
+
+B("p23",[
+  N("xp",40,110,260,"oval y big",`XP<br><small>Kent Beck, 1998 · good practice pushed to "extreme" levels</small>`),
+  N("x1",420,20,560,"box g",`<b>Incremental planning / user stories</b>: no grand plan; requirements written as user stories`),
+  N("x2","l:x1","b:x1:12",560,"box g",`<b>Small releases</b>: the minimal useful set first, then frequent releases`),
+  N("x3","l:x1","b:x2:12",560,"box g",`<b>Test-driven development</b>: write the tests <i>before</i> the code · automated unit tests`),
+  N("x4","l:x1","b:x3:12",560,"box g",`<b>Continuous integration</b>: integrate as soon as a task is done · all tests must pass`),
+  N("x5","l:x1","b:x4:12",560,"box g",`<b>Refactoring</b>: improve structure, readability, efficiency + security as you go`),
+  N("tg","r:x1:40","t:x1",400,"plain",`<span class="ex">the 5 most widely adopted</span>`),
+  N("ot","r:x3:40","t:x3",400,"box w dash",`<small>the rest of the <b>12 practices</b>: pair programming · simple design · on-site customer · sustainable pace · collective ownership</small>`)
+],[E("xp","x1"),E("xp","x2"),E("xp","x3","",{bend:0}),E("xp","x4"),E("xp","x5")]);
+
+B("p24",[
+  N("df",40,20,1380,"plain",`<b>Scrum</b> = an agile method for <b>project organisation + planning</b>. Unlike XP, it <span class="warn">does not mandate technical practices</span>.`),
+  N("fg",40,"b:df:10",1380,"plain",gap(110)),
+  N("r1",40,"b:fg:4",440,"box b",`<span class="t">Product owner</span>identifies features · keeps the team focused on the product · usually the product manager · decides if the sprint goal was met`),
+  N("r2","r:r1:30","t:r1",440,"box b",`<span class="t">ScrumMaster</span>a <b>coach</b> on using Scrum, not a conventional project manager (often does PM work in practice)`),
+  N("r3","r:r2:30","t:r1",440,"box b",`<span class="t">Development team</span>small, <b>self-organising</b>, <b>5–8</b> people`),
+  N("kh",40,"b:r1,r2,r3:30",1380,"plain",hd("Key terms")),
+  N("k1",40,"b:kh:8",260,"box w",`<b>Product backlog</b><br><small>to-do list: bugs, features, improvements</small>`),
+  N("k2","r:k1:20","t:k1",260,"box w",`<b>Sprint</b><br><small>2–4 weeks that build an increment</small>`),
+  N("k3","r:k2:20","t:k1",260,"box w",`<b>Scrum</b><br><small>the daily team meeting</small>`),
+  N("k4","r:k3:20","t:k1",260,"box w",`<b>Potentially shippable increment</b><br><small>good enough to deploy</small>`),
+  N("k5","r:k4:20","t:k1",260,"box w",`<b>Velocity</b><br><small>how much work fits in one sprint</small>`)
+],[],(rc,svg,R)=>{const f=R.fg;[R.r1,R.r2,R.r3].forEach((r,i)=>{if(i<2)stick(rc,svg,r.x+r.w/2,f.y+100);else[-50,-17,17,50].forEach(d=>stick(rc,svg,r.x+r.w/2+d,f.y+100))})});
+
+B("p24b",[
+  N("c1",40,30,215,"box w center","Review product backlog"),
+  N("c2","r:c1:30","t:c1",160,"box w center","Select items"),
+  N("c3","r:c2:30","t:c1",215,"box w center","Plan sprint → <b>sprint backlog</b>"),
+  N("c4","r:c3:30","t:c1",250,"box y center","Develop + test<br><small>☀ daily scrums</small>"),
+  N("c5","r:c4:30","t:c1",160,"box w center","Review sprint"),
+  N("c6","r:c5:30","t:c1",200,"box g center","Shippable increment"),
+  N("p",40,"b:c1:190",440,"box y",`<span class="t">3 key Scrum practices</span><ul><li>Product backlog</li><li>Timeboxed sprints</li><li>Self-organising teams</li></ul>`),
+  N("b","r:p:40","t:p",900,"box g",`<span class="t">Top-5 benefits</span><ul><li>the product is broken into understandable chunks</li><li>unstable requirements don't hold up progress</li><li>better team communication: everyone sees everything</li><li>on-time increments + customer feedback</li><li>trust between customers + developers</li></ul>`)
+],[E("c1","c2","",{bend:0}),E("c2","c3","",{bend:0}),E("c3","c4","",{bend:0}),E("c4","c5","",{bend:0}),E("c5","c6","",{bend:0}),E("c5","c1","↺ next sprint",{from:"b",to:"b",bend:-0.1,dash:true})]);
+
+B("p25",[
+  N("lst",40,20,300,"plain",gap(260)),
+  N("df","r:lst:60",20,1020,"box w",`Items are <b>PBIs</b> (product backlog items): features, user requests, development activities, engineering improvements · the list is always <b>prioritised</b>`),
+  N("s1","l:df","b:df:30",300,"box p",`<span class="t">Ready for consideration</span>a tentative idea`),
+  N("s2","r:s1:60","t:s1",300,"box y",`<span class="t">Ready for refinement</span>agreed, but needs detail`),
+  N("s3","r:s2:60","t:s1",300,"box g",`<span class="t">Ready for implementation</span>can be estimated + built`),
+  N("ac","l:df","b:s1,s2,s3:30",500,"box b",`<span class="t">4 backlog activities</span><b>Refinement</b> (break PBIs into detail) · <b>Estimation</b> (work needed) · <b>Creation</b> (add items) · <b>Prioritisation</b> (reorder)`),
+  N("em","r:ac:20","t:ac",500,"box w",`<span class="t">2 estimation metrics</span><b>Effort</b>: person-hours / person-days (not calendar time)<br><b>Story points</b>: relative units vs a baseline task`)
+],[E("s1","s2","",{bend:0}),E("s2","s3","",{bend:0})],(rc,svg,R)=>{const r=R.lst;["PBI · login with Google","PBI · fix export bug","PBI · usage analytics","PBI · dark mode","PBI · …"].forEach((s,i)=>{box(rc,svg,r.x+20,r.y+10+i*48,240,40,i<2?"var(--y)":"var(--card)",120+i);T(svg,r.x+30,r.y+36+i*48,s,{size:15,anchor:"start"})});
+  arrow(rc,svg,[r.x+285,r.y+240],[r.x+285,r.y+14],{bend:0,color:"red"});T(svg,r.x+300,r.y+130,"priority",{size:15,color:"var(--red)",weight:700,rotate:-90})});
+
+B("p26",[
+  N("tl",40,20,1380,"plain",gap(200)),
+  N("bh",40,"b:tl:10",1380,"plain",""),
+  N("b1",40,"b:bh",440,"box g",`<span class="t">3 timeboxing benefits</span><b>Demonstrable progress</b>: output every sprint<br><b>Problem discovery</b>: rework limited to one sprint<br><b>Work planning</b>: learn how much fits`),
+  N("b2","r:b1:30","t:b1",440,"box y",`<span class="t">3 sprint activities</span><b>Planning</b>: goal, items, sprint backlog (≤ 1 day)<br><b>Execution</b>: build, with daily scrums<br><b>Reviewing</b>: goal met? + a process review`),
+  N("b3","r:b2:30","t:b1",440,"box b",`<span class="t">3 types of sprint goal</span><b>Functional</b>: e.g. user roles<br><b>Support</b>: e.g. usage analytics<br><b>Performance + reliability</b>: e.g. login &lt; 10 s with 2,000 users`),
+  N("ds",40,"b:b1,b2,b3:24",660,"box w",`<span class="t">☀ Daily scrum</span>short, often <b>stand-up</b>, start of day: progress since yesterday · problems · today's plan · sprint backlog reviewed`),
+  N("al","r:ds:40","t:ds",680,"box p",`<span class="t">Always use in a sprint</span><b>test automation</b> + <b>continuous integration</b>`),
+  N("dh",40,"b:ds,al:24",1380,"plain",hd(`"Done" = code completeness checklist`)),
+  ...["Reviewed","Unit tested","Integrated","Integration tested","Accepted"].map((s,i)=>N("d"+i,i?`r:d${i-1}:50`:40,i?"t:d0":"b:dh:8",236,"box "+(i==4?"g":"w")+" center",s))
+],[0,1,2,3].map(i=>E("d"+i,"d"+(i+1),"",{bend:0})),(rc,svg,R)=>{const r=R.tl,x0=r.x+20,x1=r.x+1100,y=r.y+70,st={stroke:"var(--ink)",strokeWidth:2.2,roughness:0.8};
+  box(rc,svg,x0,y,140,50,"var(--y)",140);T(svg,x0+70,y+31,"Planning",{size:16,weight:700});box(rc,svg,x0+140,y,760,50,"var(--g)",141);T(svg,x0+520,y+31,"Execution",{size:16,weight:700});
+  [0,1,2,3,4,5,6,7,8,9].forEach(i=>T(svg,x0+190+i*72,y-8,"☀",{size:16}));T(svg,x0+520,y-30,"daily scrums",{size:14,color:"var(--soft)"});
+  box(rc,svg,x0+900,y,180,50,"var(--b)",142);T(svg,x0+990,y+31,"Review",{size:16,weight:700});
+  add(svg,rc.line(x1,y-40,x1,y+90,Object.assign({},st,{stroke:"var(--red)",strokeWidth:3.5})));T(svg,x1+10,y-24,"TIMEBOX END: stop, done or not",{size:16,color:"var(--red)",weight:700,anchor:"start"});
+  T(svg,x0,y+80,"⟵ 2–4 weeks ⟶",{size:15,color:"var(--soft)",anchor:"start"});
+  arrow(rc,svg,[x1+14,y+40],[x1+90,y+86],{color:"red"});T(svg,x1+100,y+92,"unfinished →",{size:15,color:"var(--red)",anchor:"start",weight:700});T(svg,x1+100,y+114,"back to product backlog",{size:15,color:"var(--red)",anchor:"start",weight:700})});
+
+B("p27",[
+  N("tm",40,20,700,"plain",gap(200)),
+  N("sf","r:tm:60",20,640,"box g",`<span class="t">A self-organising team…</span><ul><li>coordinates work by <b>discussion + consensus</b></li><li>decides its own schedule + deliverables</li><li>limits engineers' external interactions</li></ul>`),
+  N("wh","l:sf","b:sf:20",640,"box y",`<span class="t">Why 5–8 people?</span>big enough to be diverse · small enough to talk informally + agree priorities`),
+  N("wa",40,"b:tm,wh:30",700,"box p",`<span class="t">2 wrong assumptions behind daily scrums</span>that everyone is <b>full-time in a shared workspace</b> · that everyone can <b>attend a morning meeting</b>`),
+  N("ex","r:wa:40","t:wa",640,"box b",`<span class="t">External interactions</span>only the <b>ScrumMaster</b> (team-focused) + the <b>Product Owner</b> (product-focused) deal with outsiders → developers work undistracted`)
+],[],(rc,svg,R)=>{const r=R.tm;add(svg,rc.rectangle(r.x+150,r.y+6,400,180,{stroke:"var(--green)",strokeWidth:2,strokeLineDash:[9,6],roughness:0.8}));T(svg,r.x+350,r.y+180,"self-organising team · 5–8",{size:14,color:"var(--green)",weight:700});
+  [0,1,2,3,4,5].forEach(i=>stick(rc,svg,r.x+200+i*60,r.y+140));stick(rc,svg,r.x+60,r.y+140,"ScrumMaster");stick(rc,svg,r.x+640,r.y+140,"P. Owner");
+  T(svg,r.x+60,r.y+20,"⇄ outsiders",{size:14,color:"var(--blue)"});T(svg,r.x+640,r.y+20,"outsiders ⇄",{size:14,color:"var(--blue)"})});
+
+/* ===== Lecture 3 · Features, scenarios, stories ===== */
+B("p31",[
+  N("dr",40,20,1380,"plain",`<b>3 factors that drive product design:</b> unmet needs · dissatisfaction with existing products · new technology`),
+  N("c1",40,"b:dr:30",260,"box p center",`<span class="t">Personas</span>imagined users`),
+  N("c2","r:c1:110","t:c1",260,"box y center",`<span class="t">Scenarios</span>stories of use`),
+  N("c3","r:c2:110","t:c1",260,"box b center",`<span class="t">User stories</span>one want or need`),
+  N("c4","r:c3:110","t:c1",260,"box g center",`<span class="t">Features</span>fragments of functionality`),
+  N("um",40,"b:c1:30",1380,"plain",`<b>User understanding methods:</b> interviews · surveys · ethnography · task analysis · <b>informal user analysis</b> is cheap + very valuable`)
+],[E("c1","c2","inspire",{bend:0}),E("c2","c3","inspire",{bend:0}),E("c3","c4","define",{bend:0})]);
+
+B("p32",[
+  N("df",40,20,1380,"plain",`<b>Feature</b> = a fragment of functionality (print, new document…) · the <b>feature list</b> is the starting point for design`),
+  N("in",40,"b:df:40",280,"box w",`<span class="t">Input</span>from the user + other sources<br><small>e.g. a group name</small>`),
+  N("ft","r:in:100","t:in",440,"box b",`<span class="t">FEATURE: "New Group"</span><b>Activation</b>: how the user triggers it <small>(menu or shortcut)</small><br><b>Action</b>: how the input is processed <small>(create a container)</small>`),
+  N("ou","r:ft:100","t:in",300,"box w",`<span class="t">Output</span>to the user + the system<br><small>an empty container + an updated list</small>`),
+  N("gh",40,"b:in,ft,ou:40",1380,"plain",hd("Good features are I.C.R.")),
+  N("g1",40,"b:gh:8",420,"box y",`<span class="t">Independent</span>don't depend on other features or the order of activation`),
+  N("g2","r:g1:30","t:g1",420,"box y",`<span class="t">Coherent</span>one item of functionality, no side-effects`),
+  N("g3","r:g2:30","t:g1",420,"box y",`<span class="t">Relevant</span>reflect how users really work, nothing obscure`),
+  N("sk",40,"b:g1,g2,g3:24",380,"sticky",sticky(`"I Can Relate"`,"Independent · Coherent · Relevant"))
+],[E("in","ft","",{bend:0}),E("ft","ou","",{bend:0})]);
+
+B("p33",[
+  N("pc",40,20,420,"plain",gap(220)),
+  N("a1","r:pc:60",20,440,"box y",`<b>Personalisation</b>: a name + personal circumstances (an individual, not a role)`),
+  N("a2","r:a1:20","t:a1",440,"box y",`<b>Job-related</b>: what the job involves`),
+  N("a3","l:a1","b:a1,a2:14",440,"box y",`<b>Education</b>: background + technical skill`),
+  N("a4","r:a3:20","t:a3",440,"box y",`<b>Relevance</b>: why they'd use the product`),
+  N("bn","l:a1","b:a3,a4:24",900,"box g",`<span class="t">Benefits</span>the team <b>empathises</b> + "steps into the user's shoes" · checks you aren't adding <b>unneeded features</b> · avoids unwarranted assumptions + <b>over-complicated products</b>`),
+  N("pp",40,"b:pc,bn:24",1380,"box w",`<b>Proto-personas</b>: built from <b>limited user information</b>, often as a team exercise · less accurate, but better than nothing`)
+],[],(rc,svg,R)=>{const r=R.pc;box(rc,svg,r.x+10,r.y+10,400,200,"var(--card)",150);stick(rc,svg,r.x+80,r.y+170);
+  T(svg,r.x+150,r.y+60,"Jack",{size:22,weight:700,anchor:"start"});T(svg,r.x+150,r.y+88,"primary teacher",{size:16,anchor:"start"});
+  T(svg,r.x+150,r.y+124,"\"imagined user\":",{size:15,color:"var(--soft)",anchor:"start"});T(svg,r.x+150,r.y+146,"a short character portrait",{size:15,color:"var(--soft)",anchor:"start"});
+  T(svg,r.x+150,r.y+180,"also Emma, Elena…",{size:14,color:"var(--soft)",anchor:"start"});arrow(rc,svg,[r.x+414,r.y+60],[R.a1.x-8,R.a1.y+30],{color:"blue"})});
+
+B("p34",[
+  N("pg",40,20,300,"plain",gap(290)),
+  N("df","r:pg:60",20,1020,"plain",`<b>Scenario</b> = a <b>narrative</b> of how a user (or group) might use the system · two paragraphs to a page · <span class="warn">not a specification</span>: lacks detail, may be incomplete`),
+  N("e1","l:df","b:df:16",1020,"box y",`① a brief statement of the <b>overall objective</b>`),
+  N("e2","l:df","b:e1:8",1020,"box y",`② the <b>personas</b> involved`),
+  N("e3","l:df","b:e2:8",1020,"box y",`③ <b>what is involved</b> in doing the activity`),
+  N("e4","l:df","b:e3:8",1020,"box y",`④ <b>problems</b> the existing system can't address`),
+  N("e5","l:df","b:e4:8",1020,"box y",`⑤ one <b>possible way</b> to tackle the problem`),
+  N("hw",40,"b:pg,e5:24",1380,"box w",`<span class="t">How to write them</span>from the <b>user's perspective</b>, based on personas · general, no implementation detail · cover <b>all user roles</b> · <b>users are bad at writing them</b> (too detailed, based on current work) → write one yourself + ask users what's wrong`)
+],[],(rc,svg,R)=>{const r=R.pg;box(rc,svg,r.x+20,r.y+6,250,280,"var(--card)",160);T(svg,r.x+145,r.y+36,"📄 a scenario",{size:16,weight:700});
+  for(let i=0;i<9;i++)add(svg,rc.line(r.x+40,r.y+64+i*24,r.x+(i%4==3?170:250),r.y+64+i*24,{stroke:"var(--soft)",strokeWidth:1.6,roughness:1}))});
+
+B("p35",[
+  N("tp",40,20,960,"box b big center",`As a &lt;role&gt;, I &lt;want | need&gt; to &lt;do something&gt; so that &lt;reason&gt;`),
+  N("df","r:tp:30","t:tp",420,"plain",`finer-grained than a scenario: <b>ONE thing</b> a user wants`),
+  N("eg",40,"b:tp:12",1380,"plain",`<i>As a teacher, I want to log in from home using my Google credentials so that I don't have to remember another password.</i>`),
+  N("ep",40,"b:eg:30",260,"box p center",`<b>EPIC</b><br><small>too big for one sprint<br>("backup + restore everything")</small>`),
+  N("s1","r:ep:90","t:ep:-20",200,"box b center","story"),N("s2","l:s1","b:s1:10",200,"box b center","story"),N("s3","l:s1","b:s2:10",200,"box b center","story"),
+  N("pl","r:s1:60","t:ep",420,"box w",`<span class="t">Used for planning</span>the Scrum product backlog is often a set of stories · each story should fit in <b>one sprint</b>`),
+  N("wy","l:pl","b:pl:16",420,"box g",`<span class="t">Why still use scenarios?</span>they read more naturally · real users don't talk in story format · more <b>context</b>`)
+],[E("ep","s1","break down"),E("ep","s2","",{bend:0}),E("ep","s3")]);
+
+B("p36",[
+  N("k1",40,20,260,"box y center",`<b>User</b> knowledge<br><small>scenarios + stories</small>`),
+  N("k2",40,"b:k1:12",260,"box y center",`<b>Product</b> knowledge<br><small>existing products</small>`),
+  N("k3",40,"b:k2:12",260,"box y center",`<b>Domain</b> knowledge<br><small>the work area</small>`),
+  N("k4",40,"b:k3:12",260,"box y center",`<b>Technology</b> knowledge<br><small>new tech</small>`),
+  N("fs","r:k1:110","mo:k1,k4",240,"oval g big",`FEATURE SET DESIGN`),
+  N("ss","r:fs:80",20,560,"plain",gap(260)),
+  N("cr",40,"b:k4,ss:40",700,"box p",`<span class="t">Feature creep</span>features added on request without checking they're useful → product hard to use<br><b>3 causes:</b> ① PMs reluctant to say "no" ② developers try to match competitors ③ supporting both novice + expert users`),
+  N("q","r:cr:40","t:cr",640,"box w",`<span class="t">4 questions to avoid it</span>can an existing feature be extended? · general or very specific? · does it add anything new? · will most users use it?`),
+  N("dv",40,"b:cr,q:20",1380,"plain",`<b>Feature derivation:</b> highlight phrases in the vision or scenarios, especially <b>active verbs</b> (use, choose, share) · user research alone rarely brings <b>innovation</b>: think beyond what users do now`)
+],[E("k1","fs"),E("k2","fs","",{bend:0}),E("k3","fs","",{bend:0}),E("k4","fs")],(rc,svg,R)=>{const r=R.ss;T(svg,r.x+280,r.y+20,"3 trade-offs",{size:18,weight:700,color:"var(--red)"});
+  [["Simplicity","Functionality"],["Familiarity","Novelty"],["Automation","Control"]].forEach(([a,b],i)=>seesaw(rc,svg,r.x+280,r.y+70+i*72,480,a,b,i%2?-8:8))});
+
+/* ===== Lecture 4 · Software architecture ===== */
+B("p41",[
+  N("ie",40,20,860,"box y",`<span class="t">IEEE definition</span>"the <b>fundamental organization</b> of a software system embodied in its <b>components</b>, their <b>relationships</b> to each other and to the <b>environment</b>, and the <b>principles</b> guiding its design and evolution"`),
+  N("cp","r:ie:60","t:ie",460,"plain",gap(150)),
+  N("cd","l:cp","b:cp:4",460,"plain",`<b>Component</b> = implements a coherent set of functionality · a collection of services reached through an <b>API</b> · design the <b>interface</b> first, implementation later`),
+  N("nf",40,"b:ie:20",860,"plain",`Architecture shapes the <b>non-functional</b> qualities · minimising <b>complexity</b> is a key goal`),
+  N("wc",330,400,240,"oval b big",`7 quality attributes`),
+  ...["Responsiveness","Reliability","Availability","Security","Usability","Maintainability","Resilience"].map((s,i)=>{const[x,y]=ring(450,430,340,150,7,i,200,50);return N("q"+i,x+30,y,200,"box w center",`<b>${s[0]}</b>${s.slice(1)}`)}),
+  N("sk",1000,360,420,"sticky",sticky(`"Real Rats Ate Some Under My Roof"`,"Responsiveness · Reliability · Availability · Security · Usability · Maintainability · Resilience"))
+],[0,1,2,3,4,5,6].map(i=>E("wc","q"+i,"",{color:"blue",bend:0})),(rc,svg,R)=>{const r=R.cp;box(rc,svg,r.x+120,r.y+20,220,110,"var(--g)",170);T(svg,r.x+230,r.y+80,"COMPONENT",{size:17,weight:700});
+  [0,1,2].forEach(i=>{add(svg,rc.line(r.x+340,r.y+45+i*30,r.x+390,r.y+45+i*30,{stroke:"var(--ink)",strokeWidth:2}));add(svg,rc.circle(r.x+398,r.y+45+i*30,16,{stroke:"var(--ink)",strokeWidth:2,fill:"var(--y)",fillStyle:"solid"}))});T(svg,r.x+410,r.y+30,"API",{size:15,weight:700,color:"var(--red)",anchor:"start"})});
+
+B("p42",[
+  N("rh",40,20,680,"plain",hd("Centralised security (Rogue One)")),
+  N("rc",40,"b:rh:8",680,"plain",gap(210)),
+  N("rt",40,"b:rc:4",680,"box p",`the Empire kept <b>all its plans in one place</b>: easier to protect + faster to access, but <b>one breach loses everything</b> · <b>distributed</b>: slower + costs more, but a breach loses only part`),
+  N("dh","r:rh:60","t:rh",680,"plain",hd("Shared DB vs multiple DBs")),
+  N("dp","l:dh","b:dh:8",680,"plain",gap(210)),
+  N("dt","l:dh","t:rt",680,"box b",`<b>Shared</b>: changing it for C1 forces changes to C2 · <b>Multiple</b>: components independent, but slower + costlier, and need a <b>reconciliation component (C3)</b> to keep data consistent`)
+],[],(rc,svg,R)=>{const r=R.rc;box(rc,svg,r.x+30,r.y+20,180,110,"var(--y)",180);T(svg,r.x+120,r.y+70,"🔒 ALL plans",{size:16,weight:700});T(svg,r.x+120,r.y+155,"centralised",{size:15,color:"var(--soft)"});
+  add(svg,rc.line(r.x+60,r.y+40,r.x+180,r.y+110,{stroke:"var(--red)",strokeWidth:3}));T(svg,r.x+230,r.y+80,"→ one breach = all lost",{size:15,color:"var(--red)",anchor:"start"});
+  [0,1,2].forEach(i=>{box(rc,svg,r.x+470+i*70,r.y+40,56,70,"var(--g)",183+i);T(svg,r.x+498+i*70,r.y+82,"🔒",{size:16})});T(svg,r.x+575,r.y+155,"distributed",{size:15,color:"var(--soft)"});
+  const p=R.dp,x=p.x,y=p.y,cbox=(cx,cy,t,f,sd)=>{box(rc,svg,cx,cy,90,40,f||"var(--b)",sd);T(svg,cx+45,cy+26,t,{size:16,weight:700})},ln=(a,b)=>add(svg,rc.line(a[0],a[1],b[0],b[1],{stroke:"var(--ink)",strokeWidth:2,roughness:0.6}));
+  cbox(x+10,y+10,"C1",0,191);cbox(x+140,y+10,"C2",0,192);db(rc,svg,x+65,y+100,120,70,"var(--y)","shared DB",186);ln([x+55,y+50],[x+100,y+104]);ln([x+185,y+50],[x+150,y+104]);T(svg,x+125,y+198,"shared",{size:15,color:"var(--soft)"});
+  add(svg,rc.line(x+290,y,x+290,y+200,{stroke:"var(--soft)",strokeWidth:1.5,strokeLineDash:[6,6]}));
+  cbox(x+330,y+10,"C1",0,193);cbox(x+560,y+10,"C2",0,194);db(rc,svg,x+325,y+80,100,60,"var(--y)","DB1",188);db(rc,svg,x+555,y+80,100,60,"var(--y)","DB2",190);
+  ln([x+375,y+50],[x+375,y+84]);ln([x+605,y+50],[x+605,y+84]);cbox(x+445,y+150,"C3","var(--g)",195);
+  arrow(rc,svg,[x+448,y+160],[x+410,y+142],{color:"green",bend:0});arrow(rc,svg,[x+532,y+160],[x+570,y+142],{color:"green",bend:0});T(svg,x+490,y+138,"reconciles",{size:13,color:"var(--green)"});T(svg,x+490,y+208,"multiple",{size:15,color:"var(--soft)"})});
+
+B("p43",[
+  N("i1",40,20,420,"box w",`<b>Non-functional characteristics</b>: some conflict → optimise the most important`),
+  N("i2",40,"b:i1:10",420,"box w",`<b>Product lifetime</b>: long life → <b>evolvable</b> architecture`),
+  N("i3",40,"b:i2:10",420,"box w",`<b>Software reuse</b>: saves time, but constrains your design`),
+  N("i4",40,"b:i3:10",420,"box w",`<b>Number of users</b>: scale up + down quickly`),
+  N("i5",40,"b:i4:10",420,"box w",`<b>Software compatibility</b>: may limit choices (e.g. the database)`),
+  N("ar","r:i1:100","mo:i1,i5",240,"oval y big",`ARCHITECTURAL DECISIONS`),
+  N("dq","r:ar:60","mo:i1,i5",500,"box b",`<span class="t">3 architectural design questions</span>① how is the system <b>organised into components</b>?<br>② how are components <b>distributed + communicate</b>?<br>③ which <b>technologies</b>? what to <b>reuse</b>?`),
+  N("th",40,"b:i5:40",1380,"plain",hd("3 trade-offs")),
+  N("ss",40,"b:th:4",1380,"plain",gap(110)),
+  N("t1",40,"b:ss:4",440,"box w",`<b>Maintainability ⇄ performance</b>: fine-grained components are easy to change, but talking between them is slower`),
+  N("t2","r:t1:30","t:t1",440,"box w",`<b>Security ⇄ usability</b>: layers protect the asset, but users get irritated + find work-arounds → not too many layers, no unneeded security, add helper components`),
+  N("t3","r:t2:30","t:t1",440,"box w",`<b>Availability ⇄ time-to-market</b>: uptime comes from <b>redundant components</b> + <b>sensors</b> (detect failure) + <b>switches</b> (switch over) → more time, cost, complexity`),
+  N("sl",40,"b:t1,t2,t3:30",1380,"plain",gap(230))
+],[0,1,2,3,4].map(i=>E("i"+(i+1),"ar","",{bend:0})),(rc,svg,R)=>{const s=R.ss;[["Maintainability","Performance"],["Security","Usability"],["Availability","Time-to-market"]].forEach(([a,b],i)=>seesaw(rc,svg,s.x+220+i*470,s.y+60,420,a,b,i==1?-8:8));
+  const r=R.sl,cx=r.x+260,cy=r.y+115;T(svg,r.x+560,r.y+40,"Security layers (the security ⇄ usability example)",{size:16,weight:700,anchor:"start"});
+  [["IP authentication",480,210,"var(--card)"],["app authentication",340,150,"var(--card)"],["feature authentication",220,100,"var(--card)"],["encryption",120,50,"var(--y)"]].forEach(([l,w,h,f],i)=>{add(svg,rc.rectangle(cx-w/2,cy-h/2,w,h,{stroke:"var(--ink)",strokeWidth:2,fill:f,fillStyle:"solid",roughness:0.8,seed:200+i}));T(svg,cx,cy-h/2+18,l,{size:14,weight:700})});
+  T(svg,cx,cy+16,"🔒 asset",{size:14});T(svg,r.x+560,r.y+76,"a request passes ALL the layers → safer, but slower + more annoying",{size:15,anchor:"start",color:"var(--soft)"})});
+
+B("p44",[
+  N("ab",40,20,660,"box w",`<b>Abstraction</b>: focus on the essentials · <b>Decomposition</b>: split large components into finer-grained ones · shown with <b>layered models</b>`),
+  N("l1",40,"b:ab:30",460,"box b center","layer X"),N("l2",40,"b:l1:40",460,"box b center","layer X − 1"),N("l3",40,"b:l2:40",460,"box b center","layer X − 2"),
+  N("ac","r:ab:60","t:ab",680,"box p",`<span class="t">Avoid complexity</span><b>localise relationships</b>: related components in the same module · <b>reduce shared dependencies</b>: prefer local data<br><small>relationships: is-part-of · uses · is-located-with · shares-data-with</small>`),
+  N("gl","l:ac","b:ac:20",680,"box g",`<span class="t">3 design guidelines</span><b>Separation of concerns</b>: one concern per component · <b>Implement once</b>: no duplicated functionality · <b>Stable interfaces</b>: coherent + slow to change`),
+  N("xc",40,"b:l3,gl:50",1380,"box y",`<span class="t">Cross-cutting concerns</span>systemic concerns that affect <b>every layer</b>: <b>security, performance, reliability</b> → why adding security after design is hard · security must be <b>spread across layers</b>, not one component`)
+],[E("l1","l2","only calls X − 1",{bend:0,color:"green"}),E("l2","l3","",{bend:0,color:"green"})],(rc,svg,R)=>{const x=R.l1.x+R.l1.w+40,y0=R.l1.y-10,y1=R.l3.y+R.l3.h+10;
+  ["security","performance","reliability"].forEach((s,i)=>{add(svg,rc.rectangle(x+i*50,y0,36,y1-y0,{stroke:"var(--red)",strokeWidth:2,fill:"var(--p)",fillStyle:"solid",roughness:0.8,seed:210+i}));T(svg,x+18+i*50,(y0+y1)/2,s,{size:14,weight:700,rotate:-90})});
+  T(svg,x+75,y1+22,"cut through every layer",{size:14,color:"var(--red)"})});
+
+B("p45",[
+  ...[["Browser-based or mobile UI","HTML forms, JS validation","b"],["Authentication + UI management","login, page generation","y"],["Application-specific functionality","","g"],["Basic shared services","","p"],["Transaction + database management","","w"]].map(([a,b,f],i)=>N("w"+i,40,i?`b:w${i-1}:6`:20,620,"box "+f+" center",`<b>${a}</b>${b?` <small>(${b})</small>`:""}`)),
+  N("il","r:w0:60","t:w0",720,"box w",`<span class="t">iLearn: 5 design principles → service-oriented</span>Replaceability · Extensibility · Age-appropriate · Programmability · Minimum work`),
+  N("ih","l:il","b:il:20",720,"plain",hd("Service integration levels")),
+  N("f1","l:il","b:ih:80",220,"plain center",`<b>Full</b><br><small>services talk through APIs</small>`),
+  N("f2","r:f1:30","t:f1",220,"plain center",`<b>Partial</b><br><small>share components + DBs, don't talk</small>`),
+  N("f3","r:f2:30","t:f1",220,"plain center",`<b>Independent</b><br><small>share nothing · replaceable</small>`)
+],[],(rc,svg,R)=>{const s=(x,y,i)=>{box(rc,svg,x,y,60,40,"var(--g)",220+i);T(svg,x+30,y+26,"S"+(i%2+1),{size:14,weight:700})};
+  const a=R.f1;s(a.x+30,a.y-64,0);s(a.x+130,a.y-64,1);arrow(rc,svg,[a.x+94,a.y-44],[a.x+126,a.y-44],{bend:0,color:"blue",both:true});
+  const b=R.f2;s(b.x+10,b.y-64,2);s(b.x+150,b.y-64,3);db(rc,svg,b.x+88,b.y-70,44,50,"var(--y)","",224);
+  const c=R.f3;s(c.x+30,c.y-64,4);s(c.x+130,c.y-64,5)});
+
+B("p46",[
+  N("df",40,20,1380,"plain",`<b>Distribution architecture</b> = which <b>servers</b> there are + which components run on each`),
+  N("cs",40,"b:df:10",660,"plain",gap(210)),
+  N("ct",40,"b:cs:4",660,"box b",`<span class="t">Client-server</span>UI on the user's device · functionality split between client + server(s) · clients send <b>requests</b>, a <b>load balancer</b> shares them out, servers send <b>responses</b>`),
+  N("mv","r:cs:60","t:cs",660,"plain",gap(210)),
+  N("mt","l:mv","t:ct",660,"box y",`<span class="t">MVC pattern</span><b>Model</b>: the data (on the server) · <b>View</b>: display · <b>Controller</b>: handles user input`),
+  N("ht",40,"b:ct,mt:20",1380,"plain",`talk over <b>HTTP</b> (GET, POST + URL) · text only → data sent as <b>XML</b> (tagged markup) or <b>JSON</b> (simpler, based on JavaScript objects)`),
+  N("m1",40,"b:ht:30",150,"box w center","Clients"),N("m2","r:m1:50","t:m1",150,"box w center","Web server"),N("m3","r:m2:50","t:m1",170,"box w center","Application server"),N("m4","r:m3:50","t:m1",160,"box w center","Database server"),
+  N("mx",40,"b:m1,m2,m3,m4:12",780,"plain",`<b>Multi-tier</b>: suits business systems on <b>local</b> servers`),
+  N("so","r:m4:60","t:m1",540,"box g",`<span class="t">Service-oriented (SOA)</span><b>stateless</b> services → replicate + move them between servers · easier to <b>scale</b> + <b>resilient</b> · best for the <b>cloud</b>`),
+  N("is",40,"b:mx,so:24",1380,"box p",`<span class="t">3 issues in choosing</span><b>Data type + updates</b> (structured, shared → one DB) · <b>Change frequency</b> (often-changed → separate services) · <b>Execution platform</b> (cloud → SOA · local → multi-tier)`)
+],[E("m1","m2","",{bend:0}),E("m2","m3","",{bend:0}),E("m3","m4","",{bend:0})],(rc,svg,R)=>{const r=R.cs;laptop(rc,svg,r.x+30,r.y+6,"var(--card)","client",230);laptop(rc,svg,r.x+30,r.y+112,"var(--card)","client",232);
+  box(rc,svg,r.x+250,r.y+70,120,60,"var(--y)",234);T(svg,r.x+310,r.y+96,"load",{size:14,weight:700});T(svg,r.x+310,r.y+114,"balancer",{size:14,weight:700});
+  server(rc,svg,r.x+500,r.y+4,"var(--g)","",236);server(rc,svg,r.x+500,r.y+112,"var(--g)","",240);
+  arrow(rc,svg,[r.x+176,r.y+50],[r.x+246,r.y+90],{color:"red"});arrow(rc,svg,[r.x+176,r.y+160],[r.x+246,r.y+115],{color:"red"});T(svg,r.x+212,r.y+40,"requests",{size:14,color:"var(--red)"});
+  arrow(rc,svg,[r.x+374,r.y+90],[r.x+494,r.y+45],{color:"red"});arrow(rc,svg,[r.x+374,r.y+110],[r.x+494,r.y+150],{color:"red"});
+  const m=R.mv,P2=[[m.x+330,m.y+20],[m.x+150,m.y+170],[m.x+510,m.y+170]],L=["Model","View","Controller"],F=["var(--y)","var(--b)","var(--g)"];
+  P2.forEach((p,i)=>{box(rc,svg,p[0]-75,p[1]-2,150,40,F[i],250+i);T(svg,p[0],p[1]+24,L[i],{size:16,weight:700})});
+  arrow(rc,svg,[m.x+430,m.y+186],[m.x+230,m.y+186],{bend:0,color:"blue"});
+  arrow(rc,svg,[m.x+490,m.y+164],[m.x+380,m.y+64],{color:"blue"});T(svg,m.x+470,m.y+100,"updates",{size:13,color:"var(--soft)",anchor:"start"});
+  arrow(rc,svg,[m.x+280,m.y+64],[m.x+170,m.y+164],{color:"blue"});T(svg,m.x+190,m.y+100,"shown by",{size:13,color:"var(--soft)",anchor:"end"})});
+
+B("p47",[
+  N("tc",560,20,300,"oval y big",`5 TECHNOLOGY CHOICES`),
+  N("d",40,"b:tc:90",360,"box b",`<span class="t">Database</span><b>Relational / SQL</b> (MySQL): structured tables, transactions, predictable data<br><b>NoSQL</b> (MongoDB): flexible, hierarchical, better for big-data analysis`),
+  N("p","r:d:20","t:d",300,"box w",`<span class="t">Platform</span><b>mobile</b> issues: intermittent connectivity · processor power · power management (battery) · on-screen keyboard`),
+  N("s","r:p:20","t:d",240,"box w",`<span class="t">Server</span>cloud for consumer products · business: it depends (some prefer in-house for security)`),
+  N("o","r:s:20","t:d",260,"box g",`<span class="t">Open source</span><b>+</b> cheaper, faster to market<br><b>−</b> constrained by it, no control over its evolution, licence issues`),
+  N("t","r:o:20","t:d",160,"box w",`<span class="t">Development tools</span>`)
+],[],(rc,svg,R)=>{const ks=["d","p","s","o","t"],c=R.tc,cx=c.x+c.w/2,yb=c.y+c.h*1.17+6,ybus=R.d.y-40,st={stroke:"var(--red)",strokeWidth:2.4,roughness:0.8};
+  add(svg,rc.line(cx,yb,cx,ybus,st));add(svg,rc.line(R.d.x+R.d.w/2,ybus,R.t.x+R.t.w/2,ybus,st));ks.forEach(k=>arrow(rc,svg,[R[k].x+R[k].w/2,ybus],[R[k].x+R[k].w/2,R[k].y-6],{bend:0}))});
+
+/* ===== Lecture 5 · Cloud ===== */
+B("p51",[
+  N("cl",40,20,520,"plain",gap(230)),
+  N("df","r:cl:60",20,860,"plain",`<b>The cloud</b> = a very large number of <b>remote servers rented</b> from their owners · <b>virtual</b> (made in software) · started or stopped as demand changes`),
+  N("a","l:df","b:df:20",270,"box y",`<span class="t">Scaleability</span>keep performance <b>as load increases</b>`),
+  N("b","r:a:25","t:a",270,"box g",`<span class="t">Elasticity</span>scale <b>up AND down</b> with demand`),
+  N("c","r:b:25","t:a",270,"box b",`<span class="t">Resilience</span>keep going <b>when a server fails</b>`),
+  N("bh",40,"b:cl,a,b,c:30",1380,"plain",hd("4 benefits for development")),
+  N("b1",40,"b:bh:8",330,"box w",`💰 <b>Cost</b>: no hardware capital`),N("b2","r:b1:20","t:b1",330,"box w",`⏱ <b>Startup time</b>: servers in minutes`),
+  N("b3","r:b2:20","t:b1",330,"box w",`🔁 <b>Server choice</b>: upgrade or add for testing`),N("b4","r:b3:20","t:b1",330,"box w",`🌍 <b>Distributed development</b>: same environment everywhere`)
+],[],(rc,svg,R)=>{const r=R.cl;cloud(rc,svg,r.x+260,r.y+120,460,230,"var(--b)");[0,1,2,3].forEach(i=>{box(rc,svg,r.x+120+i*75,r.y+100,58,46,i==3?"var(--card)":"var(--g)",260+i,i==3?{strokeLineDash:[6,5]}:{})});T(svg,r.x+260,r.y+176,"virtual servers: add or remove on demand",{size:14,weight:700})});
+
+B("p52",[
+  N("vh",40,20,560,"plain center",hd("Virtual machine")),N("ch",800,20,560,"plain center",hd("Container")),
+  ...[["Server software + guest OS","per VM","w"],["Hypervisor","emulates hardware","y"],["Host OS","","w"],["Server hardware","","w"]].map(([a,b,f],i)=>N("v"+i,40,i?`b:v${i-1}:4`:"b:vh:10",560,"box "+f+" center",`<b>${a}</b>${b?` <small>(${b})</small>`:""}`)),
+  ...[["App software","per container","w"],["Container manager","","y"],["Host OS","SHARED by all containers","w"],["Server hardware","","w"]].map(([a,b,f],i)=>N("c"+i,800,i?`b:c${i-1}:4`:"b:ch:10",560,"box "+f+" center",`<b>${a}</b>${b?` <small>(${b})</small>`:""}`)),
+  N("vt",40,"b:v3:16",560,"box b",`each VM has <b>its own OS</b> · size in <b>GB</b> · starts in <b>minutes</b>`),
+  N("ct",800,"b:c3:16",560,"box g",`<b>OS-level virtualisation</b>: all containers <b>share one OS</b> · size in <b>MB</b> · starts in <b>seconds</b> · good for isolated per-user services`),
+  N("vs",640,"t:v1",120,"plain center",`<span class="ex" style="font-size:28px">vs</span>`)
+],[]);
+
+B("p53",[
+  N("df",40,20,1380,"plain",`containers came from <b>Google (~2007)</b>, mainstream <b>~2015</b> · <b>Docker</b> = the open-source standard for container management`),
+  N("cl",40,"b:df:30",230,"box w",`<b>Docker client</b><br><small>developers define + control containers</small>`),
+  N("dm","r:cl:80","t:cl",260,"box b",`<b>Docker daemon</b><br><small>process on the host: sets up, starts, stops + monitors containers</small>`),
+  N("co","r:dm:100","t:cl",260,"box g",`<b>Container</b><br><small>an executing image</small>`),
+  N("df2",40,"b:cl,dm,co:80",230,"box y",`<b>Dockerfile</b><br><small>setup commands that define an image</small>`),
+  N("im","r:df2:80","t:df2",260,"box y",`<b>Image</b><br><small>directories with software + data installed · runnable</small>`),
+  N("hb","r:im:80","t:df2",230,"box w",`<b>Docker hub</b><br><small>registry of images</small>`),
+  N("ly","r:co:40","t:cl",420,"plain",gap(175)),
+  N("bn","l:ly","b:ly:10",420,"box g",`<span class="t">5 benefits of containers</span>solve <b>software dependency</b> problems · <b>portability</b> across clouds · efficient way to implement <b>services</b> (SOA) · simplify <b>DevOps</b> · fast to deploy + replicate`)
+],[E("cl","dm","commands",{bend:0}),E("df2","im","build",{bend:0}),E("im","hb","push",{bend:0}),E("im","co","run",{from:"t",to:"b"}),E("dm","co","manages",{bend:0,color:"blue"})],(rc,svg,R)=>{const r=R.ly;T(svg,r.x+170,r.y+18,"images are LAYERED",{size:15,weight:700,color:"var(--red)"});
+  [["your change","var(--y)"],["libraries","var(--card)"],["base layer (OS)","var(--card)"]].forEach(([s,f],i)=>{box(rc,svg,r.x+40,r.y+30+i*38,260,34,f,270+i);T(svg,r.x+170,r.y+53+i*38,s,{size:14,weight:700})});
+  T(svg,r.x+170,r.y+160,"an update ships only the changed layer",{size:13,color:"var(--soft)"})});
+
+B("p54",[
+  N("sa",330,30,560,"box g center",`<span class="t">SaaS</span>your product runs on the cloud · users reach it by browser or app <small>(photo editing, logistics)</small>`),
+  N("pa",230,"b:sa:6",760,"box y center",`<span class="t">PaaS</span>use the provider's libraries, frameworks + databases to build your software`),
+  N("ia",130,"b:pa:6",960,"box b center",`<span class="t">IaaS</span>compute, network + storage services for building virtual servers`),
+  N("nt","r:ia:70","t:sa",320,"plain",`<span class="ex">going UP the stack:</span><br>the <b>cloud vendor manages more</b>, the software provider manages less`)
+],[],(rc,svg,R)=>{arrow(rc,svg,[R.ia.x+R.ia.w+30,R.ia.y+R.ia.h],[R.ia.x+R.ia.w+30,R.sa.y],{bend:0,color:"red"})});
+
+B("p55",[
+  N("df",40,20,1380,"plain",`<b>SaaS</b>: the software runs on <b>your</b> servers · customers pay a <b>subscription</b>`),
+  N("pr",40,"b:df:20",420,"box g",`<span class="t">🏢 6 benefits for the PROVIDER</span>cash flow · update management (one version) · continuous deployment · payment flexibility · try before you buy · data collection`),
+  N("ca","r:pr:30","t:pr",440,"box y",`<span class="t">🙂 CUSTOMERS: advantages</span>no upfront costs · reduced management costs · immediate updates · access from mobile, laptop + desktop`),
+  N("cd","r:ca:30","t:pr",460,"box p",`<span class="t">😟 CUSTOMERS: disadvantages</span>privacy regulation conformance · network constraints · security concerns · loss of control over updates · service lock-in · data exchange`),
+  N("di",40,"b:pr,ca,cd:24",660,"box w",`<span class="t">4 data issues</span><b>Regulation</b> (e.g. EU laws) · <b>Data transfer</b> (network speed) · <b>Data security</b> · <b>Data exchange</b> (needs an API)`),
+  N("ds","r:di:40","t:di",680,"box b",`<span class="t">4 SaaS design issues</span><b>Local vs remote processing</b>: local is faster on slow networks, but uses more power · <b>Authentication</b>: own, Google/Facebook login, <b>federated</b> for businesses · <b>Information leakage</b> between organisations · <b>Multi-tenant vs multi-instance</b> DB`)
+],[]);
+
+B("p56",[
+  N("th",40,20,640,"plain center",hd("Multi-tenant")),N("ih","r:th:100","t:th",640,"plain center",hd("Multi-instance")),
+  N("tp",40,"b:th:6",640,"plain",gap(175)),N("ip","l:ih","t:tp",640,"plain",gap(175)),
+  N("tt",40,"b:tp:6",640,"box y",`<b>one instance + ONE shared database</b>, single schema · rows tagged with a <b>tenant ID</b> = "logical isolation"<br><b>+</b> resource utilisation · security (built for it, one copy to patch) · easy updates<br><b>−</b> inflexible (one schema) · one breach hits everyone · complex`),
+  N("it","l:ih","t:tt",640,"box g",`<b>a separate copy</b> of the system + DB <b>per customer</b> · <b>VM-based</b> (per customer) or <b>container-based</b> (per user)<br><b>+</b> flexibility · security (no leakage) · scaleability per customer · resilience (failure hits one customer)<br><b>−</b> cost (many VMs) · complex update management`),
+  N("cu",40,"b:tt,it:24",660,"box w",`<span class="t">5 possible customisations</span>Authentication · Branding · Business rules · Data schemas · Access control`),
+  N("ex","r:cu:60","t:cu",660,"box w",`<span class="t">Extending a multi-tenant DB</span><b>extra columns</b> (how many? wasted space; mixed types → strings) or <b>extra tables</b> (field-name + value tables keyed by tenant: flexible, more complex)`),
+  N("sc",40,"b:cu,ex:16",660,"box p",`<span class="t">DB security</span><b>multilevel access control</b> (organisation + individual level) + <b>encryption</b>`),
+  N("ch","r:sc:60","t:sc",660,"box b",`<span class="t">Choosing: 5 questions</span>target customers · transactions (ACID → multi-tenant or VM-based) · DB size + connectivity (very large → multi-tenant) · interoperability (many schemas → multi-instance) · system structure (SOA → containerised multi-instance)`)
+],[],(rc,svg,R)=>{const cust=(x,y,s,seed)=>{box(rc,svg,x,y,90,36,"var(--card)",seed);T(svg,x+45,y+24,s,{size:15,weight:700})};
+  const a=R.tp;["A","B","C"].forEach((s,i)=>{cust(a.x+20,a.y+10+i*52,"cust "+s,310+i);arrow(rc,svg,[a.x+114,a.y+28+i*52],[a.x+300,a.y+80],{color:"ink"})});
+  db(rc,svg,a.x+310,a.y+20,170,120,"var(--y)","",320);["A · row","B · row","A · row","C · row"].forEach((s,i)=>T(svg,a.x+395,a.y+58+i*19,s,{size:13}));T(svg,a.x+395,a.y+162,"one DB, rows tagged by tenant ID",{size:13,color:"var(--soft)"});
+  const b=R.ip;["A","B","C"].forEach((s,i)=>{cust(b.x+20,b.y+10+i*52,"cust "+s,330+i);arrow(rc,svg,[b.x+114,b.y+28+i*52],[b.x+300,b.y+28+i*52],{bend:0,color:"ink"});db(rc,svg,b.x+306,b.y+6+i*52,110,46,"var(--g)","DB "+s,340+i*2)});
+  T(svg,b.x+440,b.y+90,"a copy each",{size:13,color:"var(--soft)",anchor:"start"})});
+
+B("p57",[
+  N("ce",560,110,300,"oval y big",`CLOUD ARCHITECTURE DECISIONS`),
+  N("d1",40,20,380,"box y center",`<b>Database organisation</b><br><small>multi-tenant or multi-instance?</small>`),
+  N("d2",1040,20,380,"box g center",`<b>Scaleability + resilience</b><br><small>what are the requirements?</small>`),
+  N("d3",40,210,380,"box b center",`<b>Software structure</b><br><small>monolithic or service-oriented?</small>`),
+  N("d4",1040,210,380,"box p center",`<b>Cloud platform</b><br><small>which one?</small>`),
+  N("sp",40,"b:d3,d4:30",660,"plain",gap(200)),
+  N("rs","r:sp:60","t:sp",660,"plain",gap(200)),
+  N("st",40,"b:sp:4",660,"box w",`<b>Scale-out</b>: add more servers (the normal cloud way) · <b>Scale-up</b>: a more powerful server`),
+  N("rt","l:rs","t:st",660,"box w",`<b>Resilience = redundancy</b>: an <b>active</b> system + a <b>standby</b> in different locations · a <b>mirrored database</b> · a <b>system monitor</b> that switches over automatically`),
+  N("pt",40,"b:st,rt:24",660,"box b",`<span class="t">Platform: technical issues</span>expected load · resilience · supported cloud services · privacy + data protection`),
+  N("pb","r:pt:60","t:pt",660,"box p",`<span class="t">Platform: business issues</span>target customers · cost · portability + migration · service-level agreements · developer experience`)
+],[E("ce","d1"),E("ce","d2"),E("ce","d3"),E("ce","d4")],(rc,svg,R)=>{const s=R.sp;[0,1,2,3].forEach(i=>server(rc,svg,s.x+10+i*112,s.y+44,"var(--g)","",350+i*3));T(svg,s.x+215,s.y+22,"scale-OUT: more servers",{size:15,weight:700});
+  box(rc,svg,s.x+500,s.y+14,130,150,"var(--b)",370);T(svg,s.x+565,s.y+94,"BIG",{size:20,weight:700});T(svg,s.x+565,s.y+190,"scale-UP: one bigger server",{size:15,weight:700});
+  const r=R.rs;server(rc,svg,r.x+40,r.y+20,"var(--g)","active",380);server(rc,svg,r.x+380,r.y+20,"var(--card)","standby",384);db(rc,svg,r.x+180,r.y+24,80,60,"var(--y)","DB",388);db(rc,svg,r.x+520,r.y+24,80,60,"var(--y)","mirror",390);
+  box(rc,svg,r.x+240,r.y+146,160,40,"var(--p)",392);T(svg,r.x+320,r.y+172,"system monitor",{size:14,weight:700});arrow(rc,svg,[r.x+240,r.y+160],[r.x+150,r.y+120],{color:"blue",dash:true});T(svg,r.x+170,r.y+160,"watches",{size:13,color:"var(--blue)",anchor:"end"});arrow(rc,svg,[r.x+400,r.y+160],[r.x+392,r.y+116],{color:"red",bend:0.2});T(svg,r.x+470,r.y+165,"switches over",{size:13,color:"var(--red)",anchor:"start"})});
+
+/* ---------- boot ---------- */
+function boot(){const r=window.rough||null;
+  /* #only=b1a,b5b shows just those boards (handy for checking one diagram) */
+  const m=/^#only=(.+)$/.exec(location.hash);if(m){const ids=decodeURIComponent(m[1]).split(",");
+    document.querySelectorAll("main>*").forEach(el=>{const keep=(el.classList.contains("board")&&ids.includes(el.id))||(el.tagName==="H3"&&el.nextElementSibling&&ids.includes(el.nextElementSibling.id));el.style.display=keep?"":"none"})}
+  BOARDS.forEach(b=>{const el=document.getElementById(b.id);if(el&&el.offsetParent===null)return;try{render(b,r)}catch(e){console.error(b.id,e)}})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
+</script>
+
+<script>
+(function(){const b=document.getElementById("styleSw"),d=document.getElementById("mDia"),x=document.getElementById("mDet");
+  function draw(){BOARDS.forEach(bd=>{const el=document.getElementById(bd.id);if(el&&el.offsetParent!==null&&!el.querySelector("svg"))try{render(bd,window.rough||null)}catch(e){console.error(bd.id,e)}})}
+  /* keep the reader on the same section: headings carry keys ("5.2", "§5"; data-sync can list several) */
+  const REF=110;
+  function keys(h){const s=h.getAttribute("data-sync");if(s)return s.split(" ");const t=h.textContent.trim();let m=/^(\d+\.\d+)/.exec(t);if(m)return[m[1]];m=/^(\d+)\s*·/.exec(t);return m&&h.tagName==="H2"?["§"+m[1]]:[]}
+  function heads(mn){return[...mn.querySelectorAll("h2,h3")].filter(h=>keys(h).length)}
+  function span(mn,hs,i){const t=hs[i].getBoundingClientRect().top,n=hs[i+1];return[t,n?n.getBoundingClientRect().top:mn.getBoundingClientRect().bottom]}
+  function where(mn){const hs=heads(mn);let i=-1;hs.forEach((h,j)=>{if(h.getBoundingClientRect().top<=REF)i=j});if(i<0)return null;const[t,e]=span(mn,hs,i);return{k:keys(hs[i])[0],f:Math.max(0,Math.min(1,(REF-t)/Math.max(1,e-t)))}}
+  function go(mn,p){if(!p){window.scrollTo(0,0);return}const hs=heads(mn),num=k=>parseFloat(k);let i=hs.findIndex(h=>keys(h).includes(p.k)),f=p.f;
+    if(i<0&&p.k[0]!=="§"){const lec=p.k.split(".")[0];let best=-1;hs.forEach((h,j)=>keys(h).forEach(k=>{if(k.split(".")[0]===lec&&k[0]!=="§"&&num(k)<=num(p.k)&&(best<0||num(k)>=num(keys(hs[best]).find(q=>q.split(".")[0]===lec)||"0")))best=j}));i=best;f=0}
+    if(i<0){const sec="§"+p.k.replace("§","").split(".")[0];i=hs.findIndex(h=>keys(h).includes(sec));f=0}
+    if(i<0){window.scrollTo(0,0);return}const[t,e]=span(mn,hs,i);window.scrollTo(0,window.scrollY+t+f*(e-t)-REF)}
+  function set(m,after){const dia=m!=="det";d.hidden=!dia;x.hidden=dia;b.textContent=dia?"Switch to detailed notes":"Switch to diagram notes";b.setAttribute("aria-pressed",String(!dia));try{localStorage.setItem("noteStyle",dia?"dia":"det")}catch(e){}requestAnimationFrame(()=>{draw();if(after)after()})}
+  let m="dia";try{m=localStorage.getItem("noteStyle")||"dia"}catch(e){}
+  set(m);b.addEventListener("click",()=>{const p=where(d.hidden?x:d);set(d.hidden?"dia":"det");draw();go(d.hidden?x:d,p)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(draw));
+})();
+</script>
+<aside class="bps-cta" aria-label="About Blue Particle Studios">
+  <p><span class="k">Made by Blue Particle Studios</span>Free study notes for students. Blue Particle Studios is a motion design studio in Abuja: we make brand films, ads, launch videos and websites. Share these notes with your class.</p>
+  <div class="btns"><a class="hot" href="/">See our work →</a><a href="/student-notes/">More student notes</a><a href="https://wa.me/2349061950587">WhatsApp us</a></div>
+</aside>
+<footer class="bps-foot"><span>© 2026 Blue Particle Studios · CAC BN 9846749</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
