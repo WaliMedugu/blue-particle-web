@@ -150,6 +150,14 @@ main[hidden]{display:none!important}
 #styleSw{position:fixed;top:58px;right:14px;z-index:60;font:700 16px var(--f-hand);color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 10px;padding:6px 14px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.18)}
 #styleSw:hover{background:var(--y)}
 @media (max-width:700px){#styleSw{top:auto;bottom:14px;font-size:15px}}
+#styleSw.seg{display:flex;padding:3px;gap:3px;cursor:default}
+#styleSw.seg:hover{background:var(--card)}
+#styleSw.seg button{font:700 15px var(--f-hand);color:var(--ink);background:none;border:0;border-radius:12px 9px 13px 8px;padding:5px 11px;cursor:pointer}
+#styleSw.seg button:hover{background:var(--y)}
+#styleSw.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+#mDump h3.dq{margin-top:22px;color:var(--red)}
+#mDump .dqs{margin-bottom:34px}
+@media (max-width:700px){#styleSw.seg{left:50%;right:auto;transform:translateX(-50%)}#styleSw.seg button{padding:5px 9px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 
@@ -175,7 +183,7 @@ main[hidden]{display:none!important}
   <a class="bps-brand" href="/" aria-label="Blue Particle Studios, home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19" stroke="currentColor" stroke-width=".6" opacity=".45"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>Blue Particle</a>
   <nav class="bps-links" aria-label="Notes"><a href="/student-notes/">All student notes</a><a href="/">Our studio</a></nav>
 </header>
-<button id="styleSw" type="button" aria-pressed="false">Switch to detailed notes</button>
+<div id="styleSw" class="seg" role="group" aria-label="Note style"><button type="button" data-m="dia">Diagram</button><button type="button" data-m="det">Detailed</button><button type="button" data-m="dump">Dumps</button></div>
 <main id="mDia">
   <span class="sub">SEN 322 · SE Innovation &amp; New Technologies · exam notes (Lectures 1–5)</span>
   <h1>SEN 322 Sketch Notes</h1>
@@ -250,7 +258,7 @@ main[hidden]{display:none!important}
   <div class="pq"><div class="q">6. <span class="lec">L3</span> Define persona, scenario, user story and feature, and show how they relate. <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Persona</b>: an imagined user, a short character portrait. <b>Scenario</b>: a narrative of how a user might use the system. <b>User story</b>: one want or need, "As a &lt;role&gt;, I want to &lt;do something&gt; so that &lt;reason&gt;". <b>Feature</b>: a fragment of functionality.<br>Personas <b>inspire</b> scenarios → scenarios <b>inspire</b> stories → stories <b>define</b> features.</div></details></div>
   <div class="pq"><div class="q">7. <span class="lec">L3</span> Describe a feature using the input–activation–action–output template. What makes a good feature? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Name</b> · <b>Input</b> (from the user and other sources) · <b>Activation</b> (how the user triggers it) · <b>Action</b> (how the input is processed) · <b>Output</b> (to the user and system).<br>e.g. New Group: input = a group name · activation = menu or shortcut · action = create a container · output = an empty container + updated list.<br>Good features are <b>I.C.R.</b>: independent, coherent, relevant.</div></details></div>
   <div class="pq"><div class="q">8. <span class="lec">L4</span> Give the IEEE definition of software architecture, and list the quality attributes architecture affects. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">"The <b>fundamental organization</b> of a software system embodied in its <b>components</b>, their <b>relationships</b> to each other and to the <b>environment</b>, and the <b>principles</b> guiding its design and evolution."<br>Responsiveness · Reliability · Availability · Security · Usability · Maintainability · Resilience. <i>(Real Rats Ate Some Under My Roof)</i></div></details></div>
-  <div class="pq"><div class="q">9. <span class="lec">L4</span> Explain three architectural trade-offs. Include centralised vs distributed security. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Maintainability ⇄ performance</b>: fine-grained components are easy to change, but communication between them slows the system. <b>Security ⇄ usability</b>: each extra layer (IP auth → app auth → feature auth → encryption) protects more but irritates users into work-arounds. <b>Availability ⇄ time-to-market</b>: redundant components, sensors and switches raise uptime but add time, cost and complexity.<br><b>Centralised security</b> (Rogue One): easier to protect, faster to access, but one breach loses everything; <b>distributed</b> is slower and costlier, but a breach loses only part.</div></details></div>
+  <div class="pq"><div class="q">9. <span class="lec">L4</span> Explain three architectural trade-offs. Include centralised vs distributed security. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Maintainability ⇄ performance</b>: fine-grained components are easy to change, but communication between them slows the system. <b>Security ⇄ usability</b>: each extra layer (IP auth → app auth → feature auth → encryption) protects more but irritates users into work-arounds. <b>Availability ⇄ time-to-market</b>: redundant components, sensors and switches raise uptime but add time, cost and complexity.<br><b>Centralised security</b>: easier to protect, faster to access, but one breach loses everything; <b>distributed</b> is slower and costlier, but a breach loses only part.</div></details></div>
   <div class="pq"><div class="q">10. <span class="lec">L5</span> Differentiate virtual machines and containers. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>VM</b>: a <b>hypervisor</b> emulates hardware; each VM runs <b>its own guest OS</b>; size in GB; starts in minutes.<br><b>Container</b>: <b>OS-level virtualisation</b>; containers <b>share the host OS</b> through a container manager; size in MB; starts in seconds; good for isolated per-user services.</div></details></div>
   <div class="pq"><div class="q">11. <span class="lec">L5</span> Differentiate multi-tenant and multi-instance SaaS systems, with an advantage and a disadvantage of each. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Multi-tenant</b>: one instance and <b>one shared database</b>; rows tagged with a tenant ID (logical isolation). + good resource use, one copy to secure and update. − inflexible (one schema), a breach hits everyone, complex.<br><b>Multi-instance</b>: a <b>separate copy</b> of the system and DB per customer (VM- or container-based). + flexible, no data leakage, scales and fails per customer. − costly (many VMs), complex update management.</div></details></div>
   <div class="pq"><div class="q">12. <span class="lec">L5</span> Explain IaaS, PaaS and SaaS, and the benefits of SaaS to the software provider. <span class="src" title="textbook-exercise style + a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>IaaS</b>: rented compute, network and storage for building virtual servers. <b>PaaS</b>: the provider's libraries, frameworks and databases to build on. <b>SaaS</b>: your product runs on the cloud; users reach it by browser or app on subscription. Going up, the vendor manages more.<br>Provider benefits: cash flow · update management (one version) · continuous deployment · payment flexibility · try before you buy · data collection.</div></details></div>
@@ -290,7 +298,7 @@ main[hidden]{display:none!important}
   <div class="pq"><div class="q">44. <span class="lec">L5</span> Explain the six elements of Docker. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Daemon (manages containers on the host) · client (developers define and control containers) · Dockerfile (setup commands defining an image) · image (runnable software + data) · Docker hub (registry) · container (an executing image).</div></details></div>
   <div class="pq"><div class="q">45. <span class="lec">L5</span> State the four architectural decisions for cloud software. How is resilience achieved? <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Database organisation · scaleability + resilience · software structure (monolithic or service-oriented) · cloud platform. Resilience = redundancy: active + standby systems in different places, a mirrored DB, and a monitor that switches over.</div></details></div>
   </div>
-  <p class="skip">the entrepreneurship blueprints (Startup Architecture, Enterprise, Field Notebook, Innovation, Opportunity), the Lean Startup readings, and the long iLearn persona and scenario texts (know who Jack, Emma and Elena are; don't memorise their stories).</p>
+  <p class="skip">the entrepreneurship blueprints (Startup Architecture, Enterprise, Field Notebook, Innovation, Opportunity), the Lean Startup readings, and the long iLearn persona and scenario texts (the persona names and their stories).</p>
   <p class="sub">The same content as running text is in the detailed notes (switch, top right).</p>
 </main>
 <main id="mDet" hidden>
@@ -332,7 +340,6 @@ main[hidden]{display:none!important}
       <div class="box"><span class="t">Software product line</span>Products that share a <b>common core</b>, each with customer-specific adaptations.</div>
       <div class="box"><span class="t">Platform</span>A product others can <b>build new apps on</b>. <i>e.g. Facebook apps.</i></div>
     </div>
-    <p class="sub">Also built with no external customer: <b>student projects</b>, <b>research software</b>, <b>internal tools</b>.</p>
   </div>
 
   <h3>1.2 Three execution models</h3>
@@ -381,7 +388,7 @@ main[hidden]{display:none!important}
     <div class="row">
       <div class="box fp"><span class="t">Plan-driven</span>For large, long-life systems (aircraft control). Detailed plans, specs and models, but <b>heavy overheads and documentation</b>, so delivery is slow.</div>
       <span class="vs">vs</span>
-      <div class="box fg"><span class="t">Agile (1990s)</span>Focus on <b>software, not documentation</b>; develop in <b>increments</b>; cut bureaucracy. There is <b>no "best" agile method</b>.</div>
+      <div class="box fg"><span class="t">Agile</span>Focus on <b>software, not documentation</b>; develop in <b>increments</b>; cut bureaucracy. There is <b>no "best" agile method</b>.</div>
     </div>
     <div class="box fy"><span class="t">Agile manifesto: we value…</span>
       <ul><li><b>individuals and interactions</b> over processes and tools</li><li><b>working software</b> over comprehensive documentation</li><li><b>customer collaboration</b> over contract negotiation</li><li><b>responding to change</b> over following a plan</li></ul></div>
@@ -482,7 +489,7 @@ main[hidden]{display:none!important}
 
   <h3>3.3 Personas</h3>
   <div class="dboard">
-    <p><b>"Imagined users"</b>: a short character portrait of a type of user (e.g. Jack the primary teacher, Emma the history teacher, Elena the IT technician).</p>
+    <p><b>"Imagined users"</b>: a short character portrait of a type of user.</p>
     <div class="row">
       <div class="box fy"><span class="t">4 aspects</span><ul><li><b>Personalisation</b>: name and personal circumstances (an individual, not a role)</li><li><b>Job-related</b>: what the job involves</li><li><b>Education</b>: background and technical skill</li><li><b>Relevance</b>: why they would use the product</li></ul></div>
       <div class="box fg"><span class="t">Benefits</span><ul><li>Help the team <b>empathise</b> and "step into the user's shoes"</li><li>Check you aren't adding <b>unneeded features</b></li><li>Avoid unwarranted assumptions and <b>over-complicated products</b></li></ul></div>
@@ -537,7 +544,7 @@ main[hidden]{display:none!important}
   <h3>4.2 Examples from the slides</h3>
   <div class="dboard">
     <div class="row">
-      <div class="box fp"><span class="t">Centralised security (Rogue One)</span>The Empire kept all its plans in one place. It is easier to protect and faster to access, but <b>one breach loses everything</b>. Distributed security is slower and costs more, but a breach loses only part.</div>
+      <div class="box fp"><span class="t">Centralised vs distributed security</span>Centralised: all assets in one place. It is easier to protect and faster to access, but <b>one breach loses everything</b>. Distributed security is slower and costs more, but a breach loses only part.</div>
       <div class="box fb"><span class="t">Shared DB vs multiple DBs</span><b>Shared DB</b>: changing it for C1 forces changes to C2. <b>Multiple DBs</b>: components are independent, but slower and costlier, and they need a <b>reconciliation component (C3)</b> to keep the data consistent.</div>
     </div>
   </div>
@@ -634,7 +641,7 @@ main[hidden]{display:none!important}
 
   <h3>5.3 Docker</h3>
   <div class="dboard">
-    <p>Containers came from Google (~2007) and went mainstream ~2015. <b>Docker</b> is the open-source standard for container management.</p>
+    <p><b>Docker</b> is the open-source standard for container management.</p>
     <div class="box"><span class="t">6 elements</span>
       <ul><li><b>Docker daemon</b>: process on the host that sets up, starts, stops and monitors containers</li><li><b>Docker client</b>: used by developers to define and control containers</li><li><b>Dockerfile</b>: setup commands that define an image</li><li><b>Image</b>: directories with the software and data installed; runnable</li><li><b>Docker hub</b>: registry of images</li><li><b>Container</b>: an executing image</li></ul></div>
     <p>Images are <b>layered</b> (a base layer plus your changes), so an update only ships the changed layer.</p>
@@ -717,7 +724,7 @@ main[hidden]{display:none!important}
   <div class="pq"><div class="q">6. <span class="lec">L3</span> Define persona, scenario, user story and feature, and show how they relate. <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Persona</b>: an imagined user, a short character portrait. <b>Scenario</b>: a narrative of how a user might use the system. <b>User story</b>: one want or need, "As a &lt;role&gt;, I want to &lt;do something&gt; so that &lt;reason&gt;". <b>Feature</b>: a fragment of functionality.<br>Personas <b>inspire</b> scenarios → scenarios <b>inspire</b> stories → stories <b>define</b> features.</div></details></div>
   <div class="pq"><div class="q">7. <span class="lec">L3</span> Describe a feature using the input–activation–action–output template. What makes a good feature? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Name</b> · <b>Input</b> (from the user and other sources) · <b>Activation</b> (how the user triggers it) · <b>Action</b> (how the input is processed) · <b>Output</b> (to the user and system).<br>e.g. New Group: input = a group name · activation = menu or shortcut · action = create a container · output = an empty container + updated list.<br>Good features are <b>I.C.R.</b>: independent, coherent, relevant.</div></details></div>
   <div class="pq"><div class="q">8. <span class="lec">L4</span> Give the IEEE definition of software architecture, and list the quality attributes architecture affects. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">"The <b>fundamental organization</b> of a software system embodied in its <b>components</b>, their <b>relationships</b> to each other and to the <b>environment</b>, and the <b>principles</b> guiding its design and evolution."<br>Responsiveness · Reliability · Availability · Security · Usability · Maintainability · Resilience. <i>(Real Rats Ate Some Under My Roof)</i></div></details></div>
-  <div class="pq"><div class="q">9. <span class="lec">L4</span> Explain three architectural trade-offs. Include centralised vs distributed security. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Maintainability ⇄ performance</b>: fine-grained components are easy to change, but communication between them slows the system. <b>Security ⇄ usability</b>: each extra layer (IP auth → app auth → feature auth → encryption) protects more but irritates users into work-arounds. <b>Availability ⇄ time-to-market</b>: redundant components, sensors and switches raise uptime but add time, cost and complexity.<br><b>Centralised security</b> (Rogue One): easier to protect, faster to access, but one breach loses everything; <b>distributed</b> is slower and costlier, but a breach loses only part.</div></details></div>
+  <div class="pq"><div class="q">9. <span class="lec">L4</span> Explain three architectural trade-offs. Include centralised vs distributed security. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Maintainability ⇄ performance</b>: fine-grained components are easy to change, but communication between them slows the system. <b>Security ⇄ usability</b>: each extra layer (IP auth → app auth → feature auth → encryption) protects more but irritates users into work-arounds. <b>Availability ⇄ time-to-market</b>: redundant components, sensors and switches raise uptime but add time, cost and complexity.<br><b>Centralised security</b>: easier to protect, faster to access, but one breach loses everything; <b>distributed</b> is slower and costlier, but a breach loses only part.</div></details></div>
   <div class="pq"><div class="q">10. <span class="lec">L5</span> Differentiate virtual machines and containers. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>VM</b>: a <b>hypervisor</b> emulates hardware; each VM runs <b>its own guest OS</b>; size in GB; starts in minutes.<br><b>Container</b>: <b>OS-level virtualisation</b>; containers <b>share the host OS</b> through a container manager; size in MB; starts in seconds; good for isolated per-user services.</div></details></div>
   <div class="pq"><div class="q">11. <span class="lec">L5</span> Differentiate multi-tenant and multi-instance SaaS systems, with an advantage and a disadvantage of each. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Multi-tenant</b>: one instance and <b>one shared database</b>; rows tagged with a tenant ID (logical isolation). + good resource use, one copy to secure and update. − inflexible (one schema), a breach hits everyone, complex.<br><b>Multi-instance</b>: a <b>separate copy</b> of the system and DB per customer (VM- or container-based). + flexible, no data leakage, scales and fails per customer. − costly (many VMs), complex update management.</div></details></div>
   <div class="pq"><div class="q">12. <span class="lec">L5</span> Explain IaaS, PaaS and SaaS, and the benefits of SaaS to the software provider. <span class="src" title="textbook-exercise style + a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>IaaS</b>: rented compute, network and storage for building virtual servers. <b>PaaS</b>: the provider's libraries, frameworks and databases to build on. <b>SaaS</b>: your product runs on the cloud; users reach it by browser or app on subscription. Going up, the vendor manages more.<br>Provider benefits: cash flow · update management (one version) · continuous deployment · payment flexibility · try before you buy · data collection.</div></details></div>
@@ -757,7 +764,430 @@ main[hidden]{display:none!important}
   <div class="pq"><div class="q">44. <span class="lec">L5</span> Explain the six elements of Docker. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Daemon (manages containers on the host) · client (developers define and control containers) · Dockerfile (setup commands defining an image) · image (runnable software + data) · Docker hub (registry) · container (an executing image).</div></details></div>
   <div class="pq"><div class="q">45. <span class="lec">L5</span> State the four architectural decisions for cloud software. How is resilience achieved? <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Database organisation · scaleability + resilience · software structure (monolithic or service-oriented) · cloud platform. Resilience = redundancy: active + standby systems in different places, a mirrored DB, and a monitor that switches over.</div></details></div>
   </div>
-  <p class="skip">the entrepreneurship blueprints (Startup Architecture, Enterprise, Field Notebook, Innovation, Opportunity), the Lean Startup readings, and the long iLearn persona and scenario texts (know who Jack, Emma and Elena are; don't memorise their stories).</p>
+  <p class="skip">the entrepreneurship blueprints (Startup Architecture, Enterprise, Field Notebook, Innovation, Opportunity), the Lean Startup readings, and the long iLearn persona and scenario texts (the persona names and their stories).</p>
+</main>
+<main id="mDump" hidden>
+  <span class="sub">SEN 322 · SE Innovation &amp; New Technologies · exam notes (Lectures 1–5)</span>
+  <h1>SEN 322 Study Dumps</h1>
+  <p class="sub">The detailed notes regrouped into study sessions, most likely to come out first. Read a dump, then answer its questions without looking.</p>
+  <nav class="toc" aria-label="Dumps"><a href="#dump1">Dump 1 · The big comparisons</a><a href="#dump2">Dump 2 · Agile core</a><a href="#dump3">Dump 3 · From users to features</a><a href="#dump4">Dump 4 · Architecture core</a><a href="#dump5">Dump 5 · Second-tier lists</a><a href="#dump6">Dump 6 · The rest</a></nav>
+  <span class="tag">DUMP 1 OF 6</span>
+  <h2 id="dump1">Dump 1 · The big comparisons</h2>
+  <p class="sub">Most likely to come out: every Tier 1 question from Lectures 1 and 5.</p>
+  <h3>1.1 Product vs project</h3>
+  <div class="dboard">
+    <p><b>Software product</b> = generic software that is useful to a <span class="hy">range of customers</span> (e.g. MS Excel, Evernote, a Sudoku app).</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Project-based (custom)</span>
+        <div class="flow"><div class="box">Problem</div><span class="arrow">→</span><div class="box">Requirements</div><span class="arrow">→</span><div class="box">Software</div></div>
+        <ul><li>Starts from requirements <b>owned by an external client</b></li><li>A contractor builds it</li><li>The customer can change requirements at any time</li><li>Long lifetime (10+ years)</li></ul></div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Product-based</span>
+        <div class="flow"><div class="box">Opportunity</div><span class="arrow">→</span><div class="box">Features</div><span class="arrow">→</span><div class="box">Software</div></div>
+        <ul><li>Starts from a <b>business opportunity</b></li><li>The <b>same company</b> decides the features and builds them</li><li>The developer controls the timescale and changes</li><li><b>Rapid delivery</b> is essential to capture the market</li></ul></div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="t">Software product line</span>Products that share a <b>common core</b>, each with customer-specific adaptations.</div>
+      <div class="box"><span class="t">Platform</span>A product others can <b>build new apps on</b>. <i>e.g. Facebook apps.</i></div>
+    </div>
+  </div>
+  <h3>1.3 Product vision</h3>
+  <div class="dboard">
+    <p>The starting point of product development. A simple statement of the product's essence that answers 3 questions:</p>
+    <div class="row"><div class="box fy center big">WHAT is the product?</div><div class="box fy center big">WHO are the target customers?</div><div class="box fy center big">WHY should they buy it?</div></div>
+    <div class="box fb"><span class="t">Moore's vision template</span>
+      <b>FOR</b> (target customer) <b>WHO</b> (need/opportunity) <b>THE</b> (product name) <b>IS A</b> (category) <b>THAT</b> (key benefit) <b>UNLIKE</b> (main competitor) <b>OUR PRODUCT</b> (main difference).
+      <p class="sub"><i>e.g. FOR teachers WHO need to help students use web resources, THE iLearn system is an open learning environment THAT teachers can configure themselves. UNLIKE Moodle, it focuses on learning, not administration…</i></p></div>
+    <div class="box"><span class="t">4 information sources for a vision</span>
+      <ul><li><b>Domain experience</b>: you work in the area and see what is missing</li><li><b>Product experience</b>: you use existing software and see a simpler or better way</li><li><b>Customer experience</b>: you talk with prospective customers about their problems</li><li><b>Prototyping and playing around</b>: you build an experiment to explore the idea</li></ul></div>
+    <div class="sticky">FOR WHO THE THAT UNLIKE OUR: "<b>F</b>ew <b>W</b>ise <b>T</b>eachers <b>T</b>hink <b>U</b>nlike <b>O</b>thers"</div>
+  </div>
+  <h3>5.2 VMs vs containers</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fb"><span class="t">Virtual machine</span>
+        <div class="layers"><div class="box">Server software + Guest OS (per VM)</div><div class="box fy">Hypervisor</div><div class="box">Host OS</div><div class="box">Server hardware</div></div>
+        The <b>hypervisor</b> emulates hardware. Each VM has <b>its own OS</b>. Size in <b>GB</b>; starts in <b>minutes</b>.</div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Container</span>
+        <div class="layers"><div class="box">App software (per container)</div><div class="box fy">Container manager</div><div class="box">Host OS (shared)</div><div class="box">Server hardware</div></div>
+        <b>OS-level virtualisation</b>: all containers <b>share one OS</b>. Size in <b>MB</b>; starts in <b>seconds</b>. Good for isolated per-user services.</div>
+    </div>
+  </div>
+  <h3>5.4 Everything as a service</h3>
+  <div class="dboard">
+    <div class="pyr">
+      <div class="box fg" style="width:60%"><span class="t">SaaS</span>Your product runs on the cloud; users access it through a browser or app <i>(photo editing, logistics)</i></div>
+      <div class="box fy" style="width:80%"><span class="t">PaaS</span>Use the provider's libraries, frameworks and databases to build your software</div>
+      <div class="box fb" style="width:100%"><span class="t">IaaS</span>Compute, network and storage services for building virtual servers</div>
+    </div>
+    <p class="sub">Going up the stack, the cloud vendor manages more and the software provider manages less.</p>
+  </div>
+  <h3>5.5 SaaS</h3>
+  <div class="dboard">
+    <p>Software runs on <b>your</b> servers; customers pay a <b>subscription</b>.</p>
+    <div class="row">
+      <div class="box fg"><span class="t">6 benefits for the provider</span><ul><li>Cash flow</li><li>Update management (one version)</li><li>Continuous deployment</li><li>Payment flexibility</li><li>Try before you buy</li><li>Data collection</li></ul></div>
+      <div class="box fy"><span class="t">For customers: advantages</span><ul><li>No upfront costs</li><li>Reduced management costs</li><li>Immediate updates</li><li>Access from mobile, laptop and desktop</li></ul></div>
+      <div class="box fp"><span class="t">For customers: disadvantages</span><ul><li>Privacy regulation conformance</li><li>Network constraints</li><li>Security concerns</li><li>Loss of control over updates</li><li>Service lock-in</li><li>Data exchange</li></ul></div>
+    </div>
+    <div class="box"><span class="t">4 data issues</span><b>Regulation</b> (e.g. EU laws) · <b>Data transfer</b> (network speed) · <b>Data security</b> · <b>Data exchange</b> (needs an API)</div>
+    <div class="box fb"><span class="t">4 SaaS design issues</span>
+      <ul><li><b>Local vs remote processing</b>: local is faster on slow networks, but uses more power</li><li><b>Authentication</b>: own system, or Google/Facebook login; <b>federated</b> for businesses</li><li><b>Information leakage</b> between organisations</li><li><b>Multi-tenant vs multi-instance</b> database</li></ul></div>
+  </div>
+  <h3>5.6 Multi-tenant vs multi-instance</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">Multi-tenant</span>One instance and <b>one shared database</b>, with a single schema. Rows are tagged with a <b>tenant ID</b>, which gives "logical isolation".
+        <p><b>+</b> resource utilisation · security (built for it; one copy to patch) · easy updates</p>
+        <p><b>−</b> inflexible (one schema) · one breach hits everyone · complex</p></div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Multi-instance</span>A <b>separate copy</b> of the system and DB per customer. Types: <b>VM-based</b> (per customer) and <b>container-based</b> (per user).
+        <p><b>+</b> flexibility · security (no leakage) · scaleability per customer · resilience (failure hits one customer)</p>
+        <p><b>−</b> cost (many VMs) · complex update management</p></div>
+    </div>
+    <div class="box"><span class="t">5 possible customisations</span>Authentication · Branding · Business rules · Data schemas · Access control</div>
+    <div class="box"><span class="t">Extending a multi-tenant DB</span><b>Extra columns</b> (how many? wasted space; mixed types → store as strings) or <b>extra tables</b> (field-name and value tables keyed by tenant: flexible but more complex).</div>
+    <div class="box fp"><span class="t">DB security</span><b>Multilevel access control</b> (organisation level and individual level) plus <b>encryption</b>.</div>
+    <div class="box"><span class="t">Choosing a DB organisation: 5 questions</span>Target customers · Transaction requirements (ACID → multi-tenant or VM-based) · Database size and connectivity (very large → multi-tenant) · Database interoperability (many schemas → multi-instance) · System structure (SOA → containerised multi-instance)</div>
+  </div>
+  <h3 class="dq">Dump 1: test yourself</h3>
+  <div class="dqs">
+  <div class="pq"><div class="q">1. <span class="lec">L1</span> Differentiate between project-based and product-based software engineering. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Project-based</b>: Problem → Requirements → Software. Requirements are owned by an <b>external client</b>, who can change them any time; a contractor builds it; long lifetime (10+ years).<br><b>Product-based</b>: Opportunity → Features → Software. Starts from a <b>business opportunity</b>; the <b>same company</b> decides the features and builds them, and controls the timescale; <b>rapid delivery</b> is essential to capture the market.</div></details></div>
+  <div class="pq"><div class="q">2. <span class="lec">L1</span> What three questions must a product vision answer? Using Moore's template, identify the WHAT, WHO and WHY in the iLearn vision. <span class="src" title="textbook-exercise style + a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>What</b> is the product? <b>Who</b> are the target customers? <b>Why</b> should they buy it?<br>Template: FOR (customer) WHO (need) THE (product) IS A (category) THAT (key benefit) UNLIKE (competitor) OUR PRODUCT (difference).<br>iLearn: <b>WHO</b> = teachers who need to help students use web resources · <b>WHAT</b> = an open learning environment that teachers can configure themselves · <b>WHY</b> = unlike Moodle, it focuses on learning, not administration.</div></details></div>
+  <div class="pq"><div class="q">10. <span class="lec">L5</span> Differentiate virtual machines and containers. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>VM</b>: a <b>hypervisor</b> emulates hardware; each VM runs <b>its own guest OS</b>; size in GB; starts in minutes.<br><b>Container</b>: <b>OS-level virtualisation</b>; containers <b>share the host OS</b> through a container manager; size in MB; starts in seconds; good for isolated per-user services.</div></details></div>
+  <div class="pq"><div class="q">11. <span class="lec">L5</span> Differentiate multi-tenant and multi-instance SaaS systems, with an advantage and a disadvantage of each. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Multi-tenant</b>: one instance and <b>one shared database</b>; rows tagged with a tenant ID (logical isolation). + good resource use, one copy to secure and update. − inflexible (one schema), a breach hits everyone, complex.<br><b>Multi-instance</b>: a <b>separate copy</b> of the system and DB per customer (VM- or container-based). + flexible, no data leakage, scales and fails per customer. − costly (many VMs), complex update management.</div></details></div>
+  <div class="pq"><div class="q">12. <span class="lec">L5</span> Explain IaaS, PaaS and SaaS, and the benefits of SaaS to the software provider. <span class="src" title="textbook-exercise style + a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>IaaS</b>: rented compute, network and storage for building virtual servers. <b>PaaS</b>: the provider's libraries, frameworks and databases to build on. <b>SaaS</b>: your product runs on the cloud; users reach it by browser or app on subscription. Going up, the vendor manages more.<br>Provider benefits: cash flow · update management (one version) · continuous deployment · payment flexibility · try before you buy · data collection.</div></details></div>
+  </div>
+  <span class="tag">DUMP 2 OF 6</span>
+  <h2 id="dump2">Dump 2 · Agile core</h2>
+  
+  <h3>2.1 Why agile</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fp"><span class="t">Plan-driven</span>For large, long-life systems (aircraft control). Detailed plans, specs and models, but <b>heavy overheads and documentation</b>, so delivery is slow.</div>
+      <span class="vs">vs</span>
+      <div class="box fg"><span class="t">Agile</span>Focus on <b>software, not documentation</b>; develop in <b>increments</b>; cut bureaucracy. There is <b>no "best" agile method</b>.</div>
+    </div>
+    <div class="box fy"><span class="t">Agile manifesto: we value…</span>
+      <ul><li><b>individuals and interactions</b> over processes and tools</li><li><b>working software</b> over comprehensive documentation</li><li><b>customer collaboration</b> over contract negotiation</li><li><b>responding to change</b> over following a plan</li></ul></div>
+  </div>
+  <h3>2.2 Incremental development + 5 agile principles</h3>
+  <div class="dboard">
+    <div class="flow">
+      <div class="box">Choose features for increment</div><span class="arrow">→</span><div class="box">Refine feature descriptions</div><span class="arrow">→</span><div class="box">Implement + test</div><span class="arrow">→</span><div class="box">Integrate + test</div><span class="arrow">→</span><div class="box fg">Deliver increment</div><span class="arrow">↺</span>
+    </div>
+    <div class="box"><span class="t">5 agile principles</span>
+      <ul><li><b>Involve the customer</b></li><li><b>Embrace change</b></li><li><b>Develop and deliver incrementally</b></li><li><b>Maintain simplicity</b></li><li><b>Focus on people, not things</b></li></ul></div>
+    <div class="sticky">"<b>I</b> <b>E</b>at <b>D</b>elicious <b>S</b>imple <b>P</b>ies": Involve · Embrace · Deliver · Simplicity · People</div>
+  </div>
+  <h3>2.3 Extreme Programming (XP)</h3>
+  <div class="dboard">
+    <p>Named by <b>Kent Beck, 1998</b>: it pushes good practice to "extreme" levels. It has 12 practices, including test-first development, refactoring, pair programming, simple design, on-site customer, sustainable pace, continuous integration, small releases, incremental planning and collective ownership.</p>
+    <div class="box fy"><span class="t">5 most widely adopted XP practices</span>
+      <ul><li><b>Incremental planning / user stories</b>: no grand plan; requirements are written as user stories</li><li><b>Small releases</b>: the minimal useful set first, then frequent releases</li><li><b>Test-driven development</b>: write the tests <i>before</i> the code; automated unit tests</li><li><b>Continuous integration</b>: integrate as soon as a task is done; all tests must pass</li><li><b>Refactoring</b>: improve structure, readability, efficiency and security as you go</li></ul></div>
+  </div>
+  <h3>2.4 Scrum</h3>
+  <div class="dboard">
+    <p>An agile method for <b>project organisation and planning</b>. Unlike XP, it <span class="warn">does not mandate technical practices</span>.</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Product owner</span>Identifies features; keeps the team focused on the product. Usually the product manager. Decides if the sprint goal was met.</div>
+      <div class="box fb"><span class="t">ScrumMaster</span>A <b>coach</b> on using Scrum, not a conventional project manager (though often does PM work in practice).</div>
+      <div class="box fb"><span class="t">Development team</span>A small, <b>self-organising</b> team of <b>5–8</b> people.</div>
+    </div>
+    <div class="box"><span class="t">Key terms</span>
+      <b>Product backlog</b>: to-do list (bugs, features, improvements) · <b>Sprint</b>: 2–4 week period that builds an increment · <b>Scrum</b>: the daily team meeting · <b>Potentially shippable increment</b>: sprint output good enough to deploy · <b>Velocity</b>: how much work a team can do in one sprint</div>
+    <div class="flow"><div class="box">Review product backlog</div><span class="arrow">→</span><div class="box">Select items</div><span class="arrow">→</span><div class="box">Plan sprint → sprint backlog</div><span class="arrow">→</span><div class="box">Develop + test (daily scrums)</div><span class="arrow">→</span><div class="box">Review sprint</div><span class="arrow">→</span><div class="box fg">Shippable increment</div></div>
+    <div class="row">
+      <div class="box fy"><span class="t">3 key Scrum practices</span><ul><li>Product backlog</li><li>Timeboxed sprints</li><li>Self-organising teams</li></ul></div>
+      <div class="box fg"><span class="t">Top-5 benefits</span><ul><li>Product broken into understandable chunks</li><li>Unstable requirements don't hold up progress</li><li>Better team communication: everyone sees everything</li><li>On-time increments and customer feedback</li><li>Trust between customers and developers</li></ul></div>
+    </div>
+  </div>
+  <h3 class="dq">Dump 2: test yourself</h3>
+  <div class="dqs">
+  <div class="pq"><div class="q">3. <span class="lec">L2</span> State the four values of the agile manifesto and the five agile principles. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Values</b> (left over right): individuals + interactions over processes + tools · working software over comprehensive documentation · customer collaboration over contract negotiation · responding to change over following a plan.<br><b>Principles</b>: involve the customer · embrace change · develop + deliver incrementally · maintain simplicity · focus on people, not things. <i>(I Eat Delicious Simple Pies)</i></div></details></div>
+  <div class="pq"><div class="q">4. <span class="lec">L2</span> Explain Scrum's three roles, and the terms sprint, product backlog, velocity and potentially shippable increment. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Product owner</b>: identifies features, keeps the team focused on the product, usually the product manager. <b>ScrumMaster</b>: a coach on using Scrum, not a conventional project manager. <b>Development team</b>: small, self-organising, 5–8 people.<br><b>Sprint</b>: a 2–4 week timeboxed period that builds an increment. <b>Product backlog</b>: the prioritised to-do list (features, bugs, improvements). <b>Velocity</b>: how much work the team can do in one sprint. <b>Potentially shippable increment</b>: sprint output good enough to deploy.</div></details></div>
+  <div class="pq"><div class="q">5. <span class="lec">L2</span> Explain four of the most widely adopted XP practices. <span class="src" title="a slide table or figure + textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Incremental planning / user stories</b>: no grand plan; requirements written as stories · <b>Small releases</b>: minimal useful set first, then frequent releases · <b>Test-driven development</b>: write automated tests before the code · <b>Continuous integration</b>: integrate as soon as a task is done; all tests must pass · <b>Refactoring</b>: keep improving structure, readability and efficiency. (XP: Kent Beck, 1998.)</div></details></div>
+  <div class="pq"><div class="q">16. <span class="lec">L2</span> Why does test-driven development help programmers understand the requirements? What are its difficulties? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Writing the test first forces you to pin down exactly what the code must do: the test is a precise, checkable statement of the requirement, and the automated tests then catch regressions on every change. Difficulties: some code (e.g. user interfaces) is hard to test automatically, the tests may be incomplete, and it takes discipline and time.</div></details></div>
+  <div class="pq"><div class="q">17. <span class="lec">L2</span> Why should every sprint produce a potentially shippable increment? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">It gives <b>demonstrable progress</b>; the product owner and customers can give feedback on something real; any sprint's output could be released; and the "done" checklist (reviewed → unit tested → integrated → integration tested → accepted) means problems surface within one sprint, not at the end.</div></details></div>
+  </div>
+  <span class="tag">DUMP 3 OF 6</span>
+  <h2 id="dump3">Dump 3 · From users to features</h2>
+  
+  <h3>3.1 The big chain</h3>
+  <div class="dboard">
+    <p class="sub">3 factors that drive product design: <b>unmet needs</b>, <b>dissatisfaction with existing products</b>, <b>new technology</b>.</p>
+    <div class="flow">
+      <div class="box fp center"><span class="t">Personas</span>imagined users</div><span class="arrow">→ inspire</span>
+      <div class="box fy center"><span class="t">Scenarios</span>stories of use</div><span class="arrow">→ inspire</span>
+      <div class="box fb center"><span class="t">User stories</span>one want or need</div><span class="arrow">→ define</span>
+      <div class="box fg center"><span class="t">Features</span>fragments of functionality</div>
+    </div>
+    <p class="sub">User understanding methods: interviews, surveys, ethnography, task analysis. <b>Informal user analysis</b> is cheap and very valuable.</p>
+  </div>
+  <h3>3.2 Feature</h3>
+  <div class="dboard">
+    <p>A <b>fragment of functionality</b> (print, new document…). The <b>feature list</b> is the starting point for design.</p>
+    <div class="flow"><div class="box fb"><span class="t">Feature name</span></div><div class="box"><span class="t">Input</span>from the user and other sources</div><div class="box"><span class="t">Activation</span>how the user triggers it</div><div class="box"><span class="t">Action</span>how the input is processed</div><div class="box"><span class="t">Output</span>to the user and the system</div></div>
+    <p class="sub"><i>e.g. "New Group": input = group name; activation = menu or shortcut; action = create a container; output = empty container plus an updated list.</i></p>
+    <div class="box fy"><span class="t">Good features are…</span>
+      <ul><li><b>Independent</b>: they don't depend on other features or the order of activation</li><li><b>Coherent</b>: one item of functionality, no side-effects</li><li><b>Relevant</b>: they reflect how users really work, nothing obscure</li></ul></div>
+    <div class="sticky">Good features are <b>I.C.R.</b>: "I Can Relate"</div>
+  </div>
+  <h3>3.3 Personas</h3>
+  <div class="dboard">
+    <p><b>"Imagined users"</b>: a short character portrait of a type of user.</p>
+    <div class="row">
+      <div class="box fy"><span class="t">4 aspects</span><ul><li><b>Personalisation</b>: name and personal circumstances (an individual, not a role)</li><li><b>Job-related</b>: what the job involves</li><li><b>Education</b>: background and technical skill</li><li><b>Relevance</b>: why they would use the product</li></ul></div>
+      <div class="box fg"><span class="t">Benefits</span><ul><li>Help the team <b>empathise</b> and "step into the user's shoes"</li><li>Check you aren't adding <b>unneeded features</b></li><li>Avoid unwarranted assumptions and <b>over-complicated products</b></li></ul></div>
+    </div>
+    <p><b>Proto-personas</b>: built from <b>limited user information</b>, often as a team exercise. Less accurate, but better than nothing.</p>
+  </div>
+  <h3>3.4 Scenarios</h3>
+  <div class="dboard">
+    <p>A <b>narrative</b> of how a user (or group) might use the system. Two paragraphs to a page. <span class="warn">Not a specification</span>: scenarios lack detail and may be incomplete.</p>
+    <div class="box fy"><span class="t">5 elements</span>
+      <ol><li>Brief statement of the <b>overall objective</b></li><li>The <b>personas</b> involved</li><li><b>What is involved</b> in doing the activity</li><li><b>Problems</b> the existing system can't address</li><li>One <b>possible way</b> to tackle the problem</li></ol></div>
+    <ul><li>Write them from the <b>user's perspective</b>, based on personas</li><li>Keep them general, without implementation detail</li><li>Cover <b>all user roles</b></li><li><b>Users are bad at writing scenarios</b>: theirs are too detailed and based on current work. Write one yourself and ask users what's wrong.</li></ul>
+  </div>
+  <h3>3.5 User stories</h3>
+  <div class="dboard">
+    <p>Finer-grained than scenarios: <b>one thing</b> a user wants.</p>
+    <div class="box fb big center">As a &lt;role&gt;, I &lt;want | need&gt; to &lt;do something&gt; so that &lt;reason&gt;</div>
+    <p class="sub"><i>As a teacher, I want to log in from home using my Google credentials so that I don't have to remember another password.</i></p>
+    <ul><li>Used for <b>planning</b>: the Scrum product backlog is often a set of stories</li><li>A story should fit in <b>one sprint</b></li><li><b>Epic</b>: a story too big for one sprint; break it down (e.g. the "backup and restore everything" story)</li></ul>
+    <div class="box fg"><span class="t">Why still use scenarios?</span><ul><li>They <b>read more naturally</b></li><li>Real users don't talk in the stylised story format</li><li>They give <b>more context</b></li></ul></div>
+  </div>
+  <h3 class="dq">Dump 3: test yourself</h3>
+  <div class="dqs">
+  <div class="pq"><div class="q">6. <span class="lec">L3</span> Define persona, scenario, user story and feature, and show how they relate. <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Persona</b>: an imagined user, a short character portrait. <b>Scenario</b>: a narrative of how a user might use the system. <b>User story</b>: one want or need, "As a &lt;role&gt;, I want to &lt;do something&gt; so that &lt;reason&gt;". <b>Feature</b>: a fragment of functionality.<br>Personas <b>inspire</b> scenarios → scenarios <b>inspire</b> stories → stories <b>define</b> features.</div></details></div>
+  <div class="pq"><div class="q">7. <span class="lec">L3</span> Describe a feature using the input–activation–action–output template. What makes a good feature? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Name</b> · <b>Input</b> (from the user and other sources) · <b>Activation</b> (how the user triggers it) · <b>Action</b> (how the input is processed) · <b>Output</b> (to the user and system).<br>e.g. New Group: input = a group name · activation = menu or shortcut · action = create a container · output = an empty container + updated list.<br>Good features are <b>I.C.R.</b>: independent, coherent, relevant.</div></details></div>
+  <div class="pq"><div class="q">34. <span class="lec">L3</span> State the four aspects of a persona, and two benefits of personas. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Personalisation · job-related · education · relevance. Benefits: empathy (step into the user's shoes) · avoids unneeded features, false assumptions and over-complicated products.</div></details></div>
+  <div class="pq"><div class="q">35. <span class="lec">L3</span> State the five elements of a scenario. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Overall objective · personas involved · what's involved in the activity · problems the existing system can't address · one possible way to tackle the problem.</div></details></div>
+  <div class="pq"><div class="q">36. <span class="lec">L3</span> What is an epic? Why still use scenarios when you have stories?</div><details><summary></summary><div class="a">An epic is a story too big for one sprint, so it's broken into smaller stories. Scenarios read more naturally, real users don't talk in story format, and they give more context.</div></details></div>
+  </div>
+  <span class="tag">DUMP 4 OF 6</span>
+  <h2 id="dump4">Dump 4 · Architecture core</h2>
+  
+  <h3>4.1 Definition + why it matters</h3>
+  <div class="dboard">
+    <div class="box fy"><span class="t">IEEE definition</span>"The <b>fundamental organization</b> of a software system embodied in its <b>components</b>, their <b>relationships</b> to each other and to the <b>environment</b>, and the <b>principles</b> guiding its design and evolution."</div>
+    <p><b>Component</b>: an element that implements a coherent set of functionality; a collection of services accessed through an <b>API</b>. Design the <b>interface</b> first and leave the implementation for later.</p>
+    <p>Architecture influences the <b>non-functional</b> qualities. Minimising <b>complexity</b> is a key goal.</p>
+    <div class="box fb"><span class="t">7 non-functional quality attributes</span>
+      <b>R</b>esponsiveness · <b>R</b>eliability · <b>A</b>vailability · <b>S</b>ecurity · <b>U</b>sability · <b>M</b>aintainability · <b>R</b>esilience</div>
+    <div class="sticky">"<b>RRASUMR</b>": "<b>R</b>eal <b>R</b>ats <b>A</b>te <b>S</b>ome <b>U</b>nder<b>M</b>y <b>R</b>oof"</div>
+  </div>
+  <h3>4.2 Examples from the slides</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fp"><span class="t">Centralised vs distributed security</span>Centralised: all assets in one place. It is easier to protect and faster to access, but <b>one breach loses everything</b>. Distributed security is slower and costs more, but a breach loses only part.</div>
+      <div class="box fb"><span class="t">Shared DB vs multiple DBs</span><b>Shared DB</b>: changing it for C1 forces changes to C2. <b>Multiple DBs</b>: components are independent, but slower and costlier, and they need a <b>reconciliation component (C3)</b> to keep the data consistent.</div>
+    </div>
+  </div>
+  <h3>4.3 What influences architecture + trade-offs</h3>
+  <div class="dboard">
+    <div class="box fy"><span class="t">5 issues that influence architectural decisions</span>
+      <ul><li><b>Non-functional characteristics</b>: some conflict, so optimise the most important</li><li><b>Product lifetime</b>: a long life needs an <b>evolvable</b> architecture</li><li><b>Software reuse</b>: saves time, but constrains your design</li><li><b>Number of users</b>: must scale up and down quickly</li><li><b>Software compatibility</b>: may limit choices such as the database</li></ul></div>
+    <div class="row">
+      <div class="box"><span class="t">Maintainability ⇄ performance</span>Fine-grained components are easy to change, but communication between them makes the system slower.</div>
+      <div class="box"><span class="t">Security ⇄ usability</span>Layers (IP auth → app auth → feature auth → encryption) protect the asset, but users get irritated and look for work-arounds. So: not too many layers, no unnecessary security, add helper components.</div>
+      <div class="box"><span class="t">Availability ⇄ time-to-market</span>Uptime comes from <b>redundant components</b> plus <b>sensors</b> (detect failure) and <b>switches</b> (switch over), which add time, cost and complexity.</div>
+    </div>
+    <div class="box fb"><span class="t">3 architectural design questions</span><ol><li>How should the system be <b>organised into components</b>?</li><li>How should components be <b>distributed and communicate</b>?</li><li>What <b>technologies</b> should be used, and what should be <b>reused</b>?</li></ol></div>
+  </div>
+  <h3 class="dq">Dump 4: test yourself</h3>
+  <div class="dqs">
+  <div class="pq"><div class="q">8. <span class="lec">L4</span> Give the IEEE definition of software architecture, and list the quality attributes architecture affects. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">"The <b>fundamental organization</b> of a software system embodied in its <b>components</b>, their <b>relationships</b> to each other and to the <b>environment</b>, and the <b>principles</b> guiding its design and evolution."<br>Responsiveness · Reliability · Availability · Security · Usability · Maintainability · Resilience. <i>(Real Rats Ate Some Under My Roof)</i></div></details></div>
+  <div class="pq"><div class="q">9. <span class="lec">L4</span> Explain three architectural trade-offs. Include centralised vs distributed security. <span class="src" title="textbook-exercise style + an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Maintainability ⇄ performance</b>: fine-grained components are easy to change, but communication between them slows the system. <b>Security ⇄ usability</b>: each extra layer (IP auth → app auth → feature auth → encryption) protects more but irritates users into work-arounds. <b>Availability ⇄ time-to-market</b>: redundant components, sensors and switches raise uptime but add time, cost and complexity.<br><b>Centralised security</b>: easier to protect, faster to access, but one breach loses everything; <b>distributed</b> is slower and costlier, but a breach loses only part.</div></details></div>
+  <div class="pq"><div class="q">20. <span class="lec">L4</span> Why is it important to minimise complexity in a software architecture? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Complex systems are harder to understand and change, more likely to contain bugs and security holes, and cost more to maintain. Complexity comes from the <b>number and nature of relationships</b> between components, so localise relationships and reduce shared dependencies (prefer local data).</div></details></div>
+  <div class="pq"><div class="q">38. <span class="lec">L4</span> State five issues that influence architectural decisions. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Non-functional characteristics · product lifetime · software reuse · number of users · software compatibility.</div></details></div>
+  </div>
+  <span class="tag">DUMP 5 OF 6</span>
+  <h2 id="dump5">Dump 5 · Second-tier lists</h2>
+  <p class="sub">Backlog, sprints, teams, feature creep, organising and distributing components.</p>
+  <h3>2.5 Product backlog</h3>
+  <div class="dboard">
+    <p>Items are called <b>PBIs</b> (product backlog items): features, user requests, development activities, engineering improvements. The list is always <b>prioritised</b>.</p>
+    <div class="flow"><div class="box fp"><span class="t">Ready for consideration</span>tentative idea</div><span class="arrow">→</span><div class="box fy"><span class="t">Ready for refinement</span>agreed, but needs detail</div><span class="arrow">→</span><div class="box fg"><span class="t">Ready for implementation</span>can be estimated and built</div></div>
+    <div class="row">
+      <div class="box"><span class="t">4 backlog activities</span><ul><li><b>Refinement</b>: break PBIs into more detail</li><li><b>Estimation</b>: of the work required</li><li><b>Creation</b>: add new items</li><li><b>Prioritisation</b>: reorder</li></ul></div>
+      <div class="box"><span class="t">2 estimation metrics</span><ul><li><b>Effort required</b>: person-hours or person-days (not calendar time)</li><li><b>Story points</b>: relative, arbitrary units compared against a baseline task</li></ul></div>
+    </div>
+  </div>
+  <h3>2.6 Sprints</h3>
+  <div class="dboard">
+    <p><b>Timeboxed</b>: development stops at the end date whether the work is finished or not. Unfinished items go back to the product backlog.</p>
+    <div class="row">
+      <div class="box fg"><span class="t">3 timeboxing benefits</span><ul><li><b>Demonstrable progress</b>: a tangible output every sprint</li><li><b>Problem discovery</b>: rework is limited to one sprint</li><li><b>Work planning</b>: the team learns how much it can do</li></ul></div>
+      <div class="box fy"><span class="t">3 sprint activities</span><ul><li><b>Planning</b>: agree a goal, pick items, create the sprint backlog (≤ 1 day)</li><li><b>Execution</b>: build, with daily scrums</li><li><b>Reviewing</b>: was the goal met? plus a process review</li></ul></div>
+      <div class="box fb"><span class="t">3 types of sprint goal</span><ul><li><b>Functional</b>: e.g. implement user roles</li><li><b>Support</b>: e.g. usage analytics</li><li><b>Performance and reliability</b>: e.g. login &lt; 10 s with 2,000 users</li></ul></div>
+    </div>
+    <div class="box"><span class="t">Daily scrum</span>A short, often <b>stand-up</b> meeting at the start of the day: progress since yesterday, problems, plans for today. The sprint backlog is reviewed.</div>
+    <div class="box"><span class="t">2 practices to always use in a sprint</span><b>Test automation</b> and <b>continuous integration</b>.</div>
+    <div class="box fp"><span class="t">Code completeness checklist ("done")</span>Reviewed → Unit tested → Integrated → Integration tested → Accepted</div>
+  </div>
+  <h3>2.7 Teams</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fg"><span class="t">A self-organising team…</span><ul><li>coordinates work by discussion and consensus</li><li>makes its own decisions on schedule and deliverables</li><li>limits engineers' external interactions</li></ul></div>
+      <div class="box fy"><span class="t">Why 5–8 people?</span>Large enough to be diverse, small enough to communicate informally and agree priorities.</div>
+    </div>
+    <div class="box"><span class="t">Two wrong assumptions behind daily scrums</span><ul><li>That everyone is <b>full-time in a shared workspace</b></li><li>That everyone can <b>attend a morning meeting</b></li></ul></div>
+    <div class="box"><span class="t">External interactions</span>Only the <b>ScrumMaster</b> (team-focused) and the <b>Product Owner</b> (product-focused) deal with outsiders, so developers can work without distraction.</div>
+  </div>
+  <h3>3.6 Designing the feature set</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">4 kinds of knowledge</span><ul><li><b>User</b> (from scenarios and stories)</li><li><b>Product</b> (existing products)</li><li><b>Domain</b> (the work area)</li><li><b>Technology</b> (new tech)</li></ul></div>
+      <div class="box fb"><span class="t">3 trade-offs</span><ul><li><b>Simplicity ⇄ functionality</b></li><li><b>Familiarity ⇄ novelty</b></li><li><b>Automation ⇄ control</b></li></ul></div>
+    </div>
+    <div class="box fp"><span class="t">Feature creep</span>New features added on request without checking whether they're useful, which makes the product hard to use. <b>3 causes:</b>
+      <ol><li>PMs are reluctant to say "no"</li><li>Developers try to match competitors</li><li>Supporting both novice and expert users</li></ol>
+      <b>4 questions to avoid it:</b> Can an existing feature be extended? Is it general or very specific? Does it add anything new? Will most users use it?</div>
+    <p><b>Feature derivation</b>: highlight phrases in the vision or scenarios, especially <b>active verbs</b> (use, choose, share).</p>
+    <p class="sub">User research alone rarely brings <b>innovation</b>. Think creatively beyond what users do now.</p>
+  </div>
+  <h3>4.4 Organising components</h3>
+  <div class="dboard">
+    <p><b>Abstraction</b>: focus on the essentials. <b>Decomposition</b>: split large components into finer-grained ones. Layered models are used to show this.</p>
+    <div class="row">
+      <div class="box fp"><span class="t">Avoid complexity</span><ul><li><b>Localise relationships</b>: keep related components in the same module</li><li><b>Reduce shared dependencies</b>: prefer local data</li></ul>Component relationships: is-part-of · uses · is-located-with · shares-data-with</div>
+      <div class="box fg"><span class="t">3 design guidelines</span><ul><li><b>Separation of concerns</b>: each component focuses on one concern</li><li><b>Implement once</b>: avoid duplicated functionality</li><li><b>Stable interfaces</b>: coherent and slow to change</li></ul></div>
+    </div>
+    <p>In a layered architecture, layer X should only call the APIs of layer X−1.</p>
+    <div class="box fy"><span class="t">Cross-cutting concerns</span>Systemic concerns that affect <b>every layer</b>: <b>security, performance, reliability</b>. This is why adding security after design is hard. Security should be <b>distributed across layers</b>, not a single component.</div>
+  </div>
+  <h3>4.5 Generic layered web architecture</h3>
+  <div class="dboard">
+    <div class="layers">
+      <div class="box fb">Browser-based or mobile UI <span class="sub">(HTML forms, JS validation)</span></div>
+      <div class="box fy">Authentication + UI management <span class="sub">(login, page generation)</span></div>
+      <div class="box fg">Application-specific functionality</div>
+      <div class="box fp">Basic shared services</div>
+      <div class="box">Transaction + database management</div>
+    </div>
+    <div class="box"><span class="t">iLearn: 5 design principles → service-oriented</span>Replaceability · Extensibility · Age-appropriate · Programmability · Minimum work.
+      <br><b>Service integration levels:</b> <b>Full</b> (services talk through APIs) · <b>Partial</b> (share components and DBs, but don't talk to each other) · <b>Independent</b> (share nothing; replaceable).</div>
+  </div>
+  <h3>4.6 Distribution architecture</h3>
+  <div class="dboard">
+    <p>Defines the <b>servers</b> and which components run on each.</p>
+    <div class="row">
+      <div class="box fb"><span class="t">Client-server</span>The UI is on the user's device; functionality is split between client and server(s). Clients send <b>requests</b>, a <b>load balancer</b> shares them out, servers send <b>responses</b>.</div>
+      <div class="box fy"><span class="t">MVC pattern</span><b>Model</b> (data, on the server) · <b>View</b> (display) · <b>Controller</b> (handles user input)</div>
+    </div>
+    <p>Communication uses <b>HTTP</b> (GET, POST + URL). It's text-only, so data is sent as <b>XML</b> (tagged markup) or <b>JSON</b> (simpler, based on JavaScript objects).</p>
+    <div class="row">
+      <div class="box"><span class="t">Multi-tier</span>Clients → <b>web server</b> → <b>application server</b> → <b>database server</b>. Suits business systems on local servers.</div>
+      <div class="box fg"><span class="t">Service-oriented (SOA)</span><b>Stateless</b> services, so they can be replicated and moved between servers. Easier to <b>scale</b> and <b>resilient</b>. Best for the cloud.</div>
+    </div>
+    <div class="box"><span class="t">3 issues in choosing</span><b>Data type and updates</b> (structured, shared → one DB) · <b>Change frequency</b> (frequently changed → separate services) · <b>Execution platform</b> (cloud → SOA; local → multi-tier)</div>
+  </div>
+  <h3 class="dq">Dump 5: test yourself</h3>
+  <div class="dqs">
+  <div class="pq"><div class="q">18. <span class="lec">L2</span> Why can daily scrums be a problem for some teams?</div><details><summary></summary><div class="a">They assume everyone works <b>full-time in a shared workspace</b> and can <b>attend a morning meeting</b>. Part-time, remote or flexible-hours team members can't.</div></details></div>
+  <div class="pq"><div class="q">19. <span class="lec">L3</span> What is feature creep, why is it a problem, and how do you avoid it? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">New features added on request without checking whether they're useful, so the product becomes hard to use. Causes: PMs reluctant to say no · developers matching competitors · supporting both novice and expert users. Avoid it by asking: can an existing feature be extended? is it general or very specific? does it add anything new? will most users use it?</div></details></div>
+  <div class="pq"><div class="q">21. <span class="lec">L4</span> How does a layered architecture help you identify cross-cutting concerns? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Each layer has one job (separation of concerns), so anything that shows up in <b>every</b> layer stands out: <b>security, performance, reliability</b>. These can't live in one component; they must be designed into each layer. That's why adding security after the design is hard.</div></details></div>
+  <div class="pq"><div class="q">22. <span class="lec">L4</span> Why would a multi-tier client–server architecture not suit iLearn? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">iLearn's principles (replaceability, extensibility, age-appropriate, programmability, minimum work) need parts that can be swapped, added and configured independently. Multi-tier ties functionality into a few large tiers on local servers. A <b>service-oriented</b> architecture lets services be replaced and scaled independently, and suits the cloud.</div></details></div>
+  <div class="pq"><div class="q">30. <span class="lec">L2</span> State the three states of a backlog item and the four backlog activities. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Ready for consideration → ready for refinement → ready for implementation. Activities: refinement, estimation, creation, prioritisation.</div></details></div>
+  <div class="pq"><div class="q">31. <span class="lec">L2</span> What are story points? What is the other estimation metric?</div><details><summary></summary><div class="a">Arbitrary, relative units of effort, estimated by comparing a PBI with an agreed baseline task. The other metric is effort in person-hours or person-days (not calendar time).</div></details></div>
+  <div class="pq"><div class="q">32. <span class="lec">L2</span> State three benefits of timeboxed sprints, and the three sprint activities. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Benefits: demonstrable progress · problem discovery · work planning. Activities: planning (≤ 1 day) · execution (with daily scrums) · reviewing.</div></details></div>
+  <div class="pq"><div class="q">33. <span class="lec">L2</span> What is a self-organising team, and why 5–8 people?</div><details><summary></summary><div class="a">It coordinates by discussion and consensus, decides its own schedule and deliverables, and limits external interactions (only the ScrumMaster and product owner deal with outsiders). 5–8 is diverse enough, yet small enough to talk informally and agree priorities.</div></details></div>
+  <div class="pq"><div class="q">37. <span class="lec">L3</span> State the three feature trade-offs and the four kinds of knowledge for feature design. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Simplicity ⇄ functionality · familiarity ⇄ novelty · automation ⇄ control. Knowledge: user, product, domain, technology.</div></details></div>
+  <div class="pq"><div class="q">39. <span class="lec">L4</span> State the three architectural design guidelines and the three design questions. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Separation of concerns · implement once · stable interfaces. Questions: how to organise into components? how to distribute and communicate? which technologies, and what to reuse?</div></details></div>
+  <div class="pq"><div class="q">40. <span class="lec">L4</span> Draw the generic layered architecture for a web application. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Top to bottom: browser/mobile UI → authentication + UI management → application-specific functionality → basic shared services → transaction + database management.</div></details></div>
+  <div class="pq"><div class="q">41. <span class="lec">L4</span> Differentiate multi-tier client–server from service-oriented architecture. <span class="src" title="an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Multi-tier: clients → web server → application server → database server; suits local business systems. SOA: stateless services that can be replicated and moved; easy to scale, resilient; best for the cloud.</div></details></div>
+  </div>
+  <span class="tag">DUMP 6 OF 6</span>
+  <h2 id="dump6">Dump 6 · The rest</h2>
+  
+  <h3>1.2 Three execution models</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy"><span class="t">Stand-alone</span>Runs <b>entirely on the customer's computer</b>.</div>
+      <div class="box fb"><span class="t">Hybrid</span><b>Part on the customer's computer</b>, part on the developer's servers.</div>
+      <div class="box fg"><span class="t">Software service (SaaS)</span><b>All features on the developer's servers</b>; accessed through a browser or app.</div>
+    </div>
+  </div>
+  <h3>1.4 Product manager (PM)</h3>
+  <div class="dboard">
+    <p>The PM takes overall responsibility for the product. They are the <b>interface between the business, the customers and the dev team</b>, from conception to withdrawal, and they look <b>outward to customers</b>.</p>
+    <div class="row">
+      <div class="box fp oval"><span class="t">3 concerns</span>Business needs · Technology constraints · Customer experience</div>
+    </div>
+    <div class="box"><span class="t">7 technical interactions</span>
+      <ol><li><b>Product vision management</b>: no "vision drift"</li><li><b>Product roadmap</b>: plan for development, release and marketing</li><li><b>User stories and scenarios</b></li><li><b>Product backlog</b>: the prioritised to-do list</li><li><b>Acceptance testing</b>: does the release meet the roadmap goals?</li><li><b>Customer testing</b>: real customers give feedback</li><li><b>User interface design</b>: act as a surrogate user</li></ol></div>
+  </div>
+  <h3>1.5 Prototyping</h3>
+  <div class="dboard">
+    <p>Build an early version to test ideas and convince funders. It should be <b>the first thing you do</b>, and you should plan to <span class="warn">throw it away</span> and re-implement it with security and reliability.</p>
+    <div class="flow"><div class="box fy"><span class="t">① Feasibility demo</span>Do the ideas work? Show funders.</div><span class="arrow">→</span><div class="box fg"><span class="t">② Customer demo</span>Extend it with customer-specific features (after user studies).</div></div>
+  </div>
+  <h3>4.7 Technology choices</h3>
+  <div class="dboard">
+    <div class="box fy"><span class="t">5 choices</span><b>Database</b> · <b>Platform</b> · <b>Server</b> · <b>Open source</b> · <b>Development tools</b></div>
+    <div class="row">
+      <div class="box"><span class="t">Database</span><b>Relational / SQL</b> (MySQL): structured tables, transactions, predictable data. <b>NoSQL</b> (MongoDB): flexible and hierarchical, better for big-data analysis.</div>
+      <div class="box"><span class="t">Mobile platform issues</span><ul><li>Intermittent connectivity</li><li>Processor power</li><li>Power management (battery)</li><li>On-screen keyboard</li></ul></div>
+      <div class="box"><span class="t">Server</span>Cloud for consumer products. For business, it depends: some firms prefer in-house for security.</div>
+      <div class="box"><span class="t">Open source</span><b>+</b> cheaper, faster to market · <b>−</b> constrained by it, no control over its evolution, licence issues</div>
+    </div>
+  </div>
+  <h3>5.1 The cloud</h3>
+  <div class="dboard">
+    <p>A very large number of <b>remote servers rented</b> from their owners. They are <b>virtual</b> (implemented in software) and can be started or stopped as demand changes.</p>
+    <div class="row">
+      <div class="box fy"><span class="t">Scaleability</span>Maintain performance <b>as load increases</b></div>
+      <div class="box fg"><span class="t">Elasticity</span>Scale <b>up and down</b> with demand</div>
+      <div class="box fb"><span class="t">Resilience</span>Keep service going <b>when a server fails</b></div>
+    </div>
+    <div class="box"><span class="t">4 benefits for development</span><b>Cost</b> (no hardware capital) · <b>Startup time</b> (servers in minutes) · <b>Server choice</b> (upgrade or add for testing) · <b>Distributed development</b> (same environment everywhere)</div>
+  </div>
+  <h3>5.3 Docker</h3>
+  <div class="dboard">
+    <p><b>Docker</b> is the open-source standard for container management.</p>
+    <div class="box"><span class="t">6 elements</span>
+      <ul><li><b>Docker daemon</b>: process on the host that sets up, starts, stops and monitors containers</li><li><b>Docker client</b>: used by developers to define and control containers</li><li><b>Dockerfile</b>: setup commands that define an image</li><li><b>Image</b>: directories with the software and data installed; runnable</li><li><b>Docker hub</b>: registry of images</li><li><b>Container</b>: an executing image</li></ul></div>
+    <p>Images are <b>layered</b> (a base layer plus your changes), so an update only ships the changed layer.</p>
+    <div class="box fg"><span class="t">5 benefits of containers</span>
+      <ul><li>Solve <b>software dependency</b> problems</li><li><b>Portability</b> across clouds</li><li>Efficient way to implement <b>services</b> (SOA)</li><li>Simplify <b>DevOps</b></li><li>Fast to deploy and replicate</li></ul></div>
+  </div>
+  <h3>5.7 Architectural decisions for the cloud</h3>
+  <div class="dboard">
+    <div class="row">
+      <div class="box fy center"><span class="t">Database organisation</span>multi-tenant or multi-instance?</div>
+      <div class="box fg center"><span class="t">Scaleability + resilience</span>requirements?</div>
+      <div class="box fb center"><span class="t">Software structure</span>monolithic or service-oriented?</div>
+      <div class="box fp center"><span class="t">Cloud platform</span>which one?</div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="t">Scaling</span><b>Scale-out</b> (add servers, the normal cloud approach) vs <b>scale-up</b> (a more powerful server).</div>
+      <div class="box"><span class="t">Resilience = redundancy</span><b>Active system + standby system</b> in different locations, a <b>mirrored database</b>, and a <b>system monitor</b> that switches over automatically.</div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="t">Platform: technical issues</span>Expected load · Resilience · Supported cloud services · Privacy and data protection</div>
+      <div class="box"><span class="t">Platform: business issues</span>Target customers · Cost · Portability and migration · Service-level agreements · Developer experience</div>
+    </div>
+  </div>
+  <h3 class="dq">Dump 6: test yourself</h3>
+  <div class="dqs">
+  <div class="pq"><div class="q">13. <span class="lec">L1</span> Why should you build a prototype before you start developing a new product? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">To check the ideas actually work (feasibility) · to show funders and managers the product is worth backing · to demonstrate features to customers and get early feedback · to refine your own ideas and see how the final product should be structured. It's cheap, and you throw it away and rebuild properly with security and reliability.</div></details></div>
+  <div class="pq"><div class="q">14. <span class="lec">L1</span> Why must a product manager be a generalist rather than just a technical specialist? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">The PM balances three concerns: <b>business needs</b>, <b>technology constraints</b> and <b>customer experience</b>. They manage the vision and roadmap (business), discuss technical issues with developers, and act as a surrogate user in UI design and customer testing. A technical specialist alone couldn't cover the business and customer sides.</div></details></div>
+  <div class="pq"><div class="q">15. <span class="lec">L1</span> Give three differences between a software product and a software product line. <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">① A product is <b>one generic system</b>; a product line is a <b>family</b> of related products sharing a common core. ② Every customer gets the <b>same</b> product; each product-line version is <b>adapted to a specific customer</b>. ③ The developer alone decides a product's features; <b>customer requirements shape</b> each product-line adaptation.</div></details></div>
+  <div class="pq"><div class="q">23. <span class="lec">L5</span> Why should companies developing software products use cloud servers for development? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a"><b>Cost</b>: no hardware capital · <b>Startup time</b>: servers in minutes · <b>Server choice</b>: upgrade or add servers for testing · <b>Distributed development</b>: everyone works in the same environment.</div></details></div>
+  <div class="pq"><div class="q">24. <span class="lec">L5</span> Why is it fast and simple to deploy a replica of a container on a new server? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">The image already holds the software and all its dependencies; containers share the host OS, so there's no OS to boot (MB in size, seconds to start); you pull the image from a registry such as Docker hub and run it; and layered images mean an update ships only the changed layer.</div></details></div>
+  <div class="pq"><div class="q">25. <span class="lec">L5</span> When might you decide NOT to deliver your software as a service? <span class="src" title="textbook-exercise style"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6"/><path d="M4 5.2c2.6-1 5.4-1 8 .6c2.6-1.6 5.4-1.6 8-.4v13.4c-2.6-1.1-5.4-1-8 .6c-2.6-1.6-5.4-1.7-8-.5zM12 5.8v13.6" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">When customers face <b>privacy regulation</b> (e.g. EU rules on where data is stored), have <b>poor network connections</b>, have <b>security concerns</b> about data held off-site, need <b>control over when updates</b> happen, fear <b>lock-in</b>, or need heavy <b>data exchange</b> with their own systems.</div></details></div>
+  <div class="pq"><div class="q">26. <span class="lec">L1</span> State the three software execution models. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Stand-alone (all on the customer's computer) · Hybrid (part local, part on the vendor's servers) · Software as a service (all on the vendor's servers, by browser or app).</div></details></div>
+  <div class="pq"><div class="q">27. <span class="lec">L1</span> State four sources of information for a product vision. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Domain experience · Product experience · Customer experience · Prototyping and playing around.</div></details></div>
+  <div class="pq"><div class="q">28. <span class="lec">L1</span> List the product manager's technical interactions. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Product vision management · Roadmap development · User stories + scenarios · Product backlog management · Acceptance testing · Customer testing · User interface design.</div></details></div>
+  <div class="pq"><div class="q">29. <span class="lec">L1</span> Explain two-stage prototyping.</div><details><summary></summary><div class="a">① Feasibility demonstration: show the ideas work, convince funders. ② Customer demonstration: extend it with customer-specific features after user studies.</div></details></div>
+  <div class="pq"><div class="q">42. <span class="lec">L4</span> Compare relational and NoSQL databases. State four mobile platform issues. <span class="src" title="an A-vs-B comparison"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z"/><path d="M12 3.6v16.6M7.8 20.4h8.5M4.2 7.2l15.6-.6M4.4 7.3L2 13.2h4.9zM19.7 6.7l-2.6 6.2h5z" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Relational (MySQL): structured tables, transactions, predictable data. NoSQL (MongoDB): flexible, hierarchical, good for big-data analysis. Mobile: intermittent connectivity · processor power · power management · on-screen keyboard.</div></details></div>
+  <div class="pq"><div class="q">43. <span class="lec">L5</span> Differentiate scaleability, elasticity and resilience.</div><details><summary></summary><div class="a">Scaleability: keep performance as load rises. Elasticity: scale up and down with demand. Resilience: keep the service going when a server fails.</div></details></div>
+  <div class="pq"><div class="q">44. <span class="lec">L5</span> Explain the six elements of Docker. <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Daemon (manages containers on the host) · client (developers define and control containers) · Dockerfile (setup commands defining an image) · image (runnable software + data) · Docker hub (registry) · container (an executing image).</div></details></div>
+  <div class="pq"><div class="q">45. <span class="lec">L5</span> State the four architectural decisions for cloud software. How is resilience achieved? <span class="src" title="a slide table or figure"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3"/><path d="M3.5 20.3h17.2M6 19.8v-6.1M10.2 19.9V8.4M14.4 19.8v-8.9M18.6 20V5.3" transform="translate(.4 -.3)" opacity=".4"/></svg></span></div><details><summary></summary><div class="a">Database organisation · scaleability + resilience · software structure (monolithic or service-oriented) · cloud platform. Resilience = redundancy: active + standby systems in different places, a mirrored DB, and a monitor that switches over.</div></details></div>
+  </div>
+  <p class="sub">Short on time? Dumps 1 to 4 cover every Tier 1 question. The morning before: memory tricks, then Tier 1 again, cold.</p>
 </main>
 
 <script>
@@ -994,8 +1424,7 @@ B("p11",[
   N("q3","r:q2:55","t:q1",150,"box w center","Software"),
   N("ql",780,"t:pl",660,"plain",`<ul><li>the <b>same company</b> decides the features + builds them</li><li>the developer controls timescale + changes</li><li><b>rapid delivery</b> is essential to capture the market</li></ul>`),
   N("pl2",40,"b:pl,ql:24",440,"box y",`<span class="t">Software product line</span>products sharing a <b>common core</b>, each with customer-specific adaptations`),
-  N("pf","r:pl2:30","t:pl2",440,"box y",`<span class="t">Platform</span>a product others <b>build new apps on</b> (e.g. Facebook apps)`),
-  N("no","r:pf:30","t:pl2",440,"box w",`<span class="t">Also no external customer</span>student projects · research software · internal tools`)
+  N("pf","r:pl2:30","t:pl2",440,"box y",`<span class="t">Platform</span>a product others <b>build new apps on</b> (e.g. Facebook apps)`)
 ],[E("p1","p2","",{bend:0}),E("p2","p3","",{bend:0}),E("q1","q2","",{bend:0}),E("q2","q3","",{bend:0})]);
 
 B("p12",[
@@ -1052,7 +1481,7 @@ B("p15",[
 B("p21",[
   N("pd",40,20,600,"box p",`<span class="t">Plan-driven</span>for large, long-life systems (aircraft control) · detailed plans, specs + models · <b>heavy overheads + documentation</b> → slow delivery`),
   N("vs","r:pd:20","m:pd",60,"plain center",`<span class="ex" style="font-size:26px">vs</span>`),
-  N("ag","r:vs:20","t:pd",700,"box g",`<span class="t">Agile (1990s)</span><b>software, not documentation</b> · develop in <b>increments</b> · cut bureaucracy · there is <b>no "best" agile method</b>`),
+  N("ag","r:vs:20","t:pd",700,"box g",`<span class="t">Agile</span><b>software, not documentation</b> · develop in <b>increments</b> · cut bureaucracy · there is <b>no "best" agile method</b>`),
   N("mh",40,"b:pd,ag:40",1380,"plain",hd("Agile manifesto: we value the LEFT over the right")+` <small>(the right still has value)</small>`),
   ...[["individuals + interactions","processes + tools"],["working software","comprehensive documentation"],["customer collaboration","contract negotiation"],["responding to change","following a plan"]].flatMap(([l,r],i)=>[
     N("l"+i,40,i?`b:l${i-1}:14`:"b:mh:10",520,"box g big",`${hiSvg("tick")} ${l}`),N("r"+i,"r:l"+i+":140","t:l"+i+":8",420,"box w",`<s>${r}</s>`)])
@@ -1179,9 +1608,9 @@ B("p33",[
   N("bn","l:a1","b:a3,a4:24",900,"box g",`<span class="t">Benefits</span>the team <b>empathises</b> + "steps into the user's shoes" · checks you aren't adding <b>unneeded features</b> · avoids unwarranted assumptions + <b>over-complicated products</b>`),
   N("pp",40,"b:pc,bn:24",1380,"box w",`<b>Proto-personas</b>: built from <b>limited user information</b>, often as a team exercise · less accurate, but better than nothing`)
 ],[],(rc,svg,R)=>{const r=R.pc;box(rc,svg,r.x+10,r.y+10,400,200,"var(--card)",150);stick(rc,svg,r.x+80,r.y+170);
-  T(svg,r.x+150,r.y+60,"Jack",{size:22,weight:700,anchor:"start"});T(svg,r.x+150,r.y+88,"primary teacher",{size:16,anchor:"start"});
+  T(svg,r.x+150,r.y+60,"a name",{size:22,weight:700,anchor:"start"});T(svg,r.x+150,r.y+88,"+ a job",{size:16,anchor:"start"});
   T(svg,r.x+150,r.y+124,"\"imagined user\":",{size:15,color:"var(--soft)",anchor:"start"});T(svg,r.x+150,r.y+146,"a short character portrait",{size:15,color:"var(--soft)",anchor:"start"});
-  T(svg,r.x+150,r.y+180,"also Emma, Elena…",{size:14,color:"var(--soft)",anchor:"start"});arrow(rc,svg,[r.x+414,r.y+60],[R.a1.x-8,R.a1.y+30],{color:"blue"})});
+  arrow(rc,svg,[r.x+414,r.y+60],[R.a1.x-8,R.a1.y+30],{color:"blue"})});
 
 B("p34",[
   N("pg",40,20,300,"plain",gap(290)),
@@ -1231,13 +1660,13 @@ B("p41",[
   [0,1,2].forEach(i=>{add(svg,rc.line(r.x+340,r.y+45+i*30,r.x+390,r.y+45+i*30,{stroke:"var(--ink)",strokeWidth:2}));add(svg,rc.circle(r.x+398,r.y+45+i*30,16,{stroke:"var(--ink)",strokeWidth:2,fill:"var(--y)",fillStyle:"solid"}))});T(svg,r.x+410,r.y+30,"API",{size:15,weight:700,color:"var(--red)",anchor:"start"})});
 
 B("p42",[
-  N("rh",40,20,680,"plain",hd("Centralised security (Rogue One)")),
+  N("rh",40,20,680,"plain",hd("Centralised vs distributed security")),
   N("rc",40,"b:rh:8",680,"plain",gap(210)),
-  N("rt",40,"b:rc:4",680,"box p",`the Empire kept <b>all its plans in one place</b>: easier to protect + faster to access, but <b>one breach loses everything</b> · <b>distributed</b>: slower + costs more, but a breach loses only part`),
+  N("rt",40,"b:rc:4",680,"box p",`centralised: <b>all assets in one place</b>: easier to protect + faster to access, but <b>one breach loses everything</b> · <b>distributed</b>: slower + costs more, but a breach loses only part`),
   N("dh","r:rh:60","t:rh",680,"plain",hd("Shared DB vs multiple DBs")),
   N("dp","l:dh","b:dh:8",680,"plain",gap(210)),
   N("dt","l:dh","t:rt",680,"box b",`<b>Shared</b>: changing it for C1 forces changes to C2 · <b>Multiple</b>: components independent, but slower + costlier, and need a <b>reconciliation component (C3)</b> to keep data consistent`)
-],[],(rc,svg,R)=>{const r=R.rc;box(rc,svg,r.x+30,r.y+20,180,110,"var(--y)",180);hic(svg,"lock",r.x+72,r.y+64,20);T(svg,r.x+130,r.y+70,"ALL plans",{size:16,weight:700});T(svg,r.x+120,r.y+155,"centralised",{size:15,color:"var(--soft)"});
+],[],(rc,svg,R)=>{const r=R.rc;box(rc,svg,r.x+30,r.y+20,180,110,"var(--y)",180);hic(svg,"lock",r.x+72,r.y+64,20);T(svg,r.x+130,r.y+70,"ALL assets",{size:16,weight:700});T(svg,r.x+120,r.y+155,"centralised",{size:15,color:"var(--soft)"});
   add(svg,rc.line(r.x+60,r.y+40,r.x+180,r.y+110,{stroke:"var(--red)",strokeWidth:3}));T(svg,r.x+230,r.y+80,"→ one breach = all lost",{size:15,color:"var(--red)",anchor:"start"});
   [0,1,2].forEach(i=>{box(rc,svg,r.x+470+i*70,r.y+40,56,70,"var(--g)",183+i);hic(svg,"lock",r.x+498+i*70,r.y+75,24)});T(svg,r.x+575,r.y+155,"distributed",{size:15,color:"var(--soft)"});
   const p=R.dp,x=p.x,y=p.y,cbox=(cx,cy,t,f,sd)=>{box(rc,svg,cx,cy,90,40,f||"var(--b)",sd);T(svg,cx+45,cy+26,t,{size:16,weight:700})},ln=(a,b)=>add(svg,rc.line(a[0],a[1],b[0],b[1],{stroke:"var(--ink)",strokeWidth:2,roughness:0.6}));
@@ -1342,7 +1771,7 @@ B("p52",[
 ],[]);
 
 B("p53",[
-  N("df",40,20,1380,"plain",`containers came from <b>Google (~2007)</b>, mainstream <b>~2015</b> · <b>Docker</b> = the open-source standard for container management`),
+  N("df",40,20,1380,"plain",`<b>Docker</b> = the open-source standard for container management`),
   N("cl",40,"b:df:30",230,"box w",`<b>Docker client</b><br><small>developers define + control containers</small>`),
   N("dm","r:cl:80","t:cl",260,"box b",`<b>Docker daemon</b><br><small>process on the host: sets up, starts, stops + monitors containers</small>`),
   N("co","r:dm:100","t:cl",260,"box g",`<b>Container</b><br><small>an executing image</small>`),
@@ -1413,7 +1842,7 @@ function boot(){const r=window.rough||null;
 </script>
 
 <script>
-(function(){const b=document.getElementById("styleSw"),d=document.getElementById("mDia"),x=document.getElementById("mDet");
+(function(){const sw=document.getElementById("styleSw"),M={dia:document.getElementById("mDia"),det:document.getElementById("mDet"),dump:document.getElementById("mDump")},btns=[...sw.querySelectorAll("button")];
   function draw(){BOARDS.forEach(bd=>{const el=document.getElementById(bd.id);if(el&&el.offsetParent!==null&&!el.querySelector("svg"))try{render(bd,window.rough||null)}catch(e){console.error(bd.id,e)}})}
   /* keep the reader on the same section: headings carry keys ("5.2", "§5"; data-sync can list several) */
   const REF=110;
@@ -1425,9 +1854,11 @@ function boot(){const r=window.rough||null;
     if(i<0&&p.k[0]!=="§"){const lec=p.k.split(".")[0];let best=-1;hs.forEach((h,j)=>keys(h).forEach(k=>{if(k.split(".")[0]===lec&&k[0]!=="§"&&num(k)<=num(p.k)&&(best<0||num(k)>=num(keys(hs[best]).find(q=>q.split(".")[0]===lec)||"0")))best=j}));i=best;f=0}
     if(i<0){const sec="§"+p.k.replace("§","").split(".")[0];i=hs.findIndex(h=>keys(h).includes(sec));f=0}
     if(i<0){window.scrollTo(0,0);return}const[t,e]=span(mn,hs,i);window.scrollTo(0,window.scrollY+t+f*(e-t)-REF)}
-  function set(m,after){const dia=m!=="det";d.hidden=!dia;x.hidden=dia;b.textContent=dia?"Switch to detailed notes":"Switch to diagram notes";b.setAttribute("aria-pressed",String(!dia));try{localStorage.setItem("noteStyle",dia?"dia":"det")}catch(e){}requestAnimationFrame(()=>{draw();if(after)after()})}
+  function cur(){return Object.keys(M).find(k=>!M[k].hidden)||"dia"}
+  function set(m){if(!M[m])m="dia";for(const k in M)M[k].hidden=k!==m;btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));try{localStorage.setItem("noteStyle",m)}catch(e){}}
   let m="dia";try{m=localStorage.getItem("noteStyle")||"dia"}catch(e){}
-  set(m);b.addEventListener("click",()=>{const p=where(d.hidden?x:d);set(d.hidden?"dia":"det");draw();go(d.hidden?x:d,p)});
+  set(m);requestAnimationFrame(draw);
+  btns.forEach(b=>b.addEventListener("click",()=>{const to=b.dataset.m,from=cur();if(to===from)return;const p=where(M[from]);set(to);draw();go(M[to],p)}));
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(draw));
 })();
 </script>
