@@ -8,10 +8,10 @@
   "title": "XcroTrust launch videos",
   "kind": "client",
   "shape": "16:9",
-  "n": 6,
-  "dur": 125.3,
-  "mb": 62.2,
-  "mtime": 1796594213,
+  "n": 7,
+  "dur": 157.8,
+  "mb": 76.9,
+  "mtime": 1796595267,
   "caption": "",
   "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-launch-videos.zip",
   "items": [
@@ -84,6 +84,20 @@
     "mb": 12.3,
     "mtime": 1796507234,
     "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-business-api-16x9_1080p30.mp4"
+   },
+   {
+    "slug": "xcrotrust-api-v3-16x9-1080p30",
+    "file": "xcrotrust-api-v3-16x9_1080p30.mp4",
+    "title": "Business / API video v2 (problem first)",
+    "kind": "client",
+    "img": false,
+    "shape": "16:9",
+    "w": 1920,
+    "h": 1080,
+    "dur": 32.5,
+    "mb": 14.7,
+    "mtime": 1796595267,
+    "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-api-v3-16x9_1080p30.mp4"
    },
    {
     "slug": "xcrotrust-app-walkthrough-16x9-1080p30",
