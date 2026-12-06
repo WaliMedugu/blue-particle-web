@@ -1,33 +1,5 @@
 [
  {
-  "slug": "gojek-meet-gojek-recreation-16x9-1080p30",
-  "file": "gojek-meet-gojek-recreation-16x9_1080p30.mp4",
-  "title": "Gojek Meet Gojek Recreation",
-  "kind": "client",
-  "img": false,
-  "shape": "16:9",
-  "w": 1920,
-  "h": 1080,
-  "dur": 14.4,
-  "mb": 12.7,
-  "mtime": 1796574599,
-  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/gojek-meet-gojek-recreation-16x9_1080p30.mp4"
- },
- {
-  "slug": "bps-search-tiktok-profile-1080p60-bps",
-  "file": "bps-search-tiktok-profile_1080p60_bps.mp4",
-  "title": "Search Tiktok Profile",
-  "kind": "ad",
-  "img": false,
-  "shape": "1:1",
-  "w": 1080,
-  "h": 1080,
-  "dur": 15.3,
-  "mb": 5.6,
-  "mtime": 1796513782,
-  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/bps-search-tiktok-profile_1080p60_bps.mp4"
- },
- {
   "type": "folder",
   "slug": "xcrotrust-launch-videos",
   "file": "xcrotrust-launch-videos.zip",
@@ -36,10 +8,10 @@
   "title": "XcroTrust launch videos",
   "kind": "client",
   "shape": "16:9",
-  "n": 4,
-  "dur": 63.6,
-  "mb": 29.8,
-  "mtime": 1796507234,
+  "n": 5,
+  "dur": 94.2,
+  "mb": 42.6,
+  "mtime": 1796590505,
   "caption": "",
   "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-launch-videos.zip",
   "items": [
@@ -72,6 +44,20 @@
     "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-seller-16x9_1080p30.mp4"
    },
    {
+    "slug": "xcrotrust-seller-v2-16x9-1080p30",
+    "file": "xcrotrust-seller-v2-16x9_1080p30.mp4",
+    "title": "Seller video v2 (problem first)",
+    "kind": "client",
+    "img": false,
+    "shape": "16:9",
+    "w": 1920,
+    "h": 1080,
+    "dur": 30.6,
+    "mb": 12.8,
+    "mtime": 1796590505,
+    "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-seller-v2-16x9_1080p30.mp4"
+   },
+   {
     "slug": "xcrotrust-business-api-16x9-1080p30",
     "file": "xcrotrust-business-api-16x9_1080p30.mp4",
     "title": "Business / API video",
@@ -102,6 +88,34 @@
   ],
   "tiktok": null,
   "tiktok_caption": ""
+ },
+ {
+  "slug": "gojek-meet-gojek-recreation-16x9-1080p30",
+  "file": "gojek-meet-gojek-recreation-16x9_1080p30.mp4",
+  "title": "Gojek Meet Gojek Recreation",
+  "kind": "client",
+  "img": false,
+  "shape": "16:9",
+  "w": 1920,
+  "h": 1080,
+  "dur": 14.4,
+  "mb": 12.7,
+  "mtime": 1796574599,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/gojek-meet-gojek-recreation-16x9_1080p30.mp4"
+ },
+ {
+  "slug": "bps-search-tiktok-profile-1080p60-bps",
+  "file": "bps-search-tiktok-profile_1080p60_bps.mp4",
+  "title": "Search Tiktok Profile",
+  "kind": "ad",
+  "img": false,
+  "shape": "1:1",
+  "w": 1080,
+  "h": 1080,
+  "dur": 15.3,
+  "mb": 5.6,
+  "mtime": 1796513782,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/bps-search-tiktok-profile_1080p60_bps.mp4"
  },
  {
   "type": "folder",
