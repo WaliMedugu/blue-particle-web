@@ -8,10 +8,10 @@
   "title": "XcroTrust launch videos",
   "kind": "client",
   "shape": "16:9",
-  "n": 5,
-  "dur": 94.2,
-  "mb": 42.6,
-  "mtime": 1796590505,
+  "n": 6,
+  "dur": 125.3,
+  "mb": 62.2,
+  "mtime": 1796594213,
   "caption": "",
   "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-launch-videos.zip",
   "items": [
@@ -28,6 +28,20 @@
     "mb": 5.9,
     "mtime": 1796507234,
     "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-buyer-16x9_1080p30.mp4"
+   },
+   {
+    "slug": "xcrotrust-buyer-v2-16x9-1080p30",
+    "file": "xcrotrust-buyer-v2-16x9_1080p30.mp4",
+    "title": "Buyer video v2 (problem first)",
+    "kind": "client",
+    "img": false,
+    "shape": "16:9",
+    "w": 1920,
+    "h": 1080,
+    "dur": 31.1,
+    "mb": 19.6,
+    "mtime": 1796594213,
+    "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-buyer-v2-16x9_1080p30.mp4"
    },
    {
     "slug": "xcrotrust-seller-16x9-1080p30",
