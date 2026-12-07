@@ -1,5 +1,19 @@
 [
  {
+  "slug": "xcrotrust-app-v3-16x9-1080p30",
+  "file": "xcrotrust-app-v3-16x9_1080p30.mp4",
+  "title": "Xcrotrust App V3",
+  "kind": "client",
+  "img": false,
+  "shape": "16:9",
+  "w": 1920,
+  "h": 1080,
+  "dur": 38.0,
+  "mb": 20.4,
+  "mtime": 1796631747,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-app-v3-16x9_1080p30.mp4"
+ },
+ {
   "slug": "xcrotrust-app-v2-16x9-1080p30",
   "file": "xcrotrust-app-v2-16x9_1080p30.mp4",
   "title": "Xcrotrust App V2",
