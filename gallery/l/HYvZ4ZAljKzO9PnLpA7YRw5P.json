@@ -1,33 +1,5 @@
 [
  {
-  "slug": "xcrotrust-app-v3-16x9-1080p30",
-  "file": "xcrotrust-app-v3-16x9_1080p30.mp4",
-  "title": "Xcrotrust App V3",
-  "kind": "client",
-  "img": false,
-  "shape": "16:9",
-  "w": 1920,
-  "h": 1080,
-  "dur": 38.0,
-  "mb": 20.4,
-  "mtime": 1796631747,
-  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-app-v3-16x9_1080p30.mp4"
- },
- {
-  "slug": "xcrotrust-app-v2-16x9-1080p30",
-  "file": "xcrotrust-app-v2-16x9_1080p30.mp4",
-  "title": "Xcrotrust App V2",
-  "kind": "client",
-  "img": false,
-  "shape": "16:9",
-  "w": 1920,
-  "h": 1080,
-  "dur": 30.0,
-  "mb": 22.6,
-  "mtime": 1796595691,
-  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-app-v2-16x9_1080p30.mp4"
- },
- {
   "type": "folder",
   "slug": "xcrotrust-launch-videos",
   "file": "xcrotrust-launch-videos.zip",
@@ -36,10 +8,10 @@
   "title": "XcroTrust launch videos",
   "kind": "client",
   "shape": "16:9",
-  "n": 7,
-  "dur": 157.8,
-  "mb": 76.9,
-  "mtime": 1796595267,
+  "n": 9,
+  "dur": 220.0,
+  "mb": 114.1,
+  "mtime": 1796724470,
   "caption": "",
   "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-launch-videos.zip",
   "items": [
@@ -70,6 +42,34 @@
     "mb": 19.6,
     "mtime": 1796594213,
     "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-buyer-v2-16x9_1080p30.mp4"
+   },
+   {
+    "slug": "xcrotrust-buyer-v3-16x9-1080p30",
+    "file": "xcrotrust-buyer-v3-16x9_1080p30.mp4",
+    "title": "Buyer video (\u20a650K)",
+    "kind": "client",
+    "img": false,
+    "shape": "16:9",
+    "w": 1920,
+    "h": 1080,
+    "dur": 31.1,
+    "mb": 19.6,
+    "mtime": 1796724470,
+    "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-buyer-v3-16x9_1080p30.mp4"
+   },
+   {
+    "slug": "xcrotrust-buyer-v3-9x16-1080p30",
+    "file": "xcrotrust-buyer-v3-9x16_1080p30.mp4",
+    "title": "Buyer video, portrait",
+    "kind": "client",
+    "img": false,
+    "shape": "9:16",
+    "w": 1080,
+    "h": 1920,
+    "dur": 31.1,
+    "mb": 17.6,
+    "mtime": 1796724470,
+    "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-buyer-v3-9x16_1080p30.mp4"
    },
    {
     "slug": "xcrotrust-seller-16x9-1080p30",
@@ -144,6 +144,34 @@
   ],
   "tiktok": null,
   "tiktok_caption": ""
+ },
+ {
+  "slug": "xcrotrust-app-v3-16x9-1080p30",
+  "file": "xcrotrust-app-v3-16x9_1080p30.mp4",
+  "title": "Xcrotrust App V3",
+  "kind": "client",
+  "img": false,
+  "shape": "16:9",
+  "w": 1920,
+  "h": 1080,
+  "dur": 38.0,
+  "mb": 20.4,
+  "mtime": 1796631747,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-app-v3-16x9_1080p30.mp4"
+ },
+ {
+  "slug": "xcrotrust-app-v2-16x9-1080p30",
+  "file": "xcrotrust-app-v2-16x9_1080p30.mp4",
+  "title": "Xcrotrust App V2",
+  "kind": "client",
+  "img": false,
+  "shape": "16:9",
+  "w": 1920,
+  "h": 1080,
+  "dur": 30.0,
+  "mb": 22.6,
+  "mtime": 1796595691,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/xcrotrust-app-v2-16x9_1080p30.mp4"
  },
  {
   "slug": "gojek-meet-gojek-recreation-16x9-1080p30",
