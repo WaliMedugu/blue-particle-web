@@ -1,5 +1,19 @@
 [
  {
+  "slug": "spotify-wrapped-ng-9x16-1080p60-bps",
+  "file": "spotify-wrapped-ng-9x16_1080p60_bps.mp4",
+  "title": "Spotify Wrapped Ng",
+  "kind": "ad",
+  "img": false,
+  "shape": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "dur": 16.1,
+  "mb": 34.2,
+  "mtime": 1796763405,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/spotify-wrapped-ng-9x16_1080p60_bps.mp4"
+ },
+ {
   "type": "folder",
   "slug": "xcrotrust-launch-videos",
   "file": "xcrotrust-launch-videos.zip",
