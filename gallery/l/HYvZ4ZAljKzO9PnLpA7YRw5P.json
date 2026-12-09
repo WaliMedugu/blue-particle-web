@@ -1,5 +1,19 @@
 [
  {
+  "slug": "protaxi-drill-move-9x16-1080p60-bps",
+  "file": "protaxi-drill-move-9x16_1080p60_bps.mp4",
+  "title": "Protaxi Drill Move",
+  "kind": "ad",
+  "img": false,
+  "shape": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "dur": 16.1,
+  "mb": 8.4,
+  "mtime": 1796797639,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/protaxi-drill-move-9x16_1080p60_bps.mp4"
+ },
+ {
   "slug": "spotify-wrapped-ng-episode-1080p60-bps",
   "file": "spotify-wrapped-ng-episode_1080p60_bps.mp4",
   "title": "Spotify Wrapped Ng Episode",
