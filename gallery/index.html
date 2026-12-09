@@ -98,6 +98,7 @@ body.solo .brand{pointer-events:none}
 .cap{border:1px solid var(--line);background:#fff}
 .cap-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 12px;border-bottom:1px solid var(--line-soft)}
 .cap-h button{height:36px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;text-transform:uppercase;cursor:pointer}
+.pcap pre{max-height:5.9em;overflow:auto;color:var(--ink);font-size:14px}
 .cap pre{margin:0;padding:12px;white-space:pre-wrap;font-family:var(--sans);font-size:15px;line-height:1.45;user-select:text;-webkit-user-select:text}
 </style>
 </head>
@@ -163,6 +164,8 @@ body.solo .brand{pointer-events:none}
           <span id="plDlText">Download</span></a>
         <button class="btn" id="plShare" type="button">Share</button>
       </div>
+      <div class="cap pcap" id="plTt" hidden><div class="cap-h"><span class="mono">TikTok caption</span><button type="button" id="plTtCopy">Copy</button></div><pre id="plTtText"></pre></div>
+      <div class="cap pcap" id="plCap" hidden><div class="cap-h"><span class="mono">Instagram caption</span><button type="button" id="plCapCopy">Copy</button></div><pre id="plCapText"></pre></div>
       <div class="nav2"><button id="plPrev" type="button">← Previous</button><button id="plNext" type="button">Next →</button></div>
     </div>
   </div>
@@ -248,6 +251,8 @@ body.solo .brand{pointer-events:none}
     $("plDl").href = v.download || `media/${v.slug}.${v.img ? "jpg" : "mp4"}`;
     $("plDl").setAttribute("download", v.file);
     $("plDlText").textContent = v.download ? `Download full quality · ${v.mb} MB` : "Download (preview)";
+    [["plTt", v.tiktok_caption], ["plCap", v.caption]].forEach(([id, t]) => {
+      $(id).hidden = !t; $(id + "Text").textContent = t || ""; $(id === "plTt" ? "plTtCopy" : "plCapCopy").textContent = "Copy"; });
     if (!pl.open) pl.showModal();
     history.replaceState(null, "", `#${v.slug}`);
     if (!v.img) vid.play().catch(() => {});
@@ -306,6 +311,12 @@ body.solo .brand{pointer-events:none}
     const url = `${location.origin}${location.pathname}#${folder.slug}`;
     try { if (navigator.share) await navigator.share({title: folder.title, url}); else { await navigator.clipboard.writeText(url); $("fdShare").textContent = "Link copied"; setTimeout(() => $("fdShare").textContent = "Share folder", 1500); } } catch {}
   };
+  [["plTtCopy", "plTtText"], ["plCapCopy", "plCapText"]].forEach(([b, pre]) => $(b).onclick = async () => {
+    const t = $(pre).textContent; if (!t) return;
+    try { await navigator.clipboard.writeText(t); }
+    catch { const r = document.createRange(); r.selectNodeContents($(pre)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); }
+    $(b).textContent = "Copied"; setTimeout(() => $(b).textContent = "Copy", 1600);
+  });
   $("plClose").onclick = close;
   pl.addEventListener("cancel", e => { e.preventDefault(); close(); });
   $("plPrev").onclick = () => open(ctx, (cur - 1 + ctx.length) % ctx.length);
