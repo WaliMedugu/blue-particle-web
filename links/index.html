@@ -102,23 +102,24 @@
     font: 500 14px/1 var(--mono); color: var(--soft); margin-bottom: 12px;
   }
   .tt-h svg { width: 14px; height: 14px; }
-  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  /* phones: a 2x2 grid; wider screens: one row of four */
+  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+  @media (min-width: 540px) { .tt ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .tt a {
-    display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0;
-    padding: 12px 8px 11px; border-radius: 16px; text-align: center;
-    background: var(--card); border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0;
+    padding: 10px 6px 9px; border-radius: 16px; text-align: center;
     text-decoration: none; color: var(--ink);
-    transition: border-color .2s, transform .25s var(--ease);
+    transition: background .2s, transform .25s var(--ease);
   }
-  .tt a:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .tt a:hover { background: var(--card); transform: translateY(-2px); }
   .tt a:active { transform: scale(.96); }
   .tt img {
-    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    flex: none; width: 56px; height: 56px; border-radius: 50%;
     border: 1px solid var(--line); display: block;
     box-shadow: 0 8px 18px -14px rgba(40,40,40,.6);
   }
   .tt .nm { display: block; min-width: 0; width: 100%; }
-  .tt span { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  .tt span { display: block; font-size: 14px; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
   .tt em { display: block; font: 400 13px/1.3 var(--sans); font-style: normal; color: var(--soft); white-space: nowrap; overflow: hidden; margin-top: 1px; }
 
   /* ---------- links ---------- */
@@ -270,10 +271,10 @@
   <section class="tt rise" style="--i:3" aria-label="Our TikTok pages">
     <p class="tt-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a7.5 7.5 0 0 1-4.1-1.3v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9Z"/></svg>On TikTok</p>
     <ul>
-      <li><a href="https://www.tiktok.com/@blueparticlestudios" target="_blank" rel="noopener" aria-label="Studio on TikTok"><img src="img/studios.webp" alt="" width="48" height="48"><span class="nm"><span>Studio</span><em>@blueparticlestudios</em></span></a></li>
-      <li><a href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener" aria-label="Motion on TikTok"><img src="img/motion.webp" alt="" width="48" height="48"><span class="nm"><span>Motion</span><em>@blueparticle_motion</em></span></a></li>
-      <li><a href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener" aria-label="Brands on TikTok"><img src="img/brands.webp" alt="" width="48" height="48"><span class="nm"><span>Brands</span><em>@blueparticle_brands</em></span></a></li>
-      <li><a href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener" aria-label="Property on TikTok"><img src="img/property.webp" alt="" width="48" height="48"><span class="nm"><span>Property</span><em>@blueparticle_property</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticlestudios" target="_blank" rel="noopener" aria-label="Studio on TikTok"><img src="img/studios.webp" alt="" width="56" height="56"><span class="nm"><span>Studio</span><em>@blueparticlestudios</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener" aria-label="Motion on TikTok"><img src="img/motion.webp" alt="" width="56" height="56"><span class="nm"><span>Motion</span><em>@blueparticle_motion</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener" aria-label="Brands on TikTok"><img src="img/brands.webp" alt="" width="56" height="56"><span class="nm"><span>Brands</span><em>@blueparticle_brands</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener" aria-label="Property on TikTok"><img src="img/property.webp" alt="" width="56" height="56"><span class="nm"><span>Property</span><em>@blueparticle_property</em></span></a></li>
     </ul>
   </section>
 
