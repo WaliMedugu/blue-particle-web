@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blue Particle Studios | Links</title>
+<meta name="description" content="Motion design, brand identity and websites for startups and brands. Our work, our pages and how to start a project.">
+<meta name="theme-color" content="#f2f1ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blue Particle Studios">
+<meta property="og:url" content="https://blueparticlestudios.com/links/">
+<meta property="og:title" content="Blue Particle Studios | Links">
+<meta property="og:description" content="Motion design, brand identity and websites for startups and brands.">
+<meta property="og:image" content="https://blueparticlestudios.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://blueparticlestudios.com/links/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f1ec;
+    --card: #fbfaf6;
+    --ink: #282828;
+    --soft: #5d5d58;
+    --line: #d9d7ce;
+    --blue: #2342ff;
+    --sans: "Inter Tight", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+  }
+  /* drafting-table grid, like the mark: faint hairlines, fades out toward the bottom */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center top;
+    opacity: .55;
+    -webkit-mask-image: linear-gradient(#000, transparent 70%);
+            mask-image: linear-gradient(#000, transparent 70%);
+    pointer-events: none;
+  }
+  main {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    padding: 56px 20px 40px;
+  }
+
+  /* ---------- top bar ---------- */
+  .share {
+    position: absolute; top: 16px; right: 20px;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card);
+    display: grid; place-items: center; cursor: pointer; color: var(--ink);
+    transition: border-color .2s, transform .2s;
+  }
+  .share:hover { border-color: var(--ink); }
+  .share:active { transform: scale(.94); }
+  .share svg { width: 18px; height: 18px; }
+
+  /* ---------- profile ---------- */
+  .who { text-align: center; }
+  .mark {
+    width: 96px; height: 96px; margin: 0 auto 18px;
+    border-radius: 24px; background: var(--card);
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    box-shadow: 0 1px 0 #fff inset, 0 10px 30px -18px rgba(40,40,40,.45);
+  }
+  .mark svg { width: 56px; height: 56px; color: var(--ink); }
+  .mark circle { transform-origin: 12px 12px; animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(.9); } }
+  h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .handle { font: 500 14px/1 var(--mono); color: var(--soft); margin-top: 8px; }
+  .tag { margin: 14px auto 0; max-width: 34ch; color: var(--soft); font-size: 16px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 16px; padding: 7px 12px;
+    border: 1px solid var(--line); border-radius: 99px; background: var(--card);
+    font: 500 14px/1 var(--sans);
+  }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #1fae5b; box-shadow: 0 0 0 3px #1fae5b22; }
+
+  /* ---------- socials ---------- */
+  .socials { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+  .socials a {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--ink);
+    transition: color .2s, transform .2s;
+  }
+  .socials a:hover { color: var(--blue); transform: translateY(-2px); }
+  .socials svg { width: 22px; height: 22px; }
+
+  /* ---------- links ---------- */
+  .links { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 12px; }
+  .sec { font: 500 14px/1 var(--mono); color: var(--soft); margin: 18px 4px 2px; }
+  .lk {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    min-height: 64px; padding: 10px 52px 10px 12px;
+    background: var(--card); color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 16px;
+    transition: border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+  }
+  .lk:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(40,40,40,.5); }
+  .lk:active { transform: translateY(0) scale(.985); }
+  .lk:focus-visible, .share:focus-visible, .socials a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .ico {
+    flex: none; width: 42px; height: 42px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+  }
+  .ico svg { width: 20px; height: 20px; }
+  .ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .txt { min-width: 0; }
+  .txt b { display: block; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .txt small { display: block; color: var(--soft); font-size: 14px; margin-top: 2px; }
+  .lk .go {
+    position: absolute; right: 18px; top: 50%;
+    width: 18px; height: 18px; translate: 0 -50%;
+    color: var(--soft); transition: translate .25s, color .2s;
+  }
+  .lk:hover .go { translate: 3px -50%; color: var(--ink); }
+
+  /* featured: work reel */
+  .feat { display: block; padding: 0; overflow: hidden; }
+  .feat .reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); aspect-ratio: 3 / 1.25; }
+  .feat .reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .feat:hover .reel img { transform: scale(1.04); }
+  .feat .row { display: flex; align-items: center; gap: 14px; padding: 14px 52px 14px 16px; }
+  .feat .go { top: auto; bottom: 22px; translate: 0 0; }
+  .feat:hover .go { translate: 3px 0; }
+
+  /* primary CTA */
+  .cta { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .cta:hover { border-color: var(--blue); box-shadow: 0 14px 28px -16px rgba(35,66,255,.7); }
+  .cta .ico { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff; }
+  .cta .txt small, .cta .go { color: rgba(255,255,255,.8); }
+  .cta:hover .go { color: #fff; }
+
+  .foot { text-align: center; margin-top: 40px; }
+  .foot a {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 500 14px/1 var(--mono); color: var(--soft); text-decoration: none;
+    padding: 10px 14px; border-radius: 99px;
+  }
+  .foot a:hover { color: var(--ink); background: var(--card); }
+  .foot svg { width: 16px; height: 16px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; translate: -50% 20px;
+    background: var(--ink); color: var(--paper);
+    padding: 12px 18px; border-radius: 99px; font-size: 15px;
+    opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s;
+  }
+  .toast.on { opacity: 1; translate: -50% 0; }
+
+  /* entrance: each row rises in, one after the other */
+  .rise { opacity: 0; transform: translateY(10px); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    .mark circle { animation: none; }
+    .lk, .feat .reel img { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button class="share" id="share" type="button" aria-label="Share this page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+  </button>
+
+  <header class="who">
+    <div class="mark rise" style="--i:0">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19" stroke="currentColor" stroke-width=".6" opacity=".45"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>
+    </div>
+    <h1 class="rise" style="--i:1">Blue Particle Studios</h1>
+    <p class="handle rise" style="--i:1">@blueparticlestudios</p>
+    <p class="tag rise" style="--i:2">Motion design, brand identity and websites for startups and brands.</p>
+    <span class="status rise" style="--i:2"><i></i>Taking new projects</span>
+    <nav class="socials rise" style="--i:3" aria-label="Social">
+      <a href="https://www.tiktok.com/@blueparticle_motion" aria-label="TikTok" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a7.5 7.5 0 0 1-4.1-1.3v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/blue.particle.studios" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="mailto:blueparticlestudios@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <ul class="links">
+    <li class="rise" style="--i:4">
+      <a class="lk cta" href="mailto:blueparticlestudios@gmail.com?subject=New%20project&amp;body=Hi%20Blue%20Particle%2C%0A%0AWhat%20we%20need%3A%20%0ABudget%3A%20%0ADeadline%3A%20%0A">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg></span>
+        <span class="txt"><b>Start a project</b><small>Tell us what you need, we reply within a day</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+
+    <li class="rise" style="--i:5">
+      <a class="lk feat" href="/motion/work/">
+        <span class="reel" aria-hidden="true">
+          <img src="/motion/media/openai-flower.jpg" alt="" loading="eager">
+          <img src="/motion/media/arguuu-the-stairs.jpg" alt="" loading="eager">
+          <img src="/motion/media/glovo-yellow-fever.jpg" alt="" loading="eager">
+        </span>
+        <span class="row">
+          <span class="txt"><b>Watch our work</b><small>Launch films, ads and edits</small></span>
+        </span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+
+    <li class="rise" style="--i:6">
+      <a class="lk" href="/web-design/">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 8.5h18"/><circle cx="6" cy="6.3" r=".6" fill="currentColor"/><circle cx="8.2" cy="6.3" r=".6" fill="currentColor"/></svg></span>
+        <span class="txt"><b>Websites we built</b><small>Live sites for real clients</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+
+    <li class="sec rise" style="--i:7">Follow the studio</li>
+
+    <li class="rise" style="--i:8">
+      <a class="lk" href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/></svg></span>
+        <span class="txt"><b>Motion</b><small>TikTok · launch videos and ads</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+    <li class="rise" style="--i:9">
+      <a class="lk" href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.5 0-.9-.7-1.3-.7-2.1 0-.9.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3Z"/><circle cx="7.6" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7.3" r="1.1" fill="currentColor"/><circle cx="15" cy="7.6" r="1.1" fill="#2342ff" stroke="none"/></svg></span>
+        <span class="txt"><b>Brands</b><small>TikTok · logos and brand kits</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+    <li class="rise" style="--i:10">
+      <a class="lk" href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span>
+        <span class="txt"><b>Property</b><small>TikTok · 3D flyarounds for homes</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+    <li class="rise" style="--i:11">
+      <a class="lk" href="https://www.instagram.com/blue.particle.studios" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><b>Instagram</b><small>@blue.particle.studios</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <footer class="foot rise" style="--i:12">
+    <a href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>
+      blueparticlestudios.com
+    </a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+<script>
+  // Share: the phone's share sheet where there is one, otherwise copy the link.
+  document.getElementById("share").addEventListener("click", async () => {
+    const url = "https://blueparticlestudios.com/links/";
+    if (navigator.share) {
+      try { await navigator.share({ title: "Blue Particle Studios", url }); } catch (e) {}
+      return;
+    }
+    try { await navigator.clipboard.writeText(url); } catch (e) {}
+    const t = document.getElementById("toast");
+    t.classList.add("on");
+    setTimeout(() => t.classList.remove("on"), 1600);
+  });
+</script>
+</body>
+</html>
