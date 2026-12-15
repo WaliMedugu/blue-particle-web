@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blue Particle Studios | Links</title>
-<meta name="description" content="Motion design, brand identity and websites for startups and brands. Our work, our pages and how to start a project.">
+<meta name="description" content="Motion design, brand identity and websites for startups and brands. Start a project, message us, or watch our work.">
 <meta name="theme-color" content="#f2f1ec">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blue Particle Studios">
@@ -28,8 +28,10 @@
     --soft: #5d5d58;
     --line: #d9d7ce;
     --blue: #2342ff;
+    --wa: #1fae5b;
     --sans: "Inter Tight", system-ui, sans-serif;
     --mono: "Geist Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.2,.8,.2,1);
   }
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-text-size-adjust: 100%; }
@@ -42,7 +44,7 @@
     display: flex;
     justify-content: center;
   }
-  /* drafting-table grid, like the mark: faint hairlines, fades out toward the bottom */
+  /* drafting-table grid, like the mark: faint hairlines that fade out toward the bottom */
   body::before {
     content: "";
     position: fixed; inset: 0;
@@ -51,24 +53,20 @@
       linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 32px 32px;
     background-position: center top;
-    opacity: .55;
+    opacity: .5;
     -webkit-mask-image: linear-gradient(#000, transparent 70%);
             mask-image: linear-gradient(#000, transparent 70%);
     pointer-events: none;
   }
-  main {
-    position: relative;
-    width: 100%;
-    max-width: 560px;
-    padding: 56px 20px 40px;
-  }
+  main { position: relative; width: 100%; max-width: 560px; padding: 56px 20px 40px; }
+  button { font: inherit; color: inherit; }
 
-  /* ---------- top bar ---------- */
+  /* ---------- share ---------- */
   .share {
     position: absolute; top: 16px; right: 20px;
     width: 44px; height: 44px; border-radius: 50%;
     border: 1px solid var(--line); background: var(--card);
-    display: grid; place-items: center; cursor: pointer; color: var(--ink);
+    display: grid; place-items: center; cursor: pointer;
     transition: border-color .2s, transform .2s;
   }
   .share:hover { border-color: var(--ink); }
@@ -78,57 +76,67 @@
   /* ---------- profile ---------- */
   .who { text-align: center; }
   .mark {
-    width: 96px; height: 96px; margin: 0 auto 18px;
-    border-radius: 24px; background: var(--card);
+    width: 88px; height: 88px; margin: 0 auto 16px;
+    border-radius: 22px; background: var(--card);
     border: 1px solid var(--line);
     display: grid; place-items: center;
     box-shadow: 0 1px 0 #fff inset, 0 10px 30px -18px rgba(40,40,40,.45);
   }
-  .mark svg { width: 56px; height: 56px; color: var(--ink); }
+  .mark svg { width: 52px; height: 52px; }
   .mark circle { transform-origin: 12px 12px; animation: breathe 4s ease-in-out infinite; }
   @keyframes breathe { 50% { transform: scale(.9); } }
   h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
-  .handle { font: 500 14px/1 var(--mono); color: var(--soft); margin-top: 8px; }
-  .tag { margin: 14px auto 0; max-width: 34ch; color: var(--soft); font-size: 16px; }
+  .tag { margin: 10px auto 0; max-width: 34ch; color: var(--soft); font-size: 16px; }
   .status {
     display: inline-flex; align-items: center; gap: 8px;
-    margin-top: 16px; padding: 7px 12px;
+    margin-top: 14px; padding: 7px 12px;
     border: 1px solid var(--line); border-radius: 99px; background: var(--card);
     font: 500 14px/1 var(--sans);
   }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: #1fae5b; box-shadow: 0 0 0 3px #1fae5b22; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 3px #1fae5b22; }
 
-  /* ---------- socials ---------- */
-  .socials { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
-  .socials a {
-    width: 44px; height: 44px; border-radius: 50%;
-    display: grid; place-items: center; color: var(--ink);
-    transition: color .2s, transform .2s;
+  /* ---------- TikTok row: four pages, one tap each, right under the profile ---------- */
+  .tt { margin-top: 22px; }
+  .tt-h {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font: 500 14px/1 var(--mono); color: var(--soft); margin-bottom: 12px;
   }
-  .socials a:hover { color: var(--blue); transform: translateY(-2px); }
-  .socials svg { width: 22px; height: 22px; }
+  .tt-h svg { width: 14px; height: 14px; }
+  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tt a {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 10px 4px 9px; border-radius: 16px;
+    text-decoration: none; color: var(--ink);
+    transition: background .2s, transform .25s var(--ease);
+  }
+  .tt a:hover { background: var(--card); transform: translateY(-2px); }
+  .tt a:active { transform: scale(.96); }
+  .tt img {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1px solid var(--line); display: block;
+    box-shadow: 0 8px 18px -14px rgba(40,40,40,.6);
+  }
+  .tt span { font-size: 14px; font-weight: 500; letter-spacing: -.01em; }
 
   /* ---------- links ---------- */
-  .links { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 12px; }
-  .sec { font: 500 14px/1 var(--mono); color: var(--soft); margin: 18px 4px 2px; }
+  .links { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 12px; }
   .lk {
-    position: relative;
+    position: relative; width: 100%; text-align: left; cursor: pointer;
     display: flex; align-items: center; gap: 14px;
     min-height: 64px; padding: 10px 52px 10px 12px;
     background: var(--card); color: var(--ink); text-decoration: none;
     border: 1px solid var(--line); border-radius: 16px;
-    transition: border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+    transition: border-color .2s, transform .25s var(--ease), box-shadow .25s;
   }
   .lk:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(40,40,40,.5); }
   .lk:active { transform: translateY(0) scale(.985); }
-  .lk:focus-visible, .share:focus-visible, .socials a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .ico {
     flex: none; width: 42px; height: 42px; border-radius: 11px;
     display: grid; place-items: center;
     background: var(--paper); border: 1px solid var(--line);
   }
   .ico svg { width: 20px; height: 20px; }
-  .ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
   .txt { min-width: 0; }
   .txt b { display: block; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
   .txt small { display: block; color: var(--soft); font-size: 14px; margin-top: 2px; }
@@ -139,23 +147,24 @@
   }
   .lk:hover .go { translate: 3px -50%; color: var(--ink); }
 
-  /* featured: work reel */
+  .cta { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .cta:hover { border-color: var(--blue); box-shadow: 0 14px 28px -16px rgba(35,66,255,.7); }
+  .cta .ico { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); }
+  .cta .txt small, .cta .go { color: rgba(255,255,255,.82); }
+  .cta:hover .go { color: #fff; }
+
+  .wa .ico { background: var(--wa); border-color: var(--wa); color: #fff; }
+  .wa:hover { border-color: var(--wa); }
+
   .feat { display: block; padding: 0; overflow: hidden; }
-  .feat .reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); aspect-ratio: 3 / 1.25; }
-  .feat .reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .feat .reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); height: 150px; }
+  .feat .reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
   .feat:hover .reel img { transform: scale(1.04); }
-  .feat .row { display: flex; align-items: center; gap: 14px; padding: 14px 52px 14px 16px; }
+  .feat .row { display: block; padding: 14px 52px 14px 16px; }
   .feat .go { top: auto; bottom: 22px; translate: 0 0; }
   .feat:hover .go { translate: 3px 0; }
 
-  /* primary CTA */
-  .cta { background: var(--blue); border-color: var(--blue); color: #fff; }
-  .cta:hover { border-color: var(--blue); box-shadow: 0 14px 28px -16px rgba(35,66,255,.7); }
-  .cta .ico { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff; }
-  .cta .txt small, .cta .go { color: rgba(255,255,255,.8); }
-  .cta:hover .go { color: #fff; }
-
-  .foot { text-align: center; margin-top: 40px; }
+  .foot { text-align: center; margin-top: 36px; }
   .foot a {
     display: inline-flex; align-items: center; gap: 8px;
     font: 500 14px/1 var(--mono); color: var(--soft); text-decoration: none;
@@ -163,6 +172,65 @@
   }
   .foot a:hover { color: var(--ink); background: var(--card); }
   .foot svg { width: 16px; height: 16px; }
+
+  /* ---------- project sheet ---------- */
+  dialog.sheet {
+    width: 100%; max-width: 560px; max-height: 92svh;
+    margin: auto auto 0; padding: 0; border: 0;
+    border-radius: 24px 24px 0 0; background: var(--paper); color: var(--ink);
+    box-shadow: 0 -20px 60px -20px rgba(0,0,0,.35);
+  }
+  dialog.sheet[open] { animation: up .38s var(--ease); }
+  dialog.sheet::backdrop { background: rgba(28,28,28,.42); backdrop-filter: blur(3px); animation: fade .3s; }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } }
+  @media (min-width: 600px) { dialog.sheet { margin: auto; border-radius: 24px; } }
+  .sheet form { padding: 12px 20px 22px; }
+  .grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
+  .sh-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .sheet h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .sheet .sub { color: var(--soft); font-size: 15px; margin-top: 4px; }
+  .x {
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card); cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .x svg { width: 16px; height: 16px; }
+  fieldset { border: 0; padding: 0; margin-top: 18px; }
+  legend, label.lbl { display: block; font-weight: 500; font-size: 15px; margin-bottom: 8px; }
+  legend small, label.lbl small { color: var(--soft); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span {
+    display: inline-block; padding: 10px 14px; border-radius: 99px;
+    border: 1px solid var(--line); background: var(--card);
+    font-size: 15px; cursor: pointer; user-select: none;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chips input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .two fieldset, .two .f { margin-top: 0; }
+  input.in, textarea.in {
+    width: 100%; font: 16px/1.4 var(--sans); color: var(--ink);
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; transition: border-color .15s;
+  }
+  input.in:focus, textarea.in:focus { outline: none; border-color: var(--ink); }
+  textarea.in { resize: vertical; min-height: 84px; }
+  .f { margin-top: 18px; }
+  .err { color: #c23a1f; font-size: 14px; margin-top: 10px; min-height: 1em; }
+  .send {
+    margin-top: 16px; width: 100%; min-height: 56px; border: 0; border-radius: 16px;
+    background: var(--wa); color: #fff; font-weight: 600; font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: filter .2s, transform .2s;
+  }
+  .send:hover { filter: brightness(1.05); }
+  .send:active { transform: scale(.985); }
+  .send svg { width: 20px; height: 20px; }
+  .note { text-align: center; color: var(--soft); font-size: 14px; margin-top: 10px; }
 
   .toast {
     position: fixed; left: 50%; bottom: 28px; translate: -50% 20px;
@@ -172,13 +240,12 @@
   }
   .toast.on { opacity: 1; translate: -50% 0; }
 
-  /* entrance: each row rises in, one after the other */
-  .rise { opacity: 0; transform: translateY(10px); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+  .rise { opacity: 0; transform: translateY(10px); animation: rise .6s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 60ms + 60ms); }
   @keyframes rise { to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .rise { animation: none; opacity: 1; transform: none; }
-    .mark circle { animation: none; }
-    .lk, .feat .reel img { transition: none; }
+    .mark circle, dialog.sheet[open], dialog.sheet::backdrop { animation: none; }
+    .lk, .feat .reel img, .tt a { transition: none; }
   }
 </style>
 </head>
@@ -190,49 +257,53 @@
 
   <header class="who">
     <div class="mark rise" style="--i:0">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19" stroke="currentColor" stroke-width=".6" opacity=".45"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="#282828"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19" stroke="#282828" stroke-width=".6" opacity=".45"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>
     </div>
     <h1 class="rise" style="--i:1">Blue Particle Studios</h1>
-    <p class="handle rise" style="--i:1">@blueparticlestudios</p>
-    <p class="tag rise" style="--i:2">Motion design, brand identity and websites for startups and brands.</p>
+    <p class="tag rise" style="--i:1">Motion design, brand identity and websites for startups and brands.</p>
     <span class="status rise" style="--i:2"><i></i>Taking new projects</span>
-    <nav class="socials rise" style="--i:3" aria-label="Social">
-      <a href="https://www.tiktok.com/@blueparticle_motion" aria-label="TikTok" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a7.5 7.5 0 0 1-4.1-1.3v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/blue.particle.studios" aria-label="Instagram" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="mailto:blueparticlestudios@gmail.com" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-      </a>
-    </nav>
   </header>
+
+  <section class="tt rise" style="--i:3" aria-label="Our TikTok pages">
+    <p class="tt-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a7.5 7.5 0 0 1-4.1-1.3v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9Z"/></svg>On TikTok</p>
+    <ul>
+      <li><a href="https://www.tiktok.com/@blueparticlestudios" target="_blank" rel="noopener" aria-label="Studio on TikTok"><img src="img/studios.webp" alt="" width="56" height="56"><span>Studio</span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener" aria-label="Motion on TikTok"><img src="img/motion.webp" alt="" width="56" height="56"><span>Motion</span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener" aria-label="Brands on TikTok"><img src="img/brands.webp" alt="" width="56" height="56"><span>Brands</span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener" aria-label="Property on TikTok"><img src="img/property.webp" alt="" width="56" height="56"><span>Property</span></a></li>
+    </ul>
+  </section>
 
   <ul class="links">
     <li class="rise" style="--i:4">
-      <a class="lk cta" href="mailto:blueparticlestudios@gmail.com?subject=New%20project&amp;body=Hi%20Blue%20Particle%2C%0A%0AWhat%20we%20need%3A%20%0ABudget%3A%20%0ADeadline%3A%20%0A">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg></span>
-        <span class="txt"><b>Start a project</b><small>Tell us what you need, we reply within a day</small></span>
+      <button class="lk cta" id="start" type="button" aria-haspopup="dialog">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="txt"><b>Start a project</b><small>Four quick questions, then it goes to our WhatsApp</small></span>
         <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+      </button>
     </li>
 
     <li class="rise" style="--i:5">
-      <a class="lk feat" href="/motion/work/">
-        <span class="reel" aria-hidden="true">
-          <img src="/motion/media/openai-flower.jpg" alt="" loading="eager">
-          <img src="/motion/media/arguuu-the-stairs.jpg" alt="" loading="eager">
-          <img src="/motion/media/glovo-yellow-fever.jpg" alt="" loading="eager">
-        </span>
-        <span class="row">
-          <span class="txt"><b>Watch our work</b><small>Launch films, ads and edits</small></span>
-        </span>
+      <a class="lk wa" id="wa" href="https://wa.me/2349168837629?text=Hi%20Blue%20Particle%2C%20" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></span>
+        <span class="txt"><b>DM us on WhatsApp</b><small>Quick question? Just say hi</small></span>
         <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
     </li>
 
     <li class="rise" style="--i:6">
+      <a class="lk feat" href="/motion/work/">
+        <span class="reel" aria-hidden="true">
+          <img src="/motion/media/openai-flower.jpg" alt="">
+          <img src="/motion/media/arguuu-the-stairs.jpg" alt="">
+          <img src="/motion/media/glovo-yellow-fever.jpg" alt="">
+        </span>
+        <span class="row txt"><b>Watch our work</b><small>Launch films, ads and edits</small></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </li>
+
+    <li class="rise" style="--i:7">
       <a class="lk" href="/web-design/">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 8.5h18"/><circle cx="6" cy="6.3" r=".6" fill="currentColor"/><circle cx="8.2" cy="6.3" r=".6" fill="currentColor"/></svg></span>
         <span class="txt"><b>Websites we built</b><small>Live sites for real clients</small></span>
@@ -240,39 +311,16 @@
       </a>
     </li>
 
-    <li class="sec rise" style="--i:7">Follow the studio</li>
-
     <li class="rise" style="--i:8">
-      <a class="lk" href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/></svg></span>
-        <span class="txt"><b>Motion</b><small>TikTok · launch videos and ads</small></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-    </li>
-    <li class="rise" style="--i:9">
-      <a class="lk" href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.5 0-.9-.7-1.3-.7-2.1 0-.9.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3Z"/><circle cx="7.6" cy="11" r="1.1" fill="currentColor"/><circle cx="10.5" cy="7.3" r="1.1" fill="currentColor"/><circle cx="15" cy="7.6" r="1.1" fill="#2342ff" stroke="none"/></svg></span>
-        <span class="txt"><b>Brands</b><small>TikTok · logos and brand kits</small></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-    </li>
-    <li class="rise" style="--i:10">
-      <a class="lk" href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span>
-        <span class="txt"><b>Property</b><small>TikTok · 3D flyarounds for homes</small></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-    </li>
-    <li class="rise" style="--i:11">
-      <a class="lk" href="https://www.instagram.com/blue.particle.studios" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></span>
-        <span class="txt"><b>Instagram</b><small>@blue.particle.studios</small></span>
+      <a class="lk" href="mailto:blueparticlestudios@gmail.com">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="txt"><b>Email us</b><small>blueparticlestudios@gmail.com</small></span>
         <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
     </li>
   </ul>
 
-  <footer class="foot rise" style="--i:12">
+  <footer class="foot rise" style="--i:9">
     <a href="/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="4.4" fill="#2342ff"/></svg>
       blueparticlestudios.com
@@ -280,19 +328,107 @@
   </footer>
 </main>
 
+<dialog class="sheet" id="sheet" aria-labelledby="sh-title">
+  <form id="brief" novalidate>
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-top">
+      <div>
+        <h2 id="sh-title">Start a project</h2>
+        <p class="sub">Tell us the basics. It opens WhatsApp with your message written for you.</p>
+      </div>
+      <button class="x" type="button" id="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <fieldset>
+      <legend>What do you need? <small>(pick any)</small></legend>
+      <div class="chips">
+        <label><input type="checkbox" name="need" value="a launch video or ad"><span>Launch video or ad</span></label>
+        <label><input type="checkbox" name="need" value="a logo or brand kit"><span>Logo or brand kit</span></label>
+        <label><input type="checkbox" name="need" value="a website"><span>Website</span></label>
+        <label><input type="checkbox" name="need" value="a 3D property film"><span>3D property film</span></label>
+        <label><input type="checkbox" name="need" value="something else"><span>Something else</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>When do you need it?</legend>
+      <div class="chips">
+        <label><input type="radio" name="when" value="as soon as possible"><span>As soon as possible</span></label>
+        <label><input type="radio" name="when" value="in the next few weeks"><span>Next few weeks</span></label>
+        <label><input type="radio" name="when" value="no fixed date yet"><span>No fixed date</span></label>
+      </div>
+    </fieldset>
+
+    <div class="two">
+      <div class="f">
+        <label class="lbl" for="name">Your name</label>
+        <input class="in" id="name" name="name" autocomplete="name">
+      </div>
+      <div class="f">
+        <label class="lbl" for="brand">Brand <small>(optional)</small></label>
+        <input class="in" id="brand" name="brand" autocomplete="organization">
+      </div>
+    </div>
+
+    <div class="f">
+      <label class="lbl" for="more">Anything else? <small>(optional)</small></label>
+      <textarea class="in" id="more" name="more" placeholder="A link to your app or site, the idea, a video you like…"></textarea>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="send" type="submit">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+      Send on WhatsApp
+    </button>
+    <p class="note">We usually reply the same day.</p>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
 <script>
+  const WA = "2349168837629";
+  const $ = (id) => document.getElementById(id);
+  const sheet = $("sheet"), form = $("brief"), err = $("err");
+
+  $("start").addEventListener("click", () => { err.textContent = ""; sheet.showModal(); });
+  $("close").addEventListener("click", () => sheet.close());
+  // tap the dimmed backdrop to close
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+
+  // Turn the answers into one plain message and open WhatsApp with it.
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const needs = [...form.querySelectorAll('input[name="need"]:checked')].map((i) => i.value);
+    const when = form.querySelector('input[name="when"]:checked')?.value;
+    const name = $("name").value.trim();
+    const brand = $("brand").value.trim();
+    const more = $("more").value.trim();
+
+    if (!needs.length) { err.textContent = "Pick at least one thing you need."; return; }
+    if (!name) { err.textContent = "Add your name so we know who we're talking to."; $("name").focus(); return; }
+
+    const list = needs.length > 1 ? needs.slice(0, -1).join(", ") + " and " + needs.at(-1) : needs[0];
+    let msg = `Hi Blue Particle, I'm ${name}${brand ? " from " + brand : ""}. I need ${list}`;
+    msg += when ? `, ${when}.` : ".";
+    if (more) msg += `\n\n${more}`;
+
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    sheet.close();
+  });
+
   // Share: the phone's share sheet where there is one, otherwise copy the link.
-  document.getElementById("share").addEventListener("click", async () => {
+  $("share").addEventListener("click", async () => {
     const url = "https://blueparticlestudios.com/links/";
     if (navigator.share) {
       try { await navigator.share({ title: "Blue Particle Studios", url }); } catch (e) {}
       return;
     }
     try { await navigator.clipboard.writeText(url); } catch (e) {}
-    const t = document.getElementById("toast");
-    t.classList.add("on");
-    setTimeout(() => t.classList.remove("on"), 1600);
+    $("toast").classList.add("on");
+    setTimeout(() => $("toast").classList.remove("on"), 1600);
   });
 </script>
 </body>
