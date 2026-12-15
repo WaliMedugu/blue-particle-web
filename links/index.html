@@ -102,12 +102,12 @@
     font: 500 14px/1 var(--mono); color: var(--soft); margin-bottom: 12px;
   }
   .tt-h svg { width: 14px; height: 14px; }
-  /* phones: a 2x2 grid; wider screens: one row of four */
-  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
-  @media (min-width: 540px) { .tt ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* one row of four; only the smallest phones fall back to a 2x2 grid */
+  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  @media (max-width: 359px) { .tt ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; } }
   .tt a {
     display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0;
-    padding: 10px 6px 9px; border-radius: 16px; text-align: center;
+    padding: 10px 1px 9px; border-radius: 16px; text-align: center;
     text-decoration: none; color: var(--ink);
     transition: background .2s, transform .25s var(--ease);
   }
@@ -407,7 +407,7 @@
       const room = h.clientWidth - 4;
       if (h.scrollWidth > room) size = Math.min(size, 13 * room / h.scrollWidth);
     });
-    size = Math.max(9, Math.floor(size * 10) / 10);
+    size = Math.max(7, Math.floor(size * 10) / 10);
     handles.forEach((h) => (h.style.fontSize = size + "px"));
   }
   document.fonts.ready.then(fitHandles);
