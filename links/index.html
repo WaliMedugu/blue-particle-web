@@ -102,22 +102,24 @@
     font: 500 14px/1 var(--mono); color: var(--soft); margin-bottom: 12px;
   }
   .tt-h svg { width: 14px; height: 14px; }
-  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .tt ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tt a {
-    display: flex; flex-direction: column; align-items: center; gap: 7px;
-    padding: 10px 0 9px; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0;
+    padding: 12px 8px 11px; border-radius: 16px; text-align: center;
+    background: var(--card); border: 1px solid var(--line);
     text-decoration: none; color: var(--ink);
-    transition: background .2s, transform .25s var(--ease);
+    transition: border-color .2s, transform .25s var(--ease);
   }
-  .tt a:hover { background: var(--card); transform: translateY(-2px); }
+  .tt a:hover { border-color: var(--ink); transform: translateY(-2px); }
   .tt a:active { transform: scale(.96); }
   .tt img {
-    width: 56px; height: 56px; border-radius: 50%;
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
     border: 1px solid var(--line); display: block;
     box-shadow: 0 8px 18px -14px rgba(40,40,40,.6);
   }
-  .tt span { font-size: 14px; font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
-  .tt em { font: 400 12px/1.25 var(--sans); font-style: normal; color: var(--soft); text-align: center; margin-top: -3px; white-space: normal; word-break: keep-all; }
+  .tt .nm { display: block; min-width: 0; width: 100%; }
+  .tt span { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  .tt em { display: block; font: 400 13px/1.3 var(--sans); font-style: normal; color: var(--soft); white-space: nowrap; overflow: hidden; margin-top: 1px; }
 
   /* ---------- links ---------- */
   .links { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 12px; }
@@ -158,9 +160,9 @@
   .wa:hover { border-color: var(--wa); }
 
   .feat { display: block; padding: 0; overflow: hidden; }
-  .feat .reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); height: 150px; }
-  .feat .reel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
-  .feat:hover .reel img { transform: scale(1.04); }
+  .feat .reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 170px; gap: 2px; background: var(--line); overflow: hidden; }
+  .feat .reel video { width: 100%; height: 170px; min-width: 0; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+  .feat:hover .reel video { transform: scale(1.04); }
   .feat .row { display: block; padding: 14px 52px 14px 16px; }
   .feat .go { top: auto; bottom: 22px; translate: 0 0; }
   .feat:hover .go { translate: 3px 0; }
@@ -246,7 +248,7 @@
   @media (prefers-reduced-motion: reduce) {
     .rise { animation: none; opacity: 1; transform: none; }
     .mark circle, dialog.sheet[open], dialog.sheet::backdrop { animation: none; }
-    .lk, .feat .reel img, .tt a { transition: none; }
+    .lk, .feat .reel video, .tt a { transition: none; }
   }
 </style>
 </head>
@@ -268,10 +270,10 @@
   <section class="tt rise" style="--i:3" aria-label="Our TikTok pages">
     <p class="tt-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a7.5 7.5 0 0 1-4.1-1.3v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9Z"/></svg>On TikTok</p>
     <ul>
-      <li><a href="https://www.tiktok.com/@blueparticlestudios" target="_blank" rel="noopener" aria-label="Studio on TikTok"><img src="img/studios.webp" alt="" width="56" height="56"><span>Studio</span><em>@blueparticle<wbr>studios</em></a></li>
-      <li><a href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener" aria-label="Motion on TikTok"><img src="img/motion.webp" alt="" width="56" height="56"><span>Motion</span><em>@blueparticle<wbr>_motion</em></a></li>
-      <li><a href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener" aria-label="Brands on TikTok"><img src="img/brands.webp" alt="" width="56" height="56"><span>Brands</span><em>@blueparticle<wbr>_brands</em></a></li>
-      <li><a href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener" aria-label="Property on TikTok"><img src="img/property.webp" alt="" width="56" height="56"><span>Property</span><em>@blueparticle<wbr>_property</em></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticlestudios" target="_blank" rel="noopener" aria-label="Studio on TikTok"><img src="img/studios.webp" alt="" width="48" height="48"><span class="nm"><span>Studio</span><em>@blueparticlestudios</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_motion" target="_blank" rel="noopener" aria-label="Motion on TikTok"><img src="img/motion.webp" alt="" width="48" height="48"><span class="nm"><span>Motion</span><em>@blueparticle_motion</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_brands" target="_blank" rel="noopener" aria-label="Brands on TikTok"><img src="img/brands.webp" alt="" width="48" height="48"><span class="nm"><span>Brands</span><em>@blueparticle_brands</em></span></a></li>
+      <li><a href="https://www.tiktok.com/@blueparticle_property" target="_blank" rel="noopener" aria-label="Property on TikTok"><img src="img/property.webp" alt="" width="48" height="48"><span class="nm"><span>Property</span><em>@blueparticle_property</em></span></a></li>
     </ul>
   </section>
 
@@ -295,9 +297,9 @@
     <li class="rise" style="--i:6">
       <a class="lk feat" href="/motion/work/">
         <span class="reel" aria-hidden="true">
-          <img src="/motion/media/openai-flower.jpg" alt="">
-          <img src="/motion/media/arguuu-the-stairs.jpg" alt="">
-          <img src="/motion/media/glovo-yellow-fever.jpg" alt="">
+          <video src="media/pupil.mp4" poster="media/pupil.jpg" muted autoplay loop playsinline preload="metadata"></video>
+          <video src="media/awards.mp4" poster="media/awards.jpg" muted autoplay loop playsinline preload="metadata"></video>
+          <video src="media/verve.mp4" poster="media/verve.jpg" muted autoplay loop playsinline preload="metadata"></video>
         </span>
         <span class="row txt"><b>Watch our work</b><small>Launch films, ads and edits</small></span>
         <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -393,6 +395,27 @@
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     sheet.close();
   });
+
+
+  // TikTok handles: one line each, all four shrunk to the same size so the longest one fits.
+  const handles = [...document.querySelectorAll(".tt em")];
+  function fitHandles() {
+    handles.forEach((h) => (h.style.fontSize = "13px"));
+    let size = 13;
+    handles.forEach((h) => {
+      const room = h.clientWidth - 4;
+      if (h.scrollWidth > room) size = Math.min(size, 13 * room / h.scrollWidth);
+    });
+    size = Math.max(9, Math.floor(size * 10) / 10);
+    handles.forEach((h) => (h.style.fontSize = size + "px"));
+  }
+  document.fonts.ready.then(fitHandles);
+  new ResizeObserver(fitHandles).observe(document.querySelector(".tt ul"));
+
+  // Reduced motion: show the still frames instead of playing the previews.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".reel video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+  }
 
   // Share: the phone's share sheet where there is one, otherwise copy the link.
   $("share").addEventListener("click", async () => {
