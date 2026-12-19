@@ -1,5 +1,19 @@
 [
  {
+  "slug": "bps-logo-reveal-9x16-1080p30-bps",
+  "file": "bps-logo-reveal-9x16_1080p30_bps.mp4",
+  "title": "Logo Reveal",
+  "kind": "ad",
+  "img": false,
+  "shape": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "dur": 13.8,
+  "mb": 31.5,
+  "mtime": 1797679421,
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/bps-logo-reveal-9x16_1080p30_bps.mp4"
+ },
+ {
   "slug": "steinway-tower-explainer-9x16-1080p25-bps",
   "file": "steinway-tower-explainer-9x16_1080p25_bps.mp4",
   "title": "Steinway Tower Explainer 1080p25",
