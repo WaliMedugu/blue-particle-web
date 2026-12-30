@@ -1,5 +1,20 @@
 [
  {
+  "slug": "this-house-doesnt-exist-yet-1080p30",
+  "file": "this-house-doesnt-exist-yet_1080p30.mp4",
+  "title": "This House Doesnt Exist Yet",
+  "kind": "ad",
+  "img": false,
+  "shape": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "dur": 21.4,
+  "mb": 25.4,
+  "mtime": 1798662791,
+  "tiktok_caption": "this house doesn't exist yet.. but you can already walk through it\n\nit starts as a flat blueprint on a table. then the walls come up, the windows drop in, the roof lands, and suddenly you're standing outside at sunset walking to the front door. every tile, every plant, the light in the kitchen, all of it is a 3D render, basically a house plan 3d walkthrough before anyone lays a block. and thats the thing about house plans.. most people can't read them, they just nod. but show them the sitting room at golden hour and they know in 3 seconds if its home\n\nso if you're building something, or selling something that isn't built yet, send us the drawing. sitting room or kitchen.. which one sold you?\n\n#architecture #houseplans #3drender #interiordesign #dreamhome",
+  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/this-house-doesnt-exist-yet_1080p30.mp4"
+ },
+ {
   "slug": "none-of-this-is-real-1080p30",
   "file": "none-of-this-is-real_1080p30.mp4",
   "title": "None Of This Is Real",
@@ -11,7 +26,7 @@
   "dur": 23.8,
   "mb": 29.0,
   "mtime": 1798656787,
-  "tiktok_caption": "none of this is real.. not the sofa, not the sunset, nothing\n\neveryone thinks a 3D render is about the furniture. it isn't. we took this living room all the way back to grey blocks in blender so you can see it, floor, walls, window, sofa, one after the other, and it looks like nothing. then we didn't touch a single object, we only moved the sun. and thats the part where it starts to feel like somewhere you'd actually sit down\n\nthen the wood, the stone and the linen go on at the very end, like makeup. so next time a room in an ad makes you feel something, its probably the light doing it.. did you think it was a photo at first, be honest\n\n#blender3d #3dart #interiordesign #cgi #howitsmade",
+  "tiktok_caption": "none of this is real.. not the sofa, not the sunset, nothing\n\neveryone does 3d render vs reality like its about the furniture. it isn't. we took this living room all the way back to grey blocks in blender so you can see it, floor, walls, window, sofa, one after the other, and it looks like nothing. then we didn't touch a single object, we only moved the sun. and thats the part where it starts to feel like somewhere you'd actually sit down\n\nthen the wood, the stone and the linen go on at the very end, like makeup. so next time a room in an ad makes you feel something, its probably the light doing it.. did you think it was a photo at first, be honest\n\n#blender3d #3drender #interiordesign #cgi #howitsmade",
   "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/none-of-this-is-real_1080p30.mp4"
  },
  {
@@ -41,7 +56,7 @@
   "dur": 14.0,
   "mb": 12.7,
   "mtime": 1798655138,
-  "tiktok_caption": "what happens when you ignore the owl for the 47th time..\n\neverybody has that one app they swear they'll open tomorrow. so we made the ad where duo stops asking nicely. the room is quiet, the phone lights up, one more reminder, then another one, then he just.. leaves the phone. the whole room is a 3D animation, the phone too, and the sounds are all real recordings, that ticking clock is there to stress you out on purpose\n\nnobody asked us for this one btw, its a spec ad, duolingo didnt pay for it or even know about it. we just think ads should be fun enough to watch twice.. so be honest, whats your streak on right now?\n\niPhone model by polyman, CC BY 4.0\n\n#duolingo #motiongraphics #3danimation #specad #blender3d",
+  "tiktok_caption": "what happens when you ignore the owl for the 47th time..\n\neverybody has that one app they swear they'll open tomorrow. so we made a duolingo ad concept where duo stops asking nicely. the room is quiet, the phone lights up, one more reminder, then another one, then he just.. leaves the phone. the whole room is a 3D animation, the phone too, and the sounds are all real recordings, that ticking clock is there to stress you out on purpose\n\nnobody asked us for this one btw, duolingo didnt pay for it or even know about it. we just think a funny duolingo ad with proper motion design should be worth watching twice.. so be honest, whats your streak on right now?\n\niPhone model by polyman, CC BY 4.0\n\n#duolingo #motiongraphics #3danimation #specad #blender3d",
   "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/duolingo-ignored_1080p30.mp4"
  },
  {
