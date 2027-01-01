@@ -1,19 +1,5 @@
 [
  {
-  "slug": "freestyle-jewelries-shark-9x16-1080p24",
-  "file": "freestyle-jewelries-shark-9x16_1080p24.mp4",
-  "title": "Freestyle Jewelries Shark",
-  "kind": "client",
-  "img": false,
-  "shape": "9:16",
-  "w": 1080,
-  "h": 1920,
-  "dur": 15.0,
-  "mb": 27.1,
-  "mtime": 1798841325,
-  "download": "https://github.com/WaliMedugu/blue-particle-web/releases/download/gallery/freestyle-jewelries-shark-9x16_1080p24.mp4"
- },
- {
   "slug": "this-house-doesnt-exist-yet-1080p30",
   "file": "this-house-doesnt-exist-yet_1080p30.mp4",
   "title": "This House Doesnt Exist Yet",
